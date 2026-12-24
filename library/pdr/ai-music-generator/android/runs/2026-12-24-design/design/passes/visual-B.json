@@ -1,0 +1,494 @@
+{
+ "2900:16692": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     71,
+     191,
+     103,
+     20
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     16,
+     235,
+     30,
+     94
+    ]
+   }
+  },
+  "visual:3": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     303,
+     238,
+     24,
+     24
+    ]
+   }
+  }
+ },
+ "2907:19769": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     303,
+     238,
+     24,
+     24
+    ]
+   }
+  }
+ },
+ "2914:25649": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     303,
+     238,
+     24,
+     24
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     66,
+     288,
+     309,
+     36
+    ]
+   }
+  },
+  "visual:3": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     183,
+     282,
+     4,
+     50
+    ]
+   }
+  }
+ },
+ "2914:28004": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     289,
+     100,
+     20,
+     20
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     16,
+     235,
+     30,
+     94
+    ]
+   }
+  },
+  "visual:3": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     79,
+     188,
+     119,
+     26
+    ]
+   }
+  },
+  "visual:4": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     16,
+     738,
+     24,
+     24
+    ]
+   }
+  }
+ },
+ "2914:58943": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     289,
+     100,
+     20,
+     20
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     16,
+     235,
+     30,
+     94
+    ]
+   }
+  },
+  "visual:3": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     79,
+     188,
+     119,
+     26
+    ]
+   }
+  },
+  "visual:4": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     335,
+     238,
+     24,
+     24
+    ]
+   }
+  }
+ },
+ "2914:59217": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     289,
+     100,
+     20,
+     20
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     16,
+     235,
+     30,
+     94
+    ]
+   }
+  },
+  "visual:3": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     79,
+     188,
+     119,
+     26
+    ]
+   }
+  },
+  "visual:4": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     335,
+     238,
+     24,
+     24
+    ]
+   }
+  }
+ },
+ "2914:27666": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     303,
+     238,
+     24,
+     24
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     0,
+     44,
+     375,
+     480
+    ]
+   }
+  }
+ },
+ "2914:25221": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     303,
+     238,
+     24,
+     24
+    ]
+   }
+  }
+ },
+ "2914:25001": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     71,
+     191,
+     103,
+     20
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     16,
+     235,
+     30,
+     94
+    ]
+   }
+  },
+  "visual:3": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     303,
+     238,
+     24,
+     24
+    ]
+   }
+  }
+ },
+ "2914:59524": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     131,
+     323,
+     114,
+     107
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     16,
+     323,
+     343,
+     166
+    ]
+   }
+  }
+ },
+ "2914:59668": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     303,
+     204,
+     24,
+     24
+    ]
+   }
+  }
+ },
+ "2914:60030": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     303,
+     204,
+     24,
+     24
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     0,
+     44,
+     375,
+     480
+    ]
+   }
+  }
+ },
+ "2914:60370": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     289,
+     100,
+     20,
+     20
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     16,
+     201,
+     30,
+     94
+    ]
+   }
+  },
+  "visual:3": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     335,
+     138,
+     24,
+     24
+    ]
+   }
+  },
+  "visual:4": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     16,
+     738,
+     24,
+     24
+    ]
+   }
+  }
+ },
+ "2914:60608": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     289,
+     100,
+     20,
+     20
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     16,
+     201,
+     30,
+     94
+    ]
+   }
+  },
+  "visual:3": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     335,
+     138,
+     24,
+     24
+    ]
+   }
+  },
+  "visual:4": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     335,
+     204,
+     24,
+     24
+    ]
+   }
+  }
+ },
+ "2914:60881": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     289,
+     100,
+     20,
+     20
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     16,
+     201,
+     30,
+     94
+    ]
+   }
+  },
+  "visual:3": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     335,
+     138,
+     24,
+     24
+    ]
+   }
+  },
+  "visual:4": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     335,
+     204,
+     24,
+     24
+    ]
+   }
+  }
+ }
+}

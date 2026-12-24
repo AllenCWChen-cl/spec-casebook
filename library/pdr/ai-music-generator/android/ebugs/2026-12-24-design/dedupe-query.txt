@@ -1,0 +1,108 @@
+
+4 of 18 entries have a possible duplicate (overlap >= 34%, or a shared quoted label / rare phrase, marked !). Judge each one yourself — wording varies, so this ranks candidates, it does not decide.
+1 candidate(s) were declined (NAB / Won't Fix / Not Reproducible). Resolve each before filing.
+
+[AI-Music-Generator-Design-01] PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: 「Manage」 is missing while the only task is still generating
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 109 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-Design-02] PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: [Landscape] language menu covers its own box and 「Generate Song」
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 109 candidate(s)
+    ! 29%  OPEN      DRA262612P0262  PDR-A 17.1.0 - [AIAgent] AI Music Generator: 「Generate Song」 does nothing and shows no m
+              shares phrase "generate song"
+
+[AI-Music-Generator-Design-03] PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: warning icon of a failed song is red, not the Design's grey-blue
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 109 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-Design-04] PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: 「Select All」 and 「Cancel」 in 「Manage」 are Regular, not Semibold
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 109 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-Design-05] PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: divider between 「Select All」 and 「Cancel」 in 「Manage」 is missing
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 109 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-Design-06] PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: ticked checkbox in 「Manage」 is dark blue with a white border
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 109 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-Design-07] PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: disabled trash icon in 「Manage」 is almost invisible
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 109 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-Design-08] PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: 「- Generating...」 and 「- Failed」 are as bold as the date
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 109 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-Design-09] PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: 「View Details」 of a failed song is Medium, not Regular
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 109 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-Design-10] PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: play button of a generating song is almost invisible
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 109 candidate(s)
+    ! 33%  closed    DRA242412-0036  PDR-A 14.7.0 - AI Music Generator: The background of play button is incorrect
+              shares phrase "play button"
+              why Close: old ASP ticket, no comment API — `bug DRA242412-0036 --log`
+
+[AI-Music-Generator-Design-11] PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: waveform is a stronger purple than the Design
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 109 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-Design-12] PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: empty 「Favorite」 picture and text sit below the middle
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 109 candidate(s)
+    ! 43%  OPEN      DRA262612P0270  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: empty 「Favorite」 tab shows the headphon
+              shares phrase "empty favorite"
+    ! 14%  REJECTED  DRA262607-0285  PDR-A 16.6.0 -  [AIFound][UX] AI Music Generator(Favorite): The "Favorite" tab displays 
+              shares label "favorite"
+              ⚠ QA Propose Wont Fix — RD/PM already declined this. Filing again re-raises that decision: read its status log, and only refile with new grounds (e.g. a newer spec) cited against DRA262607-0285.
+
+[AI-Music-Generator-Design-13] PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: page behind dialogs and sheets is dimmed almost to black
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 109 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-Design-14] PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: credit balance outline is flat green without the gradient
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 109 candidate(s)
+    ! 14%  closed    DRA252501-0086  PDR-A 14.8.0 - AI Creation : In "AI Creation," the "AI Music Generator" and "AI Video En
+              shares label "credit"
+              why Close: old ASP ticket, no comment API — `bug DRA252501-0086 --log`
+
+[AI-Music-Generator-Design-15] PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: knob of the switched-off 「Vocal」 is grey and looks disabled
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 109 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-Design-16] PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: menu fill sticks out of its rounded corners
+      feature='AI Music Generator'  terms=['AI Music Generator', 'Music Generator']  searched 109 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-Design-17] PDR-A 17.1.0 - [AIAgent][UI] Music (AI Music Generator): heading 「Personal Library」 is larger and bolder than Design
+      feature='Music (AI Music Generator)'  terms=['Music (AI Music Generator)']  searched 2 candidate(s)
+      no likely duplicate
+
+[AI-Music-Generator-Design-18] PDR-A 17.1.0 - [AIAgent][UI] Music (AI Music Generator): unselected tabs are neutral grey, not blue-grey
+      feature='Music (AI Music Generator)'  terms=['Music (AI Music Generator)']  searched 2 candidate(s)
+      no likely duplicate
+
+== Open in the pool on 17.1.0: 22 ticket(s) of 109 searched. Judge every entry against each one; the ranking above misses rewordings.
+      DRA262612P0254  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: demo page never opens, every entry goes straight to the generator page
+      DRA262612P0255  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: leaving the page opened from AI Magic lands in an empty video editor
+      DRA262612P0256  NeedCodeRevi RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: system Back closes the whole page instead of the open menu, sheet or dialog
+      DRA262612P0257  NeedCodeRevi RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: unselecting tag 「Drill」 also breaks 「Sexy Drill」 into 「Sexy」
+      DRA262612P0258  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: picked reference photos are numbered 「1」 「2」 instead of 「01」 「02」
+      DRA262612P0259  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: 「Estimated song length」 cannot go below 00:30, spec says 10 seconds
+      DRA262612P0260  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: a song set to 00:30 comes out up to 02:24 long
+      DRA262612P0261  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: one task returns the same song twice and charges both
+      DRA262612P0262  NeedCodeRevi RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: 「Generate Song」 does nothing and shows no message while offline
+      DRA262612P0263  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: song failed by a network loss is not refunded
+      DRA262612P0264  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent][UX] AI Music Generator: refused content shows 「Server error. Try again」, not 「Try Different Content」
+      DRA262612P0265  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: 「My AI Music」 is empty after clearing app data and signing in again
+      DRA262612P0266  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: 「Report」 is missing from the ⋮ menu of a song in My AI Music
+      DRA262612P0267  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: renamed song is shared and added to the timeline under its old name
+      DRA262612P0268  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: 「Permanently Delete」 dialog text differs from the spec
+      DRA262612P0269  NeedCodeRevi RD   2612211  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: 「Manage」 is missing, not dimmed, when My AI Music is empty
+      DRA262612P0270  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: empty 「Favorite」 tab shows the headphones picture and a hint without quotes
+      DRA262612P0271  NeedCodeRevi RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: 「Copy & Generate」 stays active in 「Manage」 and leaves the selection
+      DRA262612P0272  NeedCodeRevi RD   2612211  PDR-A 17.1.0 - [AIAgent][UI] AI Music Generator: sort icon of 「Favorite」 disappears in 「Manage」 instead of being dimmed
+      DRA262612P0273  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: [Landscape] each tag box shows only its first tag, the rest are lost
+      DRA262612P0274  Assigned     RD   2612211  PDR-A 17.1.0 - [AIAgent] Music (AI Music Generator): bubble 「Start creating with Lyria 3」 stays open on a tap elsewhere
+      DRA262612P0280  BugNeedRevie RD   2612211  PDR-A 17.1.0 - [AIAgent] AI Music Generator: music resumes after nearly eight seconds of silence in a saved song

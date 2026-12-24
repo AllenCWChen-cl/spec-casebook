@@ -1,0 +1,20 @@
+# AI Music Generator Android, design check 2026-12-24 (17.1.0 2612232), dedupe, Android pool only (per OS), 2026-12-24
+# `ecl_query.py dedupe` (dedupe-query.txt): 18 entries against 109 tickets on the feature; all 22 open tickets on 17.1.0 read against every entry.
+# Also `bugs --text`: Personal Library, Music:, Music (, Select All, gradient, checkbox, Manage. Nothing commented on.
+
+# Left off the drafts (same-OS ticket):
+DRA262612P0266	「Report」 missing from the ⋮ menu	TC-126, TC-140, TC-179
+DRA262612P0269	「Manage」 missing, not dimmed, on the empty pages	TC-120, TC-138
+DRA262612P0270	empty Favorite: wrong picture, hint without quotation marks	TC-138
+DRA262612P0271	「Copy & Generate」 active in 「Manage」; its text also covers the play buttons not dimmed	TC-148
+DRA262612P0272	sort icon gone in 「Manage」	TC-154
+DRA262612P0273	landscape: one tag only in each tag box	TC-171
+
+# Judged not duplicates:
+# ISS-AMG-40: DRA262612P0269 (NeedCodeReview) is the empty page; here a task is generating. Maybe one cause.
+# ISS-AMG-23: DRA262612P0262 only shares the label 「Generate Song」.
+# ISS-AMG-31: DRA242412-0036 (closed, fixed in 14.7.0) was the missing circle behind the play button.
+# ISS-AMG-33: DRA262612P0270 is the picture and the hint, not the place; DRA262607-0285 is the text of 16.6.0.
+# ISS-AMG-38, ISS-AMG-39: DRA252508-0146 (15.2.1, Chromebook, QA Propose Won't Fix, no reason recorded) is inconsistent tab fonts and sizes; DRA252511-0192 (closed, fixed) the layout of the Creator Music tab.
+
+# Second search before filing, 2026-12-24 (user: check again for similar tickets): the 15 entries to file, plus 18 keyword searches since 2026-01-01, closed tickets included. Nothing the same.

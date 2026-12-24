@@ -1,0 +1,1647 @@
+{
+ "screens": {
+  "2971:8176": {
+   "missing:I2971:8179;2971:8859": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "copy:I2971:8179;2971:8860": {
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The status after the date (「- Failed」 / 「- Generating...」) is Medium like the date; Figma draws only the date bold and the status Regular.",
+    "note_zh": "日期後的狀態文字（「- Failed」／「- Generating...」）與日期同為 Medium；Figma 只有日期加粗，狀態為 Regular。",
+    "problem": "weight-status"
+   },
+   "missing:I2971:8181;2971:8149": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "missing:I2971:8181;2971:8151": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "missing:I2971:8182;2971:8149": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "missing:I2971:8182;2971:8151": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "missing:I2971:8183;2907:18616": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "copy:I2971:8184;2971:8149": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "copy:I2971:8185;2971:8149": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "missing:I2971:8185;3051:9363;1979:8547": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "copy:I2971:8186;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "missing:I2971:8748;2911:14853": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "copy:I2971:8750;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "copy:I2971:8751;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "copy:I2971:8752;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "weight:I2971:8181;3051:9363;1979:8547": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「View Details」 is Medium in the app, Figma draws it Regular. Same on every failed song.",
+    "note_zh": "「View Details」 在 App 為 Medium，Figma 為 Regular，每首失敗歌曲都一樣。",
+    "problem": "view-details-weight"
+   },
+   "weight:I2971:8182;3051:9363;1979:8547": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「View Details」 is Medium in the app, Figma draws it Regular. Same on every failed song.",
+    "note_zh": "「View Details」 在 App 為 Medium，Figma 為 Regular，每首失敗歌曲都一樣。",
+    "problem": "view-details-weight"
+   },
+   "weight:I2971:8184;3051:9363;1979:8547": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「View Details」 is Medium in the app, Figma draws it Regular. Same on every failed song.",
+    "note_zh": "「View Details」 在 App 為 Medium，Figma 為 Regular，每首失敗歌曲都一樣。",
+    "problem": "view-details-weight"
+   },
+   "unspecced:iv_my_music_song_favorite": {
+    "verdict": "ok",
+    "note": "A control Figma draws too, only at another place because of the list content.",
+    "note_zh": "Figma 也有此控制項，只因清單內容不同而位置不同。"
+   },
+   "unspecced:iv_my_music_song_more": {
+    "verdict": "ok",
+    "note": "A control Figma draws too, only at another place because of the list content.",
+    "note_zh": "Figma 也有此控制項，只因清單內容不同而位置不同。"
+   },
+   "unspecced:iv_my_music_song_favorite#2": {
+    "verdict": "ok",
+    "note": "A control Figma draws too, only at another place because of the list content.",
+    "note_zh": "Figma 也有此控制項，只因清單內容不同而位置不同。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      20,
+      238,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The warning triangle of a failed song is red (#F44056); Figma draws it grey-blue.",
+    "note_zh": "失敗歌曲的警告三角形是紅色（#F44056），Figma 畫的是灰藍色。",
+    "problem": "failed-icon-red"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      71,
+      191,
+      53,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The status after the date (「- Failed」 / 「- Generating...」) is Medium like the date; Figma draws only the date bold and the status Regular.",
+    "note_zh": "日期後的狀態文字（「- Failed」／「- Generating...」）與日期同為 Medium；Figma 只有日期加粗，狀態為 Regular。",
+    "problem": "weight-status"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      128,
+      193,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The info icon is pure white; Figma draws it light grey, quieter than the text beside it.",
+    "note_zh": "資訊圖示為純白色；Figma 畫成淺灰色，比旁邊文字低調。",
+    "problem": "info-icon-colour"
+   }
+  },
+  "2971:7169": {
+   "missing:I2971:7172;2911:14864": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "copy:I2971:7172;2911:14873": {
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The status after the date (「- Failed」 / 「- Generating...」) is Medium like the date; Figma draws only the date bold and the status Regular.",
+    "note_zh": "日期後的狀態文字（「- Failed」／「- Generating...」）與日期同為 Medium；Figma 只有日期加粗，狀態為 Regular。",
+    "problem": "weight-status"
+   },
+   "missing:I2971:7174;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "missing:I2971:7174;2911:14668;2907:18621": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "copy:I2971:7175;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "missing:I2971:7175;2911:14668;2907:18621": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "copy:I2971:7592;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "missing:I2971:7592;2911:14668;2907:18621": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "copy:I2971:7620;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "missing:I2971:7620;2911:14668;2907:18621": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "copy:I2971:7648;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "missing:I2971:7648;2911:14668;2907:18621": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "copy:I2971:7676;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "missing:I2971:8655;2911:14853": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "copy:I2971:8657;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "missing:I2971:8658;2907:18616": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "copy:I2971:8659;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "position:I2971:7179;12383:9233": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I2971:7180;12810:7482": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I2971:7181;2909:14156;5555:5363": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I2971:7181;2909:14157;5555:5350": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "control:I2971:7175;2911:14668;2911:14405;8860:7026": {
+    "verdict": "ok",
+    "note": "The icon is shown, dimmed while generating or further down the list, as in Figma.",
+    "note_zh": "圖示有顯示，生成中淡化或位於清單較下方，與 Figma 相同。"
+   },
+   "control:I2971:7175;2911:14668;2907:18634": {
+    "verdict": "ok",
+    "note": "The icon is shown, dimmed while generating or further down the list, as in Figma.",
+    "note_zh": "圖示有顯示，生成中淡化或位於清單較下方，與 Figma 相同。"
+   },
+   "control:I2971:7175;2911:14668;2909:14358": {
+    "verdict": "ok",
+    "note": "The icon is shown, dimmed while generating or further down the list, as in Figma.",
+    "note_zh": "圖示有顯示，生成中淡化或位於清單較下方，與 Figma 相同。"
+   },
+   "control:I2971:7592;2911:14668;2909:14388;2909:14378": {
+    "verdict": "ok",
+    "note": "The icon is shown, dimmed while generating or further down the list, as in Figma.",
+    "note_zh": "圖示有顯示，生成中淡化或位於清單較下方，與 Figma 相同。"
+   },
+   "control:I2971:7592;2911:14668;2911:14405;8860:7026": {
+    "verdict": "ok",
+    "note": "The icon is shown, dimmed while generating or further down the list, as in Figma.",
+    "note_zh": "圖示有顯示，生成中淡化或位於清單較下方，與 Figma 相同。"
+   },
+   "control:I2971:7592;2911:14668;2907:18634": {
+    "verdict": "ok",
+    "note": "The icon is shown, dimmed while generating or further down the list, as in Figma.",
+    "note_zh": "圖示有顯示，生成中淡化或位於清單較下方，與 Figma 相同。"
+   },
+   "control:I2971:7592;2911:14668;2909:14358": {
+    "verdict": "ok",
+    "note": "The icon is shown, dimmed while generating or further down the list, as in Figma.",
+    "note_zh": "圖示有顯示，生成中淡化或位於清單較下方，與 Figma 相同。"
+   },
+   "control:I2971:8655;2911:14856": {
+    "verdict": "ok",
+    "note": "The icon is shown, dimmed while generating or further down the list, as in Figma.",
+    "note_zh": "圖示有顯示，生成中淡化或位於清單較下方，與 Figma 相同。"
+   },
+   "unspecced:iv_my_music_song_play": {
+    "verdict": "ok",
+    "note": "A control Figma draws too, only at another place because of the list content.",
+    "note_zh": "Figma 也有此控制項，只因清單內容不同而位置不同。"
+   },
+   "unspecced:iv_my_music_song_favorite": {
+    "verdict": "ok",
+    "note": "A control Figma draws too, only at another place because of the list content.",
+    "note_zh": "Figma 也有此控制項，只因清單內容不同而位置不同。"
+   },
+   "unspecced:iv_my_music_song_add": {
+    "verdict": "ok",
+    "note": "A control Figma draws too, only at another place because of the list content.",
+    "note_zh": "Figma 也有此控制項，只因清單內容不同而位置不同。"
+   },
+   "unspecced:iv_my_music_song_more": {
+    "verdict": "ok",
+    "note": "A control Figma draws too, only at another place because of the list content.",
+    "note_zh": "Figma 也有此控制項，只因清單內容不同而位置不同。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      71,
+      191,
+      103,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The status after the date (「- Failed」 / 「- Generating...」) is Medium like the date; Figma draws only the date bold and the status Regular.",
+    "note_zh": "日期後的狀態文字（「- Failed」／「- Generating...」）與日期同為 Medium；Figma 只有日期加粗，狀態為 Regular。",
+    "problem": "weight-status"
+   },
+   "visual:101": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      22,
+      240,
+      20,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The play triangle of a generating song is almost invisible (#242425); Figma dims it to #555555, the same as the other icons of the row.",
+    "note_zh": "生成中歌曲的播放三角形幾乎看不見（#242425）；Figma 只淡化到 #555555，與同列其他圖示一致。",
+    "problem": "generating-play-too-dark"
+   }
+  },
+  "2914:61760": {
+   "missing:I2914:61766;5895:2649;621:14133;553:19834": {
+    "verdict": "ok",
+    "note": "The word is part of the badge or icon and is drawn there in the app.",
+    "note_zh": "此文字屬於標籤或圖示的一部分，App 有畫出。"
+   },
+   "missing:I2914:61767;5895:3374;7144:36783": {
+    "verdict": "ok",
+    "note": "The word is part of the badge or icon and is drawn there in the app.",
+    "note_zh": "此文字屬於標籤或圖示的一部分，App 有畫出。"
+   },
+   "position:I2914:61763;5917:1324": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I2914:61765;5909:2868": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I2914:61767;5895:3375": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "size:2914:61814": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Personal Library」 is bigger and bolder (about 18 sp Bold) than Figma (16 pt Semibold, Medium on Android).",
+    "note_zh": "「Personal Library」 比 Figma 更大更粗（App 約 18 sp Bold；Figma 為 16 pt Semibold，Android 對應 Medium）。",
+    "problem": "personal-library-title"
+   },
+   "weight:2914:61814": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Personal Library」 is bigger and bolder (about 18 sp Bold) than Figma (16 pt Semibold, Medium on Android).",
+    "note_zh": "「Personal Library」 比 Figma 更大更粗（App 約 18 sp Bold；Figma 為 16 pt Semibold，Android 對應 Medium）。",
+    "problem": "personal-library-title"
+   },
+   "position:I2914:61942;513:536": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "unspecced:tab_sound_stripe": {
+    "verdict": "ok",
+    "note": "It is the next tab, beyond the right edge in Figma.",
+    "note_zh": "這是下一個分頁，在 Figma 中位於畫面右側之外。"
+   },
+   "colour:I2914:61767;5895:3375": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The unselected tab 「AI Music Generator」 is a neutral grey (#B7B7B7); Figma uses blue-grey #8893A6.",
+    "note_zh": "未選取的「AI Music Generator」分頁為中性灰（#B7B7B7）；Figma 為藍灰色 #8893A6。",
+    "problem": "tab-text-colour"
+   },
+   "spacing:I2914:61766;5895:2648-I2914:61767;5895:3374": {
+    "verdict": "ok",
+    "note": "The visible gap between the two tabs matches Figma.",
+    "note_zh": "兩個分頁間的可見間距與 Figma 相同。"
+   },
+   "padding:I2914:61763;5917:1324": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "colour:I2914:61766;5895:2649;621:14133": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The 「Pro」 badge is a dark gold; Figma draws it purple.",
+    "note_zh": "「Pro」 標籤為暗金色；Figma 畫的是紫色。",
+    "problem": "pro-badge-colour"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      224,
+      159,
+      34,
+      18
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The info icon beside 「Meta」 is clearly smaller than in Figma (about 10 dp against 14 pt).",
+    "note_zh": "「Meta」 旁的資訊圖示明顯比 Figma 小（約 10 dp，Figma 約 14 pt）。",
+    "problem": "tab-icons-small"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      0,
+      592,
+      375,
+      220
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The bottom panel stops above the gesture bar and leaves a black strip; Figma fills it down to the screen edge.",
+    "note_zh": "底部面板停在手勢列上方，下面留下一條黑色區域；Figma 填滿到螢幕底部。",
+    "problem": "bottom-panel-inset"
+   }
+  },
+  "2914:61249": {
+   "missing:I2918:5917;580:16457;7144:36783": {
+    "verdict": "ok",
+    "note": "「AI」 is part of the music icon and is drawn there in the app.",
+    "note_zh": "「AI」 是音樂圖示的一部分，App 有畫出。"
+   },
+   "copy:I2918:5917;580:16458": {
+    "verdict": "ok",
+    "note": "Both lines of the message are shown with the same words.",
+    "note_zh": "訊息兩行都有顯示，文字相同。"
+   },
+   "lines:I2918:5917;585:19998;585:19945": {
+    "verdict": "ok",
+    "note": "The text is drawn on one line, as in Figma.",
+    "note_zh": "文字為單行顯示，與 Figma 相同。"
+   },
+   "padding:I2914:61253;5917:1324": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "padding:I2918:5917;580:16458": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "padding:I2918:5917;585:19998;585:19945": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      16,
+      366,
+      343,
+      98
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The keyword chips behind the 「Can't find the right music?」 card show through it, close to its text; in Figma the card is opaque.",
+    "note_zh": "「Can't find the right music?」 提示卡會透出後方的關鍵字標籤，干擾文字；Figma 的卡片不透明。",
+    "problem": "search-card-see-through"
+   }
+  },
+  "2914:24883": {
+   "missing:I2914:24894;12810:7482": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "「Manage」 is not shown when there is no music; Figma keeps it, dimmed.",
+    "note_zh": "沒有音樂時看不到「Manage」；Figma 保留此按鈕並以淡化（停用）顯示。",
+    "problem": "manage-hidden-when-empty"
+   },
+   "position:2914:25167": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:2914:25168": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I2914:25210;931:2392;315:8365": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   }
+  },
+  "2979:52282": {
+   "missing:I2979:52304;2895:13713": {
+    "verdict": "n/a",
+    "note": "The text is behind the sticky button at this scroll position, as in Figma.",
+    "note_zh": "此捲動位置下文字位於固定按鈕後方，與 Figma 相同。"
+   },
+   "position:I2985:54684;2985:52826": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "lines:I2985:54684;2985:52826": {
+    "verdict": "ok",
+    "note": "The text is drawn on one line, as in Figma.",
+    "note_zh": "文字為單行顯示，與 Figma 相同。"
+   },
+   "position:I2985:54684;2985:52829": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I2985:54684;2985:52832": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I2985:54684;2985:54067;2985:53828;12765:5628": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I2985:54684;2985:54067;2985:53829;12765:5628": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I2985:54684;2985:54067;2985:53830;12765:5628": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I2979:52343;931:2388;315:8365": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I2979:52343;931:2388;325:186": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:2979:52344": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I2979:52355;245:2027": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "padding:I2985:54684;2985:52829": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "padding:I2985:54684;2985:54067;2985:53828;12765:5628": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "padding:I2985:54684;2985:54067;2985:53829;12765:5628": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "padding:I2985:54684;2985:54067;2985:53830;12765:5628": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "align:I2979:52343;931:2388;315:8365": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred together as one group, as in Figma.",
+    "note_zh": "文字、點數圖示與數字整組置中，與 Figma 相同。"
+   },
+   "align:I2979:52343;931:2388;325:186": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred together as one group, as in Figma.",
+    "note_zh": "文字、點數圖示與數字整組置中，與 Figma 相同。"
+   },
+   "padding:I2979:52355;245:2027": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      118,
+      148,
+      37,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The knob of the switched-off 「Vocal」 switch is grey (#9D9EA1), so it looks disabled; Figma draws it white.",
+    "note_zh": "「Vocal」 關閉時開關圓鈕為灰色（#9D9EA1），看似停用；Figma 為白色。",
+    "problem": "vocal-switch-thumb"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      678,
+      9,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The border of the credit balance is one solid green; Figma draws a green-to-blue gradient.",
+    "note_zh": "點數餘額外框是單一綠色；Figma 為綠到藍的漸層。",
+    "problem": "credit-border-solid"
+   }
+  },
+  "2985:54723": {
+   "lines:I2985:54727;2985:52826": {
+    "verdict": "ok",
+    "note": "The text is drawn on one line, as in Figma.",
+    "note_zh": "文字為單行顯示，與 Figma 相同。"
+   },
+   "position:I2985:54740;931:2388;315:8365": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I2985:54740;931:2388;325:186": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:2985:54741": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "padding:I2985:54727;2985:52829": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "padding:I2985:54727;2985:54067;2985:53828;12765:5628": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "padding:I2985:54727;2985:54067;2985:53829;12765:5628": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "padding:I2985:54727;2985:54067;2985:53830;12765:5628": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "align:I2985:54740;931:2388;315:8365": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred together as one group, as in Figma.",
+    "note_zh": "文字、點數圖示與數字整組置中，與 Figma 相同。"
+   },
+   "align:I2985:54740;931:2388;325:186": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred together as one group, as in Figma.",
+    "note_zh": "文字、點數圖示與數字整組置中，與 Figma 相同。"
+   },
+   "padding:I2985:54752;245:2027": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      118,
+      148,
+      37,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The knob of the switched-off 「Vocal」 switch is grey (#9D9EA1), so it looks disabled; Figma draws it white.",
+    "note_zh": "「Vocal」 關閉時開關圓鈕為灰色（#9D9EA1），看似停用；Figma 為白色。",
+    "problem": "vocal-switch-thumb"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      678,
+      9,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The border of the credit balance is one solid green; Figma draws a green-to-blue gradient.",
+    "note_zh": "點數餘額外框是單一綠色；Figma 為綠到藍的漸層。",
+    "problem": "credit-border-solid"
+   }
+  },
+  "3007:20054": {
+   "copy:I3007:20058;2985:54595": {
+    "verdict": "ok",
+    "note": "The prompt is sample content and is scrolled to its end.",
+    "note_zh": "提示詞為範例內容，且捲動至結尾。"
+   },
+   "truncated:I3007:20058;2985:54604;2985:53598;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In landscape the opened Genre row shows only 「Acoustic」 in a stretched, cut-off chip; the other tags Figma draws in the row are not visible.",
+    "note_zh": "橫式展開 Genre 後只看到「Acoustic」，且標籤被拉長並截斷；Figma 同一列的其他標籤都看不到。",
+    "problem": "genre-tags-cut-landscape"
+   },
+   "truncated:I3007:20058;2985:54604;2985:53599;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In landscape the opened Genre row shows only 「Acoustic」 in a stretched, cut-off chip; the other tags Figma draws in the row are not visible.",
+    "note_zh": "橫式展開 Genre 後只看到「Acoustic」，且標籤被拉長並截斷；Figma 同一列的其他標籤都看不到。",
+    "problem": "genre-tags-cut-landscape"
+   },
+   "truncated:I3007:20058;2985:54604;2985:53600;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In landscape the opened Genre row shows only 「Acoustic」 in a stretched, cut-off chip; the other tags Figma draws in the row are not visible.",
+    "note_zh": "橫式展開 Genre 後只看到「Acoustic」，且標籤被拉長並截斷；Figma 同一列的其他標籤都看不到。",
+    "problem": "genre-tags-cut-landscape"
+   },
+   "truncated:I3007:20058;2985:54604;2985:53601;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In landscape the opened Genre row shows only 「Acoustic」 in a stretched, cut-off chip; the other tags Figma draws in the row are not visible.",
+    "note_zh": "橫式展開 Genre 後只看到「Acoustic」，且標籤被拉長並截斷；Figma 同一列的其他標籤都看不到。",
+    "problem": "genre-tags-cut-landscape"
+   },
+   "truncated:I3007:20058;2985:54604;2985:53602;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In landscape the opened Genre row shows only 「Acoustic」 in a stretched, cut-off chip; the other tags Figma draws in the row are not visible.",
+    "note_zh": "橫式展開 Genre 後只看到「Acoustic」，且標籤被拉長並截斷；Figma 同一列的其他標籤都看不到。",
+    "problem": "genre-tags-cut-landscape"
+   },
+   "truncated:I3007:20058;2985:54604;2985:53603;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In landscape the opened Genre row shows only 「Acoustic」 in a stretched, cut-off chip; the other tags Figma draws in the row are not visible.",
+    "note_zh": "橫式展開 Genre 後只看到「Acoustic」，且標籤被拉長並截斷；Figma 同一列的其他標籤都看不到。",
+    "problem": "genre-tags-cut-landscape"
+   },
+   "truncated:I3007:20058;2985:54604;2985:53604;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In landscape the opened Genre row shows only 「Acoustic」 in a stretched, cut-off chip; the other tags Figma draws in the row are not visible.",
+    "note_zh": "橫式展開 Genre 後只看到「Acoustic」，且標籤被拉長並截斷；Figma 同一列的其他標籤都看不到。",
+    "problem": "genre-tags-cut-landscape"
+   },
+   "missing:I3007:20074;2895:14120": {
+    "verdict": "question",
+    "severity": "minor",
+    "note": "After German the app lists Spanish, Persian, French; Figma lists French, Italian, Korean. Which order is right?",
+    "note_zh": "German 之後 App 依序為 Spanish、Persian、French；Figma 為 French、Italian、Korean。請確認正確順序。",
+    "problem": "language-order"
+   },
+   "missing:I3007:20075;2895:14120": {
+    "verdict": "question",
+    "severity": "minor",
+    "note": "After German the app lists Spanish, Persian, French; Figma lists French, Italian, Korean. Which order is right?",
+    "note_zh": "German 之後 App 依序為 Spanish、Persian、French；Figma 為 French、Italian、Korean。請確認正確順序。",
+    "problem": "language-order"
+   },
+   "position:3007:20057": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I3007:20058;2985:54601": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I3007:20058;2985:54604;2985:53594;12765:5628": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I3007:20058;2985:54604;2985:53595;12765:5628": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I3007:20058;2985:54604;2985:53598;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In landscape the opened Genre row shows only 「Acoustic」 in a stretched, cut-off chip; the other tags Figma draws in the row are not visible.",
+    "note_zh": "橫式展開 Genre 後只看到「Acoustic」，且標籤被拉長並截斷；Figma 同一列的其他標籤都看不到。",
+    "problem": "genre-tags-cut-landscape"
+   },
+   "position:I3007:20058;2985:54604;2985:53599;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In landscape the opened Genre row shows only 「Acoustic」 in a stretched, cut-off chip; the other tags Figma draws in the row are not visible.",
+    "note_zh": "橫式展開 Genre 後只看到「Acoustic」，且標籤被拉長並截斷；Figma 同一列的其他標籤都看不到。",
+    "problem": "genre-tags-cut-landscape"
+   },
+   "position:I3007:20058;2985:54604;2985:53600;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In landscape the opened Genre row shows only 「Acoustic」 in a stretched, cut-off chip; the other tags Figma draws in the row are not visible.",
+    "note_zh": "橫式展開 Genre 後只看到「Acoustic」，且標籤被拉長並截斷；Figma 同一列的其他標籤都看不到。",
+    "problem": "genre-tags-cut-landscape"
+   },
+   "position:I3007:20058;2985:54604;2985:53601;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In landscape the opened Genre row shows only 「Acoustic」 in a stretched, cut-off chip; the other tags Figma draws in the row are not visible.",
+    "note_zh": "橫式展開 Genre 後只看到「Acoustic」，且標籤被拉長並截斷；Figma 同一列的其他標籤都看不到。",
+    "problem": "genre-tags-cut-landscape"
+   },
+   "position:I3007:20058;2985:54604;2985:53602;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In landscape the opened Genre row shows only 「Acoustic」 in a stretched, cut-off chip; the other tags Figma draws in the row are not visible.",
+    "note_zh": "橫式展開 Genre 後只看到「Acoustic」，且標籤被拉長並截斷；Figma 同一列的其他標籤都看不到。",
+    "problem": "genre-tags-cut-landscape"
+   },
+   "position:I3007:20058;2985:54604;2985:53603;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In landscape the opened Genre row shows only 「Acoustic」 in a stretched, cut-off chip; the other tags Figma draws in the row are not visible.",
+    "note_zh": "橫式展開 Genre 後只看到「Acoustic」，且標籤被拉長並截斷；Figma 同一列的其他標籤都看不到。",
+    "problem": "genre-tags-cut-landscape"
+   },
+   "position:I3007:20058;2985:54604;2985:53604;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In landscape the opened Genre row shows only 「Acoustic」 in a stretched, cut-off chip; the other tags Figma draws in the row are not visible.",
+    "note_zh": "橫式展開 Genre 後只看到「Acoustic」，且標籤被拉長並截斷；Figma 同一列的其他標籤都看不到。",
+    "problem": "genre-tags-cut-landscape"
+   },
+   "size:I3007:20067;2983:52550": {
+    "verdict": "n/a",
+    "note": "Two different numbers were compared: the song count and the credits on the button.",
+    "note_zh": "比對到不同的數字（歌曲數量與按鈕上的點數）。"
+   },
+   "weight:I3007:20067;2983:52550": {
+    "verdict": "n/a",
+    "note": "Two different numbers were compared: the song count and the credits on the button.",
+    "note_zh": "比對到不同的數字（歌曲數量與按鈕上的點數）。"
+   },
+   "position:3007:20092": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I3007:20094;245:2027": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "colour:I3007:20082;931:2388": {
+    "verdict": "ok",
+    "note": "The button is enabled because a prompt is entered, as the portrait frame draws it.",
+    "note_zh": "已輸入提示詞，按鈕為可用狀態，與直式畫面一致。"
+   },
+   "colour:I3007:20058;2985:54601": {
+    "verdict": "question",
+    "severity": "cosmetic",
+    "note": "The character count is light grey (#CCD5E1); this landscape frame draws it white, the portrait frame light grey as in the app. Which one is right?",
+    "note_zh": "字數為淺灰色（#CCD5E1）；此橫式畫面畫成白色，直式畫面則與 App 同為淺灰。請確認以哪個為準。",
+    "problem": "count-colour"
+   },
+   "colour:I3007:20082;931:2388;315:8365": {
+    "verdict": "ok",
+    "note": "The button is enabled because a prompt is entered, as the portrait frame draws it.",
+    "note_zh": "已輸入提示詞，按鈕為可用狀態，與直式畫面一致。"
+   },
+   "padding:I3007:20058;2985:54598": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "padding:I3007:20058;2985:54604;2985:53593;12765:5632": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "padding:I3007:20058;2985:54604;2985:53594;12765:5628": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "padding:I3007:20058;2985:54604;2985:53595;12765:5628": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "padding:I3007:20067;2983:52528": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "padding:I3007:20067;2983:52530;2895:13888": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "padding:I3007:20067;2983:52534": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "padding:I3007:20067;2983:52536;2895:13957": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "padding:I3007:20067;2983:52539": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "padding:I3007:20067;2983:52549": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "align:I3007:20082;931:2388;315:8365": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred together as one group, as in Figma.",
+    "note_zh": "文字、點數圖示與數字整組置中，與 Figma 相同。"
+   },
+   "padding:I3007:20094;245:2027": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "border:I3007:20067;2983:52536": {
+    "verdict": "n/a",
+    "note": "The open dropdown is covered by its list in landscape; the grey border seen is the closed state.",
+    "note_zh": "橫式展開時下拉選單被清單蓋住；看到的灰色外框是收合狀態。"
+   },
+   "colour:3007:20068": {
+    "verdict": "ok",
+    "note": "The colour was read at another place; the control itself matches Figma.",
+    "note_zh": "取色位置不同；控制項本身顏色與 Figma 相同。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      678,
+      9,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The border of the credit balance is one solid green; Figma draws a green-to-blue gradient.",
+    "note_zh": "點數餘額外框是單一綠色；Figma 為綠到藍的漸層。",
+    "problem": "credit-border-solid"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      72,
+      230,
+      714,
+      28
+     ]
+    },
+    "verdict": "bug",
+    "severity": "major",
+    "note": "In landscape the opened Genre row shows only 「Acoustic」 in a stretched, cut-off chip; the other tags Figma draws in the row are not visible.",
+    "note_zh": "橫式展開 Genre 後只看到「Acoustic」，且標籤被拉長並截斷；Figma 同一列的其他標籤都看不到。",
+    "problem": "genre-tags-cut-landscape"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      585,
+      262,
+      200,
+      264
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "In landscape the language list opens over its own dropdown and over 「Generate Song」; Figma opens it above the dropdown, which stays visible with a blue border.",
+    "note_zh": "橫式的語言清單蓋住自己的下拉選單與「Generate Song」；Figma 在下拉選單上方展開，選單仍可見並有藍色外框。",
+    "problem": "language-list-covers-dropdown"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      585,
+      262,
+      200,
+      40
+     ]
+    },
+    "verdict": "ok",
+    "note": "The first row, English with a blue tick, matches Figma.",
+    "note_zh": "第一列 English 與藍色勾選與 Figma 相同。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      601,
+      433,
+      168,
+      93
+     ]
+    },
+    "verdict": "question",
+    "severity": "minor",
+    "note": "After German the app lists Spanish, Persian, French; Figma lists French, Italian, Korean. Which order is right?",
+    "note_zh": "German 之後 App 依序為 Spanish、Persian、French；Figma 為 French、Italian、Korean。請確認正確順序。",
+    "problem": "language-order"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      159,
+      496,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The info icon is pure white; Figma draws it light grey, quieter than the text beside it.",
+    "note_zh": "資訊圖示為純白色；Figma 畫成淺灰色，比旁邊文字低調。",
+    "problem": "info-icon-colour"
+   }
+  },
+  "2995:59619": {
+   "missing:I2995:59657;12810:7482": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "「Manage」 is not shown when there is no music; Figma keeps it, dimmed.",
+    "note_zh": "沒有音樂時看不到「Manage」；Figma 保留此按鈕並以淡化（停用）顯示。",
+    "problem": "manage-hidden-when-empty"
+   },
+   "position:2995:59966": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:2995:59967": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I2995:59968;931:2392;315:8365": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   }
+  },
+  "2995:60694": {
+   "missing:I2995:60699;2911:14853": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "copy:I2995:60701;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "copy:I2995:60702;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "copy:I2995:60703;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "missing:I2995:60703;2907:18621": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "unspecced:iv_my_music_song_favorite": {
+    "verdict": "ok",
+    "note": "A control Figma draws too, only at another place because of the list content.",
+    "note_zh": "Figma 也有此控制項，只因清單內容不同而位置不同。"
+   },
+   "unspecced:iv_my_music_song_favorite#2": {
+    "verdict": "ok",
+    "note": "A control Figma draws too, only at another place because of the list content.",
+    "note_zh": "Figma 也有此控制項，只因清單內容不同而位置不同。"
+   },
+   "unspecced:layout_my_music_copy_generate": {
+    "verdict": "ok",
+    "note": "A control Figma draws too, only at another place because of the list content.",
+    "note_zh": "Figma 也有此控制項，只因清單內容不同而位置不同。"
+   },
+   "unspecced:iv_my_music_song_favorite#3": {
+    "verdict": "ok",
+    "note": "A control Figma draws too, only at another place because of the list content.",
+    "note_zh": "Figma 也有此控制項，只因清單內容不同而位置不同。"
+   },
+   "padding:I2995:60699;2911:14855": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   }
+  },
+  "2995:59254": {
+   "missing:I2995:59259;2911:14864": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "copy:I2995:59259;2911:14873": {
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The status after the date (「- Failed」 / 「- Generating...」) is Medium like the date; Figma draws only the date bold and the status Regular.",
+    "note_zh": "日期後的狀態文字（「- Failed」／「- Generating...」）與日期同為 Medium；Figma 只有日期加粗，狀態為 Regular。",
+    "problem": "weight-status"
+   },
+   "copy:I2995:59261;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "copy:I2995:59262;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "copy:I2995:59263;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "missing:I2995:59266;2911:14853": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "copy:I2995:59268;2911:14518;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "copy:I2995:59269;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "missing:I2995:59272;2971:8859": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "copy:I2995:59272;2971:8860": {
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The status after the date (「- Failed」 / 「- Generating...」) is Medium like the date; Figma draws only the date bold and the status Regular.",
+    "note_zh": "日期後的狀態文字（「- Failed」／「- Generating...」）與日期同為 Medium；Figma 只有日期加粗，狀態為 Regular。",
+    "problem": "weight-status"
+   },
+   "copy:I2995:59274;2971:8149": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "missing:I2995:59274;3051:9363;1979:8547": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "copy:I2995:59275;2971:8149": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "missing:I2995:59275;3051:9363;1979:8547": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "copy:I2995:59276;2971:8149": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "unspecced:layout_my_music_copy_generate": {
+    "verdict": "ok",
+    "note": "A control Figma draws too, only at another place because of the list content.",
+    "note_zh": "Figma 也有此控制項，只因清單內容不同而位置不同。"
+   },
+   "colour:I2995:59266;2911:14854": {
+    "verdict": "ok",
+    "note": "The colour was read at another place; the control itself matches Figma.",
+    "note_zh": "取色位置不同；控制項本身顏色與 Figma 相同。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      735,
+      52,
+      53,
+      16
+     ]
+    },
+    "verdict": "question",
+    "severity": "minor",
+    "note": "「Manage」 is active blue while a song is generating; this landscape frame dims it, the portrait frame keeps it blue. Which one is right?",
+    "note_zh": "生成中「Manage」仍為可用的藍色；此橫式畫面為淡化，直式畫面則為藍色。請確認以哪個為準。",
+    "problem": "manage-while-generating"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      119,
+      135,
+      103,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The status after the date (「- Failed」 / 「- Generating...」) is Medium like the date; Figma draws only the date bold and the status Regular.",
+    "note_zh": "日期後的狀態文字（「- Failed」／「- Generating...」）與日期同為 Medium；Figma 只有日期加粗，狀態為 Regular。",
+    "problem": "weight-status"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      114,
+      472,
+      506,
+      48
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The waveform is a stronger purple (#8B89FF); Figma draws a pale lavender (#B1B0FE).",
+    "note_zh": "音波為較濃的紫色（#8B89FF）；Figma 為淡薰衣草色（#B1B0FE）。",
+    "problem": "waveform-colour"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      67,
+      660,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The warning triangle of a failed song is red (#F44056); Figma draws it grey-blue.",
+    "note_zh": "失敗歌曲的警告三角形是紅色（#F44056），Figma 畫的是灰藍色。",
+    "problem": "failed-icon-red"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      121,
+      613,
+      53,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The status after the date (「- Failed」 / 「- Generating...」) is Medium like the date; Figma draws only the date bold and the status Regular.",
+    "note_zh": "日期後的狀態文字（「- Failed」／「- Generating...」）與日期同為 Medium；Figma 只有日期加粗，狀態為 Regular。",
+    "problem": "weight-status"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      178,
+      615,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The info icon is pure white; Figma draws it light grey, quieter than the text beside it.",
+    "note_zh": "資訊圖示為純白色；Figma 畫成淺灰色，比旁邊文字低調。",
+    "problem": "info-icon-colour"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      682,
+      657,
+      94,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「View Details」 is Medium in the app, Figma draws it Regular. Same on every failed song.",
+    "note_zh": "「View Details」 在 App 為 Medium，Figma 為 Regular，每首失敗歌曲都一樣。",
+    "problem": "view-details-weight"
+   },
+   "visual:101": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      68,
+      184,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The play triangle of a generating song is almost invisible (#242425); Figma dims it to #555555, the same as the other icons of the row.",
+    "note_zh": "生成中歌曲的播放三角形幾乎看不見（#242425）；Figma 只淡化到 #555555，與同列其他圖示一致。",
+    "problem": "generating-play-too-dark"
+   }
+  },
+  "3000:10289": {
+   "missing:I3000:10294;2914:28313": {
+    "verdict": "ok",
+    "note": "The text is there in the app with other sample content, or in another part of the scrolled list.",
+    "note_zh": "App 有此文字，只是範例內容不同，或位於捲動清單的其他位置。"
+   },
+   "copy:I3000:10296;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "copy:I3000:10297;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "missing:I3000:10298;2911:14770": {
+    "verdict": "n/a",
+    "note": "The third song is behind the bottom bar.",
+    "note_zh": "第三首歌位於底部列後方。"
+   },
+   "copy:I3004:36196;13009:11316": {
+    "verdict": "ok",
+    "note": "「1 song selected」 is the wording of the portrait frame; 「Image」 in this frame is a leftover.",
+    "note_zh": "「1 song selected」 與直式畫面用字一致；此畫面的「Image」應為沿用舊稿。"
+   },
+   "position:3000:10322": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I3000:10613;12810:7485": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "weight:I3000:10613;12810:7485": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Select All」 and 「Cancel」 are Regular; Figma draws them Semibold (Medium on Android).",
+    "note_zh": "「Select All」 與「Cancel」為 Regular；Figma 為 Semibold（Android 對應 Medium）。",
+    "problem": "manage-actions-weight"
+   },
+   "position:I3000:10613;12810:7487": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "weight:I3000:10613;12810:7487": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Select All」 and 「Cancel」 are Regular; Figma draws them Semibold (Medium on Android).",
+    "note_zh": "「Select All」 與「Cancel」為 Regular；Figma 為 Semibold（Android 對應 Medium）。",
+    "problem": "manage-actions-weight"
+   },
+   "position:I3000:10328;2909:14178;2909:14156;5555:5363": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "position:I3000:10328;2909:14178;2909:14157;5555:5350": {
+    "verdict": "ok",
+    "note": "The place shifts with the wider phone and Android insets; the layout is the same.",
+    "note_zh": "位置隨較寬的手機與 Android 邊距移動，版面相同。"
+   },
+   "unspecced:layout_my_music_copy_generate": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Copy & Generate」 stays beside the date in select mode; Figma hides it and shows only the date.",
+    "note_zh": "選取模式下日期旁仍有「Copy & Generate」；Figma 會隱藏，只留日期。",
+    "problem": "copy-generate-in-manage"
+   },
+   "unspecced:layout_my_music_copy_generate#2": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "「Copy & Generate」 stays beside the date in select mode; Figma hides it and shows only the date.",
+    "note_zh": "選取模式下日期旁仍有「Copy & Generate」；Figma 會隱藏，只留日期。",
+    "problem": "copy-generate-in-manage"
+   },
+   "padding:I3004:36196;13009:11316": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      710,
+      52,
+      3,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The thin divider between 「Select All」 and 「Cancel」 is missing.",
+    "note_zh": "「Select All」 與「Cancel」之間缺少細分隔線。",
+    "problem": "manage-divider-missing"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      64,
+      179,
+      30,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The play buttons stay bright white in select mode; Figma dims them.",
+    "note_zh": "選取模式下播放鍵仍為亮白色；Figma 會將其淡化。",
+    "problem": "manage-play-not-dimmed"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      750,
+      184,
+      20,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The ticked checkbox is a dark blue (#1A66C0) with a white border; Figma draws a plain bright blue (#2589FE) box without a border.",
+    "note_zh": "勾選框為深藍色（#1A66C0）加白框；Figma 為無外框的亮藍色（#2589FE）。",
+    "problem": "checkbox-style"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      0,
+      322,
+      812,
+      53
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The bottom panel stops above the gesture bar and leaves a black strip; Figma fills it down to the screen edge.",
+    "note_zh": "底部面板停在手勢列上方，下面留下一條黑色區域；Figma 填滿到螢幕底部。",
+    "problem": "bottom-panel-inset"
+   }
+  },
+  "2995:61024": {
+   "missing:I2995:61029;2911:14853": {
+    "verdict": "question",
+    "severity": "minor",
+    "note": "The Favorite list has no date headers and no 「Copy & Generate」; this landscape frame draws them, the portrait Favorite frames do not. Which one is right?",
+    "note_zh": "Favorite 清單沒有日期標題與「Copy & Generate」；此橫式畫面有，直式 Favorite 畫面則沒有。請確認以哪個為準。",
+    "problem": "favorite-grouping"
+   },
+   "missing:I2995:61029;2911:14855": {
+    "verdict": "question",
+    "severity": "minor",
+    "note": "The Favorite list has no date headers and no 「Copy & Generate」; this landscape frame draws them, the portrait Favorite frames do not. Which one is right?",
+    "note_zh": "Favorite 清單沒有日期標題與「Copy & Generate」；此橫式畫面有，直式 Favorite 畫面則沒有。請確認以哪個為準。",
+    "problem": "favorite-grouping"
+   },
+   "copy:I2995:61031;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "copy:I2995:61032;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample content: date, song title or where the title is cut.",
+    "note_zh": "範例內容差異：日期、歌名或歌名截斷位置。"
+   },
+   "missing:I2995:61033;2907:18621": {
+    "verdict": "n/a",
+    "note": "Only two songs are favourites here, so there is no third row.",
+    "note_zh": "此處只有兩首收藏歌曲，沒有第三列。"
+   },
+   "unspecced:iv_my_music_song_favorite": {
+    "verdict": "n/a",
+    "note": "These icons are behind the panel.",
+    "note_zh": "這些圖示位於面板後方。"
+   },
+   "unspecced:iv_my_music_song_add": {
+    "verdict": "n/a",
+    "note": "These icons are behind the panel.",
+    "note_zh": "這些圖示位於面板後方。"
+   },
+   "unspecced:iv_my_music_song_favorite#2": {
+    "verdict": "n/a",
+    "note": "These icons are behind the panel.",
+    "note_zh": "這些圖示位於面板後方。"
+   },
+   "padding:2995:61057": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "padding:I3000:9719;8797:10988;6039:8993": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "padding:I3000:9719;8797:11122;8797:11010": {
+    "verdict": "ok",
+    "note": "A small or proportional difference from the phone size and font; it looks the same.",
+    "note_zh": "因手機尺寸與字型造成的小幅或等比例差異，看起來相同。"
+   },
+   "colour:I2995:61029;2911:14854": {
+    "verdict": "question",
+    "severity": "minor",
+    "note": "The Favorite list has no date headers and no 「Copy & Generate」; this landscape frame draws them, the portrait Favorite frames do not. Which one is right?",
+    "note_zh": "Favorite 清單沒有日期標題與「Copy & Generate」；此橫式畫面有，直式 Favorite 畫面則沒有。請確認以哪個為準。",
+    "problem": "favorite-grouping"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      0,
+      0,
+      437,
+      375
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "note": "The page behind the 「Sort By」 panel is dimmed almost to black; in Figma it stays readable.",
+    "note_zh": "「Sort By」 面板後方的頁面幾乎全黑；Figma 仍可辨識內容。",
+    "problem": "scrim-darker"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      437,
+      0,
+      375,
+      375
+     ]
+    },
+    "verdict": "ok",
+    "note": "The panel has the same width, rows, colours and rounded corners; it only ends above the Android gesture bar.",
+    "note_zh": "面板寬度、選項、顏色與圓角相同，只是底部停在 Android 手勢列上方。"
+   }
+  }
+ }
+}

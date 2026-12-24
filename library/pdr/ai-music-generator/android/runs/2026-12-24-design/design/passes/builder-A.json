@@ -1,0 +1,3067 @@
+{
+ "screens": {
+  "2897:14834": {
+   "missing:2897:14840": {
+    "verdict": "n/a",
+    "note": "「AI Creation」 belongs to a part of the page that is scrolled out of view in this capture.",
+    "note_zh": "「AI Creation」 在這張截圖中已捲出畫面，無法比對。"
+   },
+   "missing:2897:14845": {
+    "verdict": "n/a",
+    "note": "「Image to Video」 belongs to a part of the page that is scrolled out of view in this capture.",
+    "note_zh": "「Image to Video」 在這張截圖中已捲出畫面，無法比對。"
+   },
+   "missing:2897:15117": {
+    "verdict": "n/a",
+    "note": "「Character Motion Swap」 belongs to a part of the page that is scrolled out of view in this capture.",
+    "note_zh": "「Character Motion Swap」 在這張截圖中已捲出畫面，無法比對。"
+   },
+   "size:2897:15122": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "home-tile-label-size",
+    "note": "Tile label is about 13 sp, Figma draws 14 pt. Every tile label on this page is the same smaller size.",
+    "note_zh": "圖塊標籤約 13 sp，Figma 為 14 pt；此頁所有圖塊標籤都一樣偏小。"
+   },
+   "size:2897:15127": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "home-tile-label-size",
+    "note": "Tile label is about 13 sp, Figma draws 14 pt. Every tile label on this page is the same smaller size.",
+    "note_zh": "圖塊標籤約 13 sp，Figma 為 14 pt；此頁所有圖塊標籤都一樣偏小。"
+   },
+   "size:2897:15132": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "home-tile-label-size",
+    "note": "Tile label is about 13 sp, Figma draws 14 pt. Every tile label on this page is the same smaller size.",
+    "note_zh": "圖塊標籤約 13 sp，Figma 為 14 pt；此頁所有圖塊標籤都一樣偏小。"
+   },
+   "size:2897:15137": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "home-tile-label-size",
+    "note": "Tile label is about 13 sp, Figma draws 14 pt. Every tile label on this page is the same smaller size.",
+    "note_zh": "圖塊標籤約 13 sp，Figma 為 14 pt；此頁所有圖塊標籤都一樣偏小。"
+   },
+   "size:I2897:14940;1187:7885;1187:7874;138:5126": {
+    "verdict": "ok",
+    "note": "The heading tab is 16 sp Medium as designed; the measure took the bottom bar label instead.",
+    "note_zh": "頁首分頁標題為 16 sp Medium，與 Design 相符；量測誤取了底部導覽列的標籤。"
+   },
+   "unspecced:ai_magic_title_view": {
+    "verdict": "ok",
+    "note": "Drawn in Figma too, or a tile scrolled to another place.",
+    "note_zh": "Figma 也有這個控制項，或只是捲動位置不同的圖塊。"
+   },
+   "unspecced:my_artwork_title_view": {
+    "verdict": "ok",
+    "note": "Drawn in Figma too, or a tile scrolled to another place.",
+    "note_zh": "Figma 也有這個控制項，或只是捲動位置不同的圖塊。"
+   },
+   "unspecced:credit_remain_area": {
+    "verdict": "ok",
+    "note": "Drawn in Figma too, or a tile scrolled to another place.",
+    "note_zh": "Figma 也有這個控制項，或只是捲動位置不同的圖塊。"
+   },
+   "unspecced:24,128": {
+    "verdict": "ok",
+    "note": "Drawn in Figma too, or a tile scrolled to another place.",
+    "note_zh": "Figma 也有這個控制項，或只是捲動位置不同的圖塊。"
+   },
+   "unspecced:192,128": {
+    "verdict": "ok",
+    "note": "Drawn in Figma too, or a tile scrolled to another place.",
+    "note_zh": "Figma 也有這個控制項，或只是捲動位置不同的圖塊。"
+   },
+   "unspecced:layout_premium": {
+    "verdict": "ok",
+    "note": "Drawn in Figma too, or a tile scrolled to another place.",
+    "note_zh": "Figma 也有這個控制項，或只是捲動位置不同的圖塊。"
+   },
+   "unspecced:layout_project": {
+    "verdict": "ok",
+    "note": "Drawn in Figma too, or a tile scrolled to another place.",
+    "note_zh": "Figma 也有這個控制項，或只是捲動位置不同的圖塊。"
+   },
+   "colour:I2897:14940;1187:7885;1187:7874;138:5126": {
+    "verdict": "ok",
+    "note": "The heading tab is white as designed; the blue one is the selected bottom bar label, blue in Figma too.",
+    "note_zh": "頁首分頁標題為白色，與 Design 相符；藍色的是底部導覽列選取中的標籤，Figma 也是藍色。"
+   },
+   "colour:2897:15147": {
+    "verdict": "ok",
+    "note": "This is the tile picture, which comes from the server.",
+    "note_zh": "這是圖塊圖片，內容由伺服器提供。"
+   },
+   "colour:2897:15143": {
+    "verdict": "ok",
+    "note": "This is the tile picture, which comes from the server.",
+    "note_zh": "這是圖塊圖片，內容由伺服器提供。"
+   },
+   "colour:2897:15151": {
+    "verdict": "ok",
+    "note": "This is the tile picture, which comes from the server.",
+    "note_zh": "這是圖塊圖片，內容由伺服器提供。"
+   },
+   "colour:2897:15155": {
+    "verdict": "ok",
+    "note": "This is the tile picture, which comes from the server.",
+    "note_zh": "這是圖塊圖片，內容由伺服器提供。"
+   },
+   "colour:2897:15174": {
+    "verdict": "ok",
+    "note": "This is the tile picture, which comes from the server.",
+    "note_zh": "這是圖塊圖片，內容由伺服器提供。"
+   },
+   "colour:2897:15163": {
+    "verdict": "ok",
+    "note": "This is the tile picture, which comes from the server.",
+    "note_zh": "這是圖塊圖片，內容由伺服器提供。"
+   },
+   "colour:2897:15178": {
+    "verdict": "ok",
+    "note": "This is the tile picture, which comes from the server.",
+    "note_zh": "這是圖塊圖片，內容由伺服器提供。"
+   },
+   "colour:2897:15182": {
+    "verdict": "ok",
+    "note": "This is the tile picture, which comes from the server.",
+    "note_zh": "這是圖塊圖片，內容由伺服器提供。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      320,
+      731,
+      24,
+      24
+     ]
+    },
+    "verdict": "ok",
+    "note": "The 「Mine」 icon shows a Santa face, which looks like a holiday version; the other bar icons match.",
+    "note_zh": "「Mine」 圖示為聖誕老人，應為節慶版本；其他導覽圖示相符。"
+   }
+  },
+  "2907:21011": {
+   "position:2907:21014": {
+    "verdict": "ok",
+    "note": "「Describe your idea」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Describe your idea」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21015;2887:56997": {
+    "verdict": "ok",
+    "note": "「Describe the music, Inst」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Describe the music, Inst」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "lines:I2907:21015;2887:56997": {
+    "verdict": "ok",
+    "note": "The hint takes two lines on both sides; the measure counted the height of the field.",
+    "note_zh": "兩邊的提示文字都是兩行；量測誤把欄位高度算成行數。"
+   },
+   "position:I2907:21015;2887:57003": {
+    "verdict": "ok",
+    "note": "「0/5000」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「0/5000」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21015;2887:62554;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "「Mood」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Mood」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21015;2887:62554;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "「Theme」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Theme」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2907:21019": {
+    "verdict": "ok",
+    "note": "「Import Reference Image(0」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Import Reference Image(0」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2907:21020": {
+    "verdict": "ok",
+    "note": "「(Optional)」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「(Optional)」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21021;2895:13713": {
+    "verdict": "ok",
+    "note": "「Add images to shape your」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Add images to shape your」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21024;2895:13792": {
+    "verdict": "ok",
+    "note": "「01:30」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「01:30」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21024;2895:13796": {
+    "verdict": "ok",
+    "note": "「Number of song」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Number of song」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21024;2895:13797": {
+    "verdict": "ok",
+    "note": "「2」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「2」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21027;931:2388;315:8365": {
+    "verdict": "ok",
+    "note": "「Generate Song」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Generate Song」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21027;931:2388;325:186": {
+    "verdict": "ok",
+    "note": "「10」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「10」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2907:21028": {
+    "verdict": "ok",
+    "note": "「Charge 5 credits per son」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Charge 5 credits per son」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21032;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "「182」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「182」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "control:I2907:21015;2887:62554;3308:11233;12765:5630": {
+    "verdict": "ok",
+    "note": "The control is there on the screenshot, at the designed place.",
+    "note_zh": "截圖上有此控制項，位置與 Design 相符。"
+   },
+   "control:I2907:21015;2887:62554;3308:11234;12765:5630": {
+    "verdict": "ok",
+    "note": "The control is there on the screenshot, at the designed place.",
+    "note_zh": "截圖上有此控制項，位置與 Design 相符。"
+   },
+   "control:I2907:21024;2895:13793": {
+    "verdict": "ok",
+    "note": "The slider is there with the same track and knob. The knob stands where its value puts it.",
+    "note_zh": "滑桿存在，軌道與圓鈕樣式相同；圓鈕位置依數值而定。"
+   },
+   "control:I2907:21024;2895:13798": {
+    "verdict": "ok",
+    "note": "The slider is there with the same track and knob. The knob stands where its value puts it.",
+    "note_zh": "滑桿存在，軌道與圓鈕樣式相同；圓鈕位置依數值而定。"
+   },
+   "control:I2907:21032;227:4733": {
+    "verdict": "ok",
+    "note": "The control is there on the screenshot, at the designed place.",
+    "note_zh": "截圖上有此控制項，位置與 Design 相符。"
+   },
+   "control:I2907:21032;245:1504": {
+    "verdict": "ok",
+    "note": "The control is there on the screenshot, at the designed place.",
+    "note_zh": "截圖上有此控制項，位置與 Design 相符。"
+   },
+   "padding:I2907:21015;2887:57000": {
+    "verdict": "ok",
+    "note": "The spacing around 「Vocal」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Vocal」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21015;2887:57003": {
+    "verdict": "ok",
+    "note": "The spacing around 「0/5000」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「0/5000」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21015;2887:62554;3308:11232;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Genre」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Genre」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21015;2887:62554;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Mood」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Mood」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21015;2887:62554;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Theme」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Theme」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21021;2895:13713": {
+    "verdict": "ok",
+    "note": "The spacing around 「Add images to shape your」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Add images to shape your」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21024;2895:13791": {
+    "verdict": "ok",
+    "note": "The spacing around 「Estimated song length」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Estimated song length」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21024;2895:13792": {
+    "verdict": "ok",
+    "note": "The spacing around 「01:30」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「01:30」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21024;2895:13796": {
+    "verdict": "ok",
+    "note": "The spacing around 「Number of song」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Number of song」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21024;2895:13797": {
+    "verdict": "ok",
+    "note": "The spacing around 「2」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「2」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "align:I2907:21027;931:2388;325:186": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred in the button as one group, as designed.",
+    "note_zh": "文字、點數圖示與數字以整組置中於按鈕內，與 Design 相符。"
+   },
+   "padding:I2907:21032;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The pill has the same inner spacing; only the balance has another number of digits.",
+    "note_zh": "點數膠囊的內距相同，只是餘額位數不同。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "credit-pill-outline",
+    "note": "The credit pill outline is one flat green (#1EF5B5); Figma draws a gradient from green to light blue. The AI Magic page of the app does show a gradient.",
+    "note_zh": "點數膠囊外框為單一綠色（#1EF5B5），Figma 為綠到淺藍的漸層；App 的 AI Magic 頁則有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      74,
+      276,
+      36,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "vocal-toggle-knob",
+    "note": "With 「Vocal」 off, the knob is grey (#9D9EA1) and a little smaller; Figma draws it white. It reads as disabled although it can be switched on.",
+    "note_zh": "「Vocal」 關閉時圓鈕為灰色（#9D9EA1）且略小，Figma 為白色；看起來像停用，但其實可以開啟。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      84,
+      325,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "thin-icon-stroke",
+    "note": "Small line icons (dropdown arrows, menu tick, the X on images) are drawn with a thinner line than in Figma.",
+    "note_zh": "小型線條圖示（下拉箭頭、選單勾選、圖片上的 X）的線條比 Figma 細。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "prompt-divider",
+    "note": "The divider above the tag buttons is a thinner, lighter line (1 dp, #363B43); Figma draws 2 pt in #252C35.",
+    "note_zh": "標籤按鈕上方的分隔線較細且較亮（1 dp、#363B43），Figma 為 2 pt、#252C35。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      425,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "import-image-icon-colour",
+    "note": "The add-image icon is pure white; Figma draws it light grey (#CBD5E1), like the text beside it.",
+    "note_zh": "加入圖片的圖示為純白，Figma 為淺灰（#CBD5E1），與旁邊文字同色。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      550,
+      319,
+      80
+     ]
+    },
+    "verdict": "ok",
+    "note": "Knob places differ from Figma because they follow the values: 01:30 stands at about 40 % and 2 at about 20 %. Figma puts both knobs at the same 35 %, whatever the value.",
+    "note_zh": "圓鈕位置與 Figma 不同，是因為依數值顯示：01:30 約在 40 %，2 約在 20 %；Figma 則不論數值都畫在 35 %。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "The disabled button has the same size; its grey is only slightly more neutral than in Figma.",
+    "note_zh": "停用按鈕的大小相同，灰色只比 Figma 稍微中性一點。"
+   }
+  },
+  "2885:55441": {
+   "position:2885:55445": {
+    "verdict": "ok",
+    "note": "「Describe your idea」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Describe your idea」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2892:34491;2887:56997": {
+    "verdict": "ok",
+    "note": "「Describe the music, Inst」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Describe the music, Inst」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "lines:I2892:34491;2887:56997": {
+    "verdict": "ok",
+    "note": "The hint takes two lines on both sides; the measure counted the height of the field.",
+    "note_zh": "兩邊的提示文字都是兩行；量測誤把欄位高度算成行數。"
+   },
+   "position:I2892:34491;2887:57003": {
+    "verdict": "ok",
+    "note": "「0/5000」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「0/5000」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2892:34491;2887:62554;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "「Mood」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Mood」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2892:34491;2887:62554;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "「Theme」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Theme」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2885:55492": {
+    "verdict": "ok",
+    "note": "「Import Reference Image(0」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Import Reference Image(0」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2885:55493": {
+    "verdict": "ok",
+    "note": "「(Optional)」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「(Optional)」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2895:13771;2895:13713": {
+    "verdict": "ok",
+    "note": "「Add images to shape your」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Add images to shape your」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2895:14252;2895:13792": {
+    "verdict": "ok",
+    "note": "「01:30」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「01:30」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2895:14252;2895:13796": {
+    "verdict": "ok",
+    "note": "「Number of song」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Number of song」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2895:14252;2895:13797": {
+    "verdict": "ok",
+    "note": "「2」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「2」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2885:55511;931:2388;315:8365": {
+    "verdict": "ok",
+    "note": "「Generate Song」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Generate Song」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2885:55511;931:2388;325:186": {
+    "verdict": "ok",
+    "note": "「10」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「10」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2885:55512": {
+    "verdict": "ok",
+    "note": "「Charge 5 credits per son」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Charge 5 credits per son」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2885:55516;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "「182」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「182」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "control:I2892:34491;2887:62554;3308:11233;12765:5630": {
+    "verdict": "ok",
+    "note": "The control is there on the screenshot, at the designed place.",
+    "note_zh": "截圖上有此控制項，位置與 Design 相符。"
+   },
+   "control:I2892:34491;2887:62554;3308:11234;12765:5630": {
+    "verdict": "ok",
+    "note": "The control is there on the screenshot, at the designed place.",
+    "note_zh": "截圖上有此控制項，位置與 Design 相符。"
+   },
+   "control:I2895:14252;2895:13793": {
+    "verdict": "ok",
+    "note": "The slider is there with the same track and knob. The knob stands where its value puts it.",
+    "note_zh": "滑桿存在，軌道與圓鈕樣式相同；圓鈕位置依數值而定。"
+   },
+   "control:I2895:14252;2895:13798": {
+    "verdict": "ok",
+    "note": "The slider is there with the same track and knob. The knob stands where its value puts it.",
+    "note_zh": "滑桿存在，軌道與圓鈕樣式相同；圓鈕位置依數值而定。"
+   },
+   "control:I2885:55516;227:4733": {
+    "verdict": "ok",
+    "note": "The control is there on the screenshot, at the designed place.",
+    "note_zh": "截圖上有此控制項，位置與 Design 相符。"
+   },
+   "control:I2885:55516;245:1504": {
+    "verdict": "ok",
+    "note": "The control is there on the screenshot, at the designed place.",
+    "note_zh": "截圖上有此控制項，位置與 Design 相符。"
+   },
+   "padding:I2892:34491;2887:57000": {
+    "verdict": "ok",
+    "note": "The spacing around 「Vocal」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Vocal」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2892:34491;2887:57003": {
+    "verdict": "ok",
+    "note": "The spacing around 「0/5000」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「0/5000」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2892:34491;2887:62554;3308:11232;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Genre」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Genre」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2892:34491;2887:62554;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Mood」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Mood」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2892:34491;2887:62554;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Theme」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Theme」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2895:13771;2895:13713": {
+    "verdict": "ok",
+    "note": "The spacing around 「Add images to shape your」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Add images to shape your」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2895:14252;2895:13791": {
+    "verdict": "ok",
+    "note": "The spacing around 「Estimated song length」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Estimated song length」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2895:14252;2895:13792": {
+    "verdict": "ok",
+    "note": "The spacing around 「01:30」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「01:30」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2895:14252;2895:13796": {
+    "verdict": "ok",
+    "note": "The spacing around 「Number of song」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Number of song」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2895:14252;2895:13797": {
+    "verdict": "ok",
+    "note": "The spacing around 「2」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「2」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "align:I2885:55511;931:2388;325:186": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred in the button as one group, as designed.",
+    "note_zh": "文字、點數圖示與數字以整組置中於按鈕內，與 Design 相符。"
+   },
+   "padding:I2885:55516;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The pill has the same inner spacing; only the balance has another number of digits.",
+    "note_zh": "點數膠囊的內距相同，只是餘額位數不同。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "credit-pill-outline",
+    "note": "The credit pill outline is one flat green (#1EF5B5); Figma draws a gradient from green to light blue. The AI Magic page of the app does show a gradient.",
+    "note_zh": "點數膠囊外框為單一綠色（#1EF5B5），Figma 為綠到淺藍的漸層；App 的 AI Magic 頁則有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      74,
+      276,
+      36,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "vocal-toggle-knob",
+    "note": "With 「Vocal」 off, the knob is grey (#9D9EA1) and a little smaller; Figma draws it white. It reads as disabled although it can be switched on.",
+    "note_zh": "「Vocal」 關閉時圓鈕為灰色（#9D9EA1）且略小，Figma 為白色；看起來像停用，但其實可以開啟。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      84,
+      325,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "thin-icon-stroke",
+    "note": "Small line icons (dropdown arrows, menu tick, the X on images) are drawn with a thinner line than in Figma.",
+    "note_zh": "小型線條圖示（下拉箭頭、選單勾選、圖片上的 X）的線條比 Figma 細。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "prompt-divider",
+    "note": "The divider above the tag buttons is a thinner, lighter line (1 dp, #363B43); Figma draws 2 pt in #252C35.",
+    "note_zh": "標籤按鈕上方的分隔線較細且較亮（1 dp、#363B43），Figma 為 2 pt、#252C35。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      425,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "import-image-icon-colour",
+    "note": "The add-image icon is pure white; Figma draws it light grey (#CBD5E1), like the text beside it.",
+    "note_zh": "加入圖片的圖示為純白，Figma 為淺灰（#CBD5E1），與旁邊文字同色。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      550,
+      319,
+      80
+     ]
+    },
+    "verdict": "ok",
+    "note": "Knob places differ from Figma because they follow the values: 01:30 stands at about 40 % and 2 at about 20 %. Figma puts both knobs at the same 35 %, whatever the value.",
+    "note_zh": "圓鈕位置與 Figma 不同，是因為依數值顯示：01:30 約在 40 %，2 約在 20 %；Figma 則不論數值都畫在 35 %。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "The disabled button has the same size; its grey is only slightly more neutral than in Figma.",
+    "note_zh": "停用按鈕的大小相同，灰色只比 Figma 稍微中性一點。"
+   }
+  },
+  "2897:14458": {
+   "position:2897:14461": {
+    "verdict": "ok",
+    "note": "「Describe your idea」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Describe your idea」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2897:14462;2887:57894": {
+    "verdict": "ok",
+    "note": "「Blend musical elements f」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Blend musical elements f」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2897:14462;2887:57900": {
+    "verdict": "ok",
+    "note": "「73/5000」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「73/5000」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2897:14462;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "「Mood」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Mood」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2897:14462;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "「Theme」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Theme」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2897:14466": {
+    "verdict": "ok",
+    "note": "「Import Reference Image(0」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Import Reference Image(0」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2897:14467": {
+    "verdict": "ok",
+    "note": "「(Optional)」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「(Optional)」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2897:14468;2895:13713": {
+    "verdict": "ok",
+    "note": "「Add images to shape your」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Add images to shape your」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2897:14471;2895:13792": {
+    "verdict": "ok",
+    "note": "「01:30」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「01:30」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2897:14471;2895:13796": {
+    "verdict": "ok",
+    "note": "「Number of song」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Number of song」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2897:14471;2895:13797": {
+    "verdict": "ok",
+    "note": "「2」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「2」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2897:14474;931:2392;315:8365": {
+    "verdict": "ok",
+    "note": "「Generate Song」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Generate Song」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2897:14474;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "「10」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「10」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2897:14475": {
+    "verdict": "ok",
+    "note": "「Charge 5 credits per son」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Charge 5 credits per son」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2897:14479;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "「182」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「182」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "padding:I2897:14462;2887:57897": {
+    "verdict": "ok",
+    "note": "The spacing around 「Vocal」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Vocal」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2897:14462;2887:57900": {
+    "verdict": "ok",
+    "note": "The spacing around 「73/5000」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「73/5000」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2897:14462;2887:62573;3308:11232;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Genre」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Genre」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2897:14462;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Mood」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Mood」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2897:14462;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Theme」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Theme」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2897:14468;2895:13713": {
+    "verdict": "ok",
+    "note": "The spacing around 「Add images to shape your」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Add images to shape your」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2897:14471;2895:13791": {
+    "verdict": "ok",
+    "note": "The spacing around 「Estimated song length」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Estimated song length」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2897:14471;2895:13792": {
+    "verdict": "ok",
+    "note": "The spacing around 「01:30」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「01:30」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2897:14471;2895:13796": {
+    "verdict": "ok",
+    "note": "The spacing around 「Number of song」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Number of song」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2897:14471;2895:13797": {
+    "verdict": "ok",
+    "note": "The spacing around 「2」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「2」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "align:I2897:14474;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred in the button as one group, as designed.",
+    "note_zh": "文字、點數圖示與數字以整組置中於按鈕內，與 Design 相符。"
+   },
+   "padding:I2897:14479;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The pill has the same inner spacing; only the balance has another number of digits.",
+    "note_zh": "點數膠囊的內距相同，只是餘額位數不同。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "credit-pill-outline",
+    "note": "The credit pill outline is one flat green (#1EF5B5); Figma draws a gradient from green to light blue. The AI Magic page of the app does show a gradient.",
+    "note_zh": "點數膠囊外框為單一綠色（#1EF5B5），Figma 為綠到淺藍的漸層；App 的 AI Magic 頁則有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      74,
+      276,
+      36,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "vocal-toggle-knob",
+    "note": "With 「Vocal」 off, the knob is grey (#9D9EA1) and a little smaller; Figma draws it white. It reads as disabled although it can be switched on.",
+    "note_zh": "「Vocal」 關閉時圓鈕為灰色（#9D9EA1）且略小，Figma 為白色；看起來像停用，但其實可以開啟。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      84,
+      325,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "thin-icon-stroke",
+    "note": "Small line icons (dropdown arrows, menu tick, the X on images) are drawn with a thinner line than in Figma.",
+    "note_zh": "小型線條圖示（下拉箭頭、選單勾選、圖片上的 X）的線條比 Figma 細。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "prompt-divider",
+    "note": "The divider above the tag buttons is a thinner, lighter line (1 dp, #363B43); Figma draws 2 pt in #252C35.",
+    "note_zh": "標籤按鈕上方的分隔線較細且較亮（1 dp、#363B43），Figma 為 2 pt、#252C35。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      425,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "import-image-icon-colour",
+    "note": "The add-image icon is pure white; Figma draws it light grey (#CBD5E1), like the text beside it.",
+    "note_zh": "加入圖片的圖示為純白，Figma 為淺灰（#CBD5E1），與旁邊文字同色。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      550,
+      319,
+      80
+     ]
+    },
+    "verdict": "ok",
+    "note": "Knob places differ from Figma because they follow the values: 01:30 stands at about 40 % and 2 at about 20 %. Figma puts both knobs at the same 35 %, whatever the value.",
+    "note_zh": "圓鈕位置與 Figma 不同，是因為依數值顯示：01:30 約在 40 %，2 約在 20 %；Figma 則不論數值都畫在 35 %。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "The bottom button has the same height (44), shape and side margins as in Figma.",
+    "note_zh": "底部按鈕的高度（44）、形狀與左右邊距與 Figma 相符。"
+   }
+  },
+  "2907:21315": {
+   "copy:I2907:21319;2887:62865": {
+    "verdict": "ok",
+    "note": "Same sample prompt; the field is scrolled to its end, and the length differs only by the sample.",
+    "note_zh": "提示文字內容相同，只是欄位捲到結尾，長度差異來自範例文字。"
+   },
+   "position:2907:21318": {
+    "verdict": "ok",
+    "note": "「Describe your idea」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Describe your idea」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21319;2887:62871": {
+    "verdict": "ok",
+    "note": "「285/5000」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「285/5000」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21319;2887:62874;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "「Mood」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Mood」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21319;2887:62874;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "「Theme」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Theme」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2907:21324": {
+    "verdict": "ok",
+    "note": "「(Optional)」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「(Optional)」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21325;2895:13713": {
+    "verdict": "ok",
+    "note": "「Add images to shape your」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Add images to shape your」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21328;2895:13792": {
+    "verdict": "ok",
+    "note": "「01:30」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「01:30」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21328;2895:13796": {
+    "verdict": "ok",
+    "note": "「Number of song」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Number of song」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21328;2895:13797": {
+    "verdict": "ok",
+    "note": "「2」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「2」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21331;931:2392;315:8365": {
+    "verdict": "ok",
+    "note": "「Generate Song」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Generate Song」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21331;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "「10」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「10」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2907:21332": {
+    "verdict": "ok",
+    "note": "「Charge 5 credits per son」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Charge 5 credits per son」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21336;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "「182」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「182」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "padding:I2907:21319;2887:62868": {
+    "verdict": "ok",
+    "note": "The spacing around 「Vocal」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Vocal」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21319;2887:62871": {
+    "verdict": "ok",
+    "note": "The spacing around 「285/5000」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「285/5000」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21319;2887:62874;3308:11232;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Genre」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Genre」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21319;2887:62874;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Mood」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Mood」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21319;2887:62874;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Theme」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Theme」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21325;2895:13713": {
+    "verdict": "ok",
+    "note": "The spacing around 「Add images to shape your」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Add images to shape your」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21328;2895:13791": {
+    "verdict": "ok",
+    "note": "The spacing around 「Estimated song length」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Estimated song length」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21328;2895:13792": {
+    "verdict": "ok",
+    "note": "The spacing around 「01:30」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「01:30」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21328;2895:13796": {
+    "verdict": "ok",
+    "note": "The spacing around 「Number of song」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Number of song」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21328;2895:13797": {
+    "verdict": "ok",
+    "note": "The spacing around 「2」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「2」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "align:I2907:21331;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred in the button as one group, as designed.",
+    "note_zh": "文字、點數圖示與數字以整組置中於按鈕內，與 Design 相符。"
+   },
+   "padding:I2907:21336;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The pill has the same inner spacing; only the balance has another number of digits.",
+    "note_zh": "點數膠囊的內距相同，只是餘額位數不同。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "credit-pill-outline",
+    "note": "The credit pill outline is one flat green (#1EF5B5); Figma draws a gradient from green to light blue. The AI Magic page of the app does show a gradient.",
+    "note_zh": "點數膠囊外框為單一綠色（#1EF5B5），Figma 為綠到淺藍的漸層；App 的 AI Magic 頁則有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      74,
+      276,
+      36,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "vocal-toggle-knob",
+    "note": "With 「Vocal」 off, the knob is grey (#9D9EA1) and a little smaller; Figma draws it white. It reads as disabled although it can be switched on.",
+    "note_zh": "「Vocal」 關閉時圓鈕為灰色（#9D9EA1）且略小，Figma 為白色；看起來像停用，但其實可以開啟。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      84,
+      325,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "thin-icon-stroke",
+    "note": "Small line icons (dropdown arrows, menu tick, the X on images) are drawn with a thinner line than in Figma.",
+    "note_zh": "小型線條圖示（下拉箭頭、選單勾選、圖片上的 X）的線條比 Figma 細。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "prompt-divider",
+    "note": "The divider above the tag buttons is a thinner, lighter line (1 dp, #363B43); Figma draws 2 pt in #252C35.",
+    "note_zh": "標籤按鈕上方的分隔線較細且較亮（1 dp、#363B43），Figma 為 2 pt、#252C35。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      425,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "import-image-icon-colour",
+    "note": "The add-image icon is pure white; Figma draws it light grey (#CBD5E1), like the text beside it.",
+    "note_zh": "加入圖片的圖示為純白，Figma 為淺灰（#CBD5E1），與旁邊文字同色。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      550,
+      319,
+      80
+     ]
+    },
+    "verdict": "ok",
+    "note": "Knob places differ from Figma because they follow the values: 01:30 stands at about 40 % and 2 at about 20 %. Figma puts both knobs at the same 35 %, whatever the value.",
+    "note_zh": "圓鈕位置與 Figma 不同，是因為依數值顯示：01:30 約在 40 %，2 約在 20 %；Figma 則不論數值都畫在 35 %。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "The bottom button has the same height (44), shape and side margins as in Figma.",
+    "note_zh": "底部按鈕的高度（44）、形狀與左右邊距與 Figma 相符。"
+   }
+  },
+  "2907:22152": {
+   "position:2907:22155": {
+    "verdict": "ok",
+    "note": "「Describe your idea」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Describe your idea」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22156;2887:57894": {
+    "verdict": "ok",
+    "note": "「Blend musical elements f」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Blend musical elements f」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22156;2887:57900": {
+    "verdict": "ok",
+    "note": "「73/5000」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「73/5000」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22156;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "「Mood」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Mood」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22156;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "「Theme」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Theme」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2907:22160": {
+    "verdict": "ok",
+    "note": "「Import Reference Image(0」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Import Reference Image(0」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2907:22161": {
+    "verdict": "ok",
+    "note": "「(Optional)」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「(Optional)」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22162;2895:13713": {
+    "verdict": "ok",
+    "note": "「Add images to shape your」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Add images to shape your」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22165;2895:14088;2895:13888": {
+    "verdict": "ok",
+    "note": "「Female」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Female」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22165;2895:14102;2895:13888": {
+    "verdict": "ok",
+    "note": "「English」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「English」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22165;2895:13825": {
+    "verdict": "ok",
+    "note": "「Estimated song length」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Estimated song length」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22165;2895:13826": {
+    "verdict": "ok",
+    "note": "「01:30」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「01:30」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22165;2895:13830": {
+    "verdict": "ok",
+    "note": "「Number of song」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Number of song」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22165;2895:13831": {
+    "verdict": "ok",
+    "note": "「2」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「2」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22168;931:2392;315:8365": {
+    "verdict": "ok",
+    "note": "「Generate Song」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Generate Song」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22168;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "「10」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「10」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2907:22169": {
+    "verdict": "ok",
+    "note": "「Charge 5 credits per son」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Charge 5 credits per son」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22173;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "「182」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「182」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "control:I2907:22165;2895:13859": {
+    "verdict": "ok",
+    "note": "The control is there on the screenshot, at the designed place.",
+    "note_zh": "截圖上有此控制項，位置與 Design 相符。"
+   },
+   "control:I2907:22165;2895:13868": {
+    "verdict": "ok",
+    "note": "The control is there on the screenshot, at the designed place.",
+    "note_zh": "截圖上有此控制項，位置與 Design 相符。"
+   },
+   "control:I2907:22165;2895:13827": {
+    "verdict": "ok",
+    "note": "The slider is there with the same track and knob. The knob stands where its value puts it.",
+    "note_zh": "滑桿存在，軌道與圓鈕樣式相同；圓鈕位置依數值而定。"
+   },
+   "control:I2907:22165;2895:13832": {
+    "verdict": "ok",
+    "note": "The slider is there with the same track and knob. The knob stands where its value puts it.",
+    "note_zh": "滑桿存在，軌道與圓鈕樣式相同；圓鈕位置依數值而定。"
+   },
+   "unspecced:iv_vocal_gender_info": {
+    "verdict": "ok",
+    "note": "Drawn in Figma too, slightly shifted by the wider phone.",
+    "note_zh": "Figma 也有此控制項，只因手機較寬而略有位移。"
+   },
+   "unspecced:iv_language_info": {
+    "verdict": "ok",
+    "note": "Drawn in Figma too, slightly shifted by the wider phone.",
+    "note_zh": "Figma 也有此控制項，只因手機較寬而略有位移。"
+   },
+   "padding:I2907:22156;2887:57897": {
+    "verdict": "ok",
+    "note": "The spacing around 「Vocal」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Vocal」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22156;2887:57900": {
+    "verdict": "ok",
+    "note": "The spacing around 「73/5000」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「73/5000」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22156;2887:62573;3308:11232;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Genre」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Genre」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22156;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Mood」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Mood」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22156;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Theme」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Theme」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22162;2895:13713": {
+    "verdict": "ok",
+    "note": "The spacing around 「Add images to shape your」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Add images to shape your」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22165;2895:13858": {
+    "verdict": "ok",
+    "note": "The spacing around 「Vocal Gender」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Vocal Gender」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22165;2895:14088;2895:13888": {
+    "verdict": "ok",
+    "note": "The spacing around 「Female」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Female」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22165;2895:13867": {
+    "verdict": "ok",
+    "note": "The spacing around 「Language」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Language」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22165;2895:14102;2895:13888": {
+    "verdict": "ok",
+    "note": "The spacing around 「English」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「English」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22165;2895:13825": {
+    "verdict": "ok",
+    "note": "The spacing around 「Estimated song length」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Estimated song length」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "align:I2907:22165;2895:13826": {
+    "verdict": "ok",
+    "note": "「01:30」 is on the row of its label, as designed.",
+    "note_zh": "「01:30」 與其標籤同列，與 Design 相符。"
+   },
+   "padding:I2907:22165;2895:13830": {
+    "verdict": "ok",
+    "note": "The spacing around 「Number of song」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Number of song」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22165;2895:13831": {
+    "verdict": "ok",
+    "note": "The spacing around 「2」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「2」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "align:I2907:22168;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred in the button as one group, as designed.",
+    "note_zh": "文字、點數圖示與數字以整組置中於按鈕內，與 Design 相符。"
+   },
+   "padding:I2907:22173;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The pill has the same inner spacing; only the balance has another number of digits.",
+    "note_zh": "點數膠囊的內距相同，只是餘額位數不同。"
+   },
+   "colour:I2907:22168;931:2392": {
+    "verdict": "ok",
+    "note": "「Generate Song」 is the same blue as in Figma; another area was sampled.",
+    "note_zh": "「Generate Song」 按鈕的藍色與 Figma 相同；量測取到了其他區域。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "credit-pill-outline",
+    "note": "The credit pill outline is one flat green (#1EF5B5); Figma draws a gradient from green to light blue. The AI Magic page of the app does show a gradient.",
+    "note_zh": "點數膠囊外框為單一綠色（#1EF5B5），Figma 為綠到淺藍的漸層；App 的 AI Magic 頁則有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      84,
+      325,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "thin-icon-stroke",
+    "note": "Small line icons (dropdown arrows, menu tick, the X on images) are drawn with a thinner line than in Figma.",
+    "note_zh": "小型線條圖示（下拉箭頭、選單勾選、圖片上的 X）的線條比 Figma 細。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "prompt-divider",
+    "note": "The divider above the tag buttons is a thinner, lighter line (1 dp, #363B43); Figma draws 2 pt in #252C35.",
+    "note_zh": "標籤按鈕上方的分隔線較細且較亮（1 dp、#363B43），Figma 為 2 pt、#252C35。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      425,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "import-image-icon-colour",
+    "note": "The add-image icon is pure white; Figma draws it light grey (#CBD5E1), like the text beside it.",
+    "note_zh": "加入圖片的圖示為純白，Figma 為淺灰（#CBD5E1），與旁邊文字同色。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      638,
+      319,
+      80
+     ]
+    },
+    "verdict": "ok",
+    "note": "Knob places differ from Figma because they follow the values: 01:30 stands at about 40 % and 2 at about 20 %. Figma puts both knobs at the same 35 %, whatever the value.",
+    "note_zh": "圓鈕位置與 Figma 不同，是因為依數值顯示：01:30 約在 40 %，2 約在 20 %；Figma 則不論數值都畫在 35 %。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "The bottom button has the same height (44), shape and side margins as in Figma.",
+    "note_zh": "底部按鈕的高度（44）、形狀與左右邊距與 Figma 相符。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      115,
+      530,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "info-icon-colour",
+    "note": "The info icons beside 「Vocal Gender」 and 「Language」 are pure white; Figma draws them light grey (about #C0C8D4).",
+    "note_zh": "「Vocal Gender」 與 「Language」 旁的說明圖示為純白，Figma 為淺灰（約 #C0C8D4）。"
+   }
+  },
+  "2907:22385": {
+   "missing:I2907:22590;2895:14114": {
+    "verdict": "ok",
+    "note": "「Female」 is there as the first, ticked row of the menu.",
+    "note_zh": "「Female」 有顯示，為選單第一列且已勾選。"
+   },
+   "position:2907:22388": {
+    "verdict": "ok",
+    "note": "「Describe your idea」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Describe your idea」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22389;2887:57894": {
+    "verdict": "ok",
+    "note": "「Blend musical elements f」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Blend musical elements f」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22389;2887:57900": {
+    "verdict": "ok",
+    "note": "「73/5000」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「73/5000」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22389;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "「Mood」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Mood」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22389;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "「Theme」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Theme」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2907:22393": {
+    "verdict": "ok",
+    "note": "「Import Reference Image(0」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Import Reference Image(0」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2907:22394": {
+    "verdict": "ok",
+    "note": "「(Optional)」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「(Optional)」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22406;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "「182」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「182」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "unspecced:iv_vocal_gender_info": {
+    "verdict": "ok",
+    "note": "Drawn in Figma too, slightly shifted by the wider phone.",
+    "note_zh": "Figma 也有此控制項，只因手機較寬而略有位移。"
+   },
+   "unspecced:iv_language_info": {
+    "verdict": "ok",
+    "note": "Drawn in Figma too, slightly shifted by the wider phone.",
+    "note_zh": "Figma 也有此控制項，只因手機較寬而略有位移。"
+   },
+   "padding:I2907:22389;2887:57897": {
+    "verdict": "ok",
+    "note": "The spacing around 「Vocal」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Vocal」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22389;2887:57900": {
+    "verdict": "ok",
+    "note": "The spacing around 「73/5000」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「73/5000」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22389;2887:62573;3308:11232;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Genre」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Genre」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22389;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Mood」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Mood」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22389;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Theme」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Theme」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22395;2895:13713": {
+    "verdict": "ok",
+    "note": "The spacing around 「Add images to shape your」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Add images to shape your」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22398;2895:13858": {
+    "verdict": "ok",
+    "note": "The spacing around 「Vocal Gender」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Vocal Gender」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22398;2895:14088;2895:13957": {
+    "verdict": "ok",
+    "note": "The spacing around 「Female」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Female」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22398;2895:13867": {
+    "verdict": "ok",
+    "note": "The spacing around 「Language」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Language」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22398;2895:14102;2895:13888": {
+    "verdict": "ok",
+    "note": "The spacing around 「English」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「English」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22398;2895:13825": {
+    "verdict": "ok",
+    "note": "The spacing around 「Estimated song length」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Estimated song length」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "align:I2907:22398;2895:13826": {
+    "verdict": "ok",
+    "note": "「01:30」 is on the row of its label, as designed.",
+    "note_zh": "「01:30」 與其標籤同列，與 Design 相符。"
+   },
+   "padding:I2907:22398;2895:13830": {
+    "verdict": "ok",
+    "note": "The spacing around 「Number of song」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Number of song」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22398;2895:13831": {
+    "verdict": "ok",
+    "note": "The spacing around 「2」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「2」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22591;2895:14120": {
+    "verdict": "ok",
+    "note": "The spacing around 「Male」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Male」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "align:I2907:22401;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred in the button as one group, as designed.",
+    "note_zh": "文字、點數圖示與數字以整組置中於按鈕內，與 Design 相符。"
+   },
+   "padding:I2907:22406;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The pill has the same inner spacing; only the balance has another number of digits.",
+    "note_zh": "點數膠囊的內距相同，只是餘額位數不同。"
+   },
+   "colour:I2907:22401;931:2392": {
+    "verdict": "ok",
+    "note": "「Generate Song」 is the same blue as in Figma; another area was sampled.",
+    "note_zh": "「Generate Song」 按鈕的藍色與 Figma 相同；量測取到了其他區域。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "credit-pill-outline",
+    "note": "The credit pill outline is one flat green (#1EF5B5); Figma draws a gradient from green to light blue. The AI Magic page of the app does show a gradient.",
+    "note_zh": "點數膠囊外框為單一綠色（#1EF5B5），Figma 為綠到淺藍的漸層；App 的 AI Magic 頁則有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      84,
+      325,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "thin-icon-stroke",
+    "note": "Small line icons (dropdown arrows, menu tick, the X on images) are drawn with a thinner line than in Figma.",
+    "note_zh": "小型線條圖示（下拉箭頭、選單勾選、圖片上的 X）的線條比 Figma 細。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "prompt-divider",
+    "note": "The divider above the tag buttons is a thinner, lighter line (1 dp, #363B43); Figma draws 2 pt in #252C35.",
+    "note_zh": "標籤按鈕上方的分隔線較細且較亮（1 dp、#363B43），Figma 為 2 pt、#252C35。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      425,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "import-image-icon-colour",
+    "note": "The add-image icon is pure white; Figma draws it light grey (#CBD5E1), like the text beside it.",
+    "note_zh": "加入圖片的圖示為純白，Figma 為淺灰（#CBD5E1），與旁邊文字同色。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      638,
+      319,
+      80
+     ]
+    },
+    "verdict": "ok",
+    "note": "Knob places differ from Figma because they follow the values: 01:30 stands at about 40 % and 2 at about 20 %. Figma puts both knobs at the same 35 %, whatever the value.",
+    "note_zh": "圓鈕位置與 Figma 不同，是因為依數值顯示：01:30 約在 40 %，2 約在 20 %；Figma 則不論數值都畫在 35 %。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "The bottom button has the same height (44), shape and side margins as in Figma.",
+    "note_zh": "底部按鈕的高度（44）、形狀與左右邊距與 Figma 相符。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      115,
+      530,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "info-icon-colour",
+    "note": "The info icons beside 「Vocal Gender」 and 「Language」 are pure white; Figma draws them light grey (about #C0C8D4).",
+    "note_zh": "「Vocal Gender」 與 「Language」 旁的說明圖示為純白，Figma 為淺灰（約 #C0C8D4）。"
+   },
+   "visual:8": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      199,
+      438,
+      160,
+      80
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "dropdown-menu-corners",
+    "note": "The menu fill has square corners that stick out over the rounded outline; in Figma the fill follows the rounded corners.",
+    "note_zh": "選單底色為直角，超出圓角外框；Figma 的底色會跟著圓角。"
+   }
+  },
+  "2907:22598": {
+   "missing:I2907:22806;2895:14114": {
+    "verdict": "ok",
+    "note": "「English」 is there as the first, ticked row of the menu.",
+    "note_zh": "「English」 有顯示，為選單第一列且已勾選。"
+   },
+   "missing:I2907:22811;2895:14120": {
+    "verdict": "n/a",
+    "note": "「Italian」 is not in the visible part of the scrolling list; see the item on the language order.",
+    "note_zh": "「Italian」 不在可捲動清單目前可見的範圍內；請見語言順序的項目。"
+   },
+   "missing:I2907:22812;2895:14120": {
+    "verdict": "n/a",
+    "note": "「Korean」 is not in the visible part of the scrolling list; see the item on the language order.",
+    "note_zh": "「Korean」 不在可捲動清單目前可見的範圍內；請見語言順序的項目。"
+   },
+   "position:2907:22601": {
+    "verdict": "ok",
+    "note": "「Describe your idea」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Describe your idea」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22602;2887:57894": {
+    "verdict": "ok",
+    "note": "「Blend musical elements f」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Blend musical elements f」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22602;2887:57900": {
+    "verdict": "ok",
+    "note": "「73/5000」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「73/5000」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22602;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "「Mood」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Mood」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22602;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "「Theme」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Theme」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2907:22606": {
+    "verdict": "ok",
+    "note": "「Import Reference Image(0」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Import Reference Image(0」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2907:22607": {
+    "verdict": "ok",
+    "note": "「(Optional)」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「(Optional)」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22807;2895:14120": {
+    "verdict": "ok",
+    "note": "「Japanese」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Japanese」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22808;2895:14120": {
+    "verdict": "ok",
+    "note": "「Traditional Chinese」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Traditional Chinese」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22622;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "「182」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「182」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "unspecced:iv_vocal_gender_info": {
+    "verdict": "ok",
+    "note": "Drawn in Figma too, slightly shifted by the wider phone.",
+    "note_zh": "Figma 也有此控制項，只因手機較寬而略有位移。"
+   },
+   "unspecced:iv_language_info": {
+    "verdict": "ok",
+    "note": "Drawn in Figma too, slightly shifted by the wider phone.",
+    "note_zh": "Figma 也有此控制項，只因手機較寬而略有位移。"
+   },
+   "padding:I2907:22602;2887:57897": {
+    "verdict": "ok",
+    "note": "The spacing around 「Vocal」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Vocal」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22602;2887:57900": {
+    "verdict": "ok",
+    "note": "The spacing around 「73/5000」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「73/5000」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22602;2887:62573;3308:11232;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Genre」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Genre」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22602;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Mood」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Mood」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "align:I2907:22602;2887:62573;3308:11234;12765:5628": {
+    "verdict": "n/a",
+    "note": "「Theme」 is behind the open menu.",
+    "note_zh": "「Theme」 被展開的選單遮住。"
+   },
+   "padding:I2907:22608;2895:13713": {
+    "verdict": "ok",
+    "note": "The spacing around 「Add images to shape your」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Add images to shape your」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22611;2895:13858": {
+    "verdict": "ok",
+    "note": "The spacing around 「Vocal Gender」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Vocal Gender」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22611;2895:14088;2895:13888": {
+    "verdict": "ok",
+    "note": "The spacing around 「Female」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Female」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22611;2895:13867": {
+    "verdict": "ok",
+    "note": "The spacing around 「Language」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Language」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22611;2895:14102;2895:13957": {
+    "verdict": "ok",
+    "note": "The spacing around 「English」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「English」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22611;2895:13825": {
+    "verdict": "ok",
+    "note": "The spacing around 「Estimated song length」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Estimated song length」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "align:I2907:22611;2895:13826": {
+    "verdict": "ok",
+    "note": "「01:30」 is on the row of its label, as designed.",
+    "note_zh": "「01:30」 與其標籤同列，與 Design 相符。"
+   },
+   "padding:I2907:22611;2895:13830": {
+    "verdict": "ok",
+    "note": "The spacing around 「Number of song」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Number of song」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22611;2895:13831": {
+    "verdict": "ok",
+    "note": "The spacing around 「2」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「2」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22807;2895:14120": {
+    "verdict": "ok",
+    "note": "The spacing around 「Japanese」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Japanese」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22808;2895:14120": {
+    "verdict": "ok",
+    "note": "The spacing around 「Traditional Chinese」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Traditional Chinese」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22809;2895:14120": {
+    "verdict": "ok",
+    "note": "The spacing around 「German」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「German」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "align:I2907:22617;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred in the button as one group, as designed.",
+    "note_zh": "文字、點數圖示與數字以整組置中於按鈕內，與 Design 相符。"
+   },
+   "padding:I2907:22622;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The pill has the same inner spacing; only the balance has another number of digits.",
+    "note_zh": "點數膠囊的內距相同，只是餘額位數不同。"
+   },
+   "colour:I2907:22617;931:2392": {
+    "verdict": "ok",
+    "note": "「Generate Song」 is the same blue as in Figma; another area was sampled.",
+    "note_zh": "「Generate Song」 按鈕的藍色與 Figma 相同；量測取到了其他區域。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "credit-pill-outline",
+    "note": "The credit pill outline is one flat green (#1EF5B5); Figma draws a gradient from green to light blue. The AI Magic page of the app does show a gradient.",
+    "note_zh": "點數膠囊外框為單一綠色（#1EF5B5），Figma 為綠到淺藍的漸層；App 的 AI Magic 頁則有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      84,
+      325,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "thin-icon-stroke",
+    "note": "Small line icons (dropdown arrows, menu tick, the X on images) are drawn with a thinner line than in Figma.",
+    "note_zh": "小型線條圖示（下拉箭頭、選單勾選、圖片上的 X）的線條比 Figma 細。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "prompt-divider",
+    "note": "The divider above the tag buttons is a thinner, lighter line (1 dp, #363B43); Figma draws 2 pt in #252C35.",
+    "note_zh": "標籤按鈕上方的分隔線較細且較亮（1 dp、#363B43），Figma 為 2 pt、#252C35。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      425,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "import-image-icon-colour",
+    "note": "The add-image icon is pure white; Figma draws it light grey (#CBD5E1), like the text beside it.",
+    "note_zh": "加入圖片的圖示為純白，Figma 為淺灰（#CBD5E1），與旁邊文字同色。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      638,
+      319,
+      80
+     ]
+    },
+    "verdict": "ok",
+    "note": "Knob places differ from Figma because they follow the values: 01:30 stands at about 40 % and 2 at about 20 %. Figma puts both knobs at the same 35 %, whatever the value.",
+    "note_zh": "圓鈕位置與 Figma 不同，是因為依數值顯示：01:30 約在 40 %，2 約在 20 %；Figma 則不論數值都畫在 35 %。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "The bottom button has the same height (44), shape and side margins as in Figma.",
+    "note_zh": "底部按鈕的高度（44）、形狀與左右邊距與 Figma 相符。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      115,
+      530,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "info-icon-colour",
+    "note": "The info icons beside 「Vocal Gender」 and 「Language」 are pure white; Figma draws them light grey (about #C0C8D4).",
+    "note_zh": "「Vocal Gender」 與 「Language」 旁的說明圖示為純白，Figma 為淺灰（約 #C0C8D4）。"
+   },
+   "visual:8": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      159,
+      298,
+      200,
+      264
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "dropdown-menu-corners",
+    "note": "The menu fill has square corners that stick out over the rounded outline; in Figma the fill follows the rounded corners.",
+    "note_zh": "選單底色為直角，超出圓角外框；Figma 的底色會跟著圓角。"
+   },
+   "visual:9": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      159,
+      458,
+      200,
+      104
+     ]
+    },
+    "verdict": "question",
+    "severity": "minor",
+    "problem": "language-order",
+    "note": "The language order differs after German: the app lists Spanish, Persian, French; Figma lists French, Italian, Korean. Please confirm the intended order.",
+    "note_zh": "German 之後的語言順序不同：App 為 Spanish、Persian、French，Figma 為 French、Italian、Korean，請確認正確順序。"
+   }
+  },
+  "2907:21520": {
+   "missing:I2907:21533;2895:13796": {
+    "verdict": "n/a",
+    "note": "「Number of song」 is under the bottom button; the page has to be scrolled.",
+    "note_zh": "「Number of song」 位於底部按鈕後方，需捲動頁面才看得到。"
+   },
+   "position:2907:21523": {
+    "verdict": "ok",
+    "note": "「Describe your idea」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Describe your idea」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21524;2887:57894": {
+    "verdict": "ok",
+    "note": "「Blend musical elements f」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Blend musical elements f」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21524;2887:57900": {
+    "verdict": "ok",
+    "note": "「73/5000」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「73/5000」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21524;2887:62573;3308:11146;12765:5628": {
+    "verdict": "ok",
+    "note": "「Mood」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Mood」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21524;2887:62573;3308:11147;12765:5628": {
+    "verdict": "ok",
+    "note": "「Theme」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Theme」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21541;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "「182」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「182」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "control:I2907:21533;2895:13793": {
+    "verdict": "ok",
+    "note": "The slider is there with the same track and knob. The knob stands where its value puts it.",
+    "note_zh": "滑桿存在，軌道與圓鈕樣式相同；圓鈕位置依數值而定。"
+   },
+   "control:I2907:21533;2895:13798": {
+    "verdict": "n/a",
+    "note": "This slider is below the visible part of the page.",
+    "note_zh": "此滑桿位於可見範圍下方。"
+   },
+   "padding:I2907:21524;2887:62573;3308:11145;12765:5632": {
+    "verdict": "ok",
+    "note": "The spacing around 「Genre」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Genre」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21524;2887:62573;3308:11146;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Mood」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Mood」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21524;2887:62573;3308:11147;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Theme」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Theme」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61731;12765:1819": {
+    "verdict": "ok",
+    "note": "The spacing around 「Acoustic」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Acoustic」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61732;12765:1819": {
+    "verdict": "ok",
+    "note": "The spacing around 「Ambient」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Ambient」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61733;12765:1819": {
+    "verdict": "ok",
+    "note": "The spacing around 「Christmas」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Christmas」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61734;12765:1819": {
+    "verdict": "ok",
+    "note": "The spacing around 「Country」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Country」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61735;12765:1819": {
+    "verdict": "ok",
+    "note": "The spacing around 「Drill」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Drill」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61736;12765:1819": {
+    "verdict": "ok",
+    "note": "The spacing around 「Drum n Bass」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Drum n Bass」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61737;12765:1819": {
+    "verdict": "ok",
+    "note": "The spacing around 「Electronica」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Electronica」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61738;12765:1819": {
+    "verdict": "ok",
+    "note": "The spacing around 「Hip Hop」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Hip Hop」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61739;12765:1819": {
+    "verdict": "ok",
+    "note": "The spacing around 「Jersey Club」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Jersey Club」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61740;12765:1819": {
+    "verdict": "ok",
+    "note": "The spacing around 「Lofi Hip Hop」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Lofi Hip Hop」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61741;12765:1819": {
+    "verdict": "ok",
+    "note": "The spacing around 「Pop」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Pop」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61742;12765:1819": {
+    "verdict": "ok",
+    "note": "The spacing around 「R&B」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「R&B」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21530;2895:13713": {
+    "verdict": "ok",
+    "note": "The spacing around 「Add images to shape your」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Add images to shape your」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21533;2895:13791": {
+    "verdict": "ok",
+    "note": "The spacing around 「Estimated song length」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Estimated song length」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21533;2895:13792": {
+    "verdict": "ok",
+    "note": "The spacing around 「01:30」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「01:30」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "align:I2907:21536;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred in the button as one group, as designed.",
+    "note_zh": "文字、點數圖示與數字以整組置中於按鈕內，與 Design 相符。"
+   },
+   "padding:2907:21537": {
+    "verdict": "ok",
+    "note": "The spacing around 「Charge 5 credits per son」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Charge 5 credits per son」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21541;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The pill has the same inner spacing; only the balance has another number of digits.",
+    "note_zh": "點數膠囊的內距相同，只是餘額位數不同。"
+   },
+   "colour:I2907:21536;931:2392": {
+    "verdict": "ok",
+    "note": "「Generate Song」 is the same blue as in Figma; another area was sampled.",
+    "note_zh": "「Generate Song」 按鈕的藍色與 Figma 相同；量測取到了其他區域。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "credit-pill-outline",
+    "note": "The credit pill outline is one flat green (#1EF5B5); Figma draws a gradient from green to light blue. The AI Magic page of the app does show a gradient.",
+    "note_zh": "點數膠囊外框為單一綠色（#1EF5B5），Figma 為綠到淺藍的漸層；App 的 AI Magic 頁則有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      74,
+      276,
+      36,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "vocal-toggle-knob",
+    "note": "With 「Vocal」 off, the knob is grey (#9D9EA1) and a little smaller; Figma draws it white. It reads as disabled although it can be switched on.",
+    "note_zh": "「Vocal」 關閉時圓鈕為灰色（#9D9EA1）且略小，Figma 為白色；看起來像停用，但其實可以開啟。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      84,
+      325,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "thin-icon-stroke",
+    "note": "Small line icons (dropdown arrows, menu tick, the X on images) are drawn with a thinner line than in Figma.",
+    "note_zh": "小型線條圖示（下拉箭頭、選單勾選、圖片上的 X）的線條比 Figma 細。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "prompt-divider",
+    "note": "The divider above the tag buttons is a thinner, lighter line (1 dp, #363B43); Figma draws 2 pt in #252C35.",
+    "note_zh": "標籤按鈕上方的分隔線較細且較亮（1 dp、#363B43），Figma 為 2 pt、#252C35。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      595,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "import-image-icon-colour",
+    "note": "The add-image icon is pure white; Figma draws it light grey (#CBD5E1), like the text beside it.",
+    "note_zh": "加入圖片的圖示為純白，Figma 為淺灰（#CBD5E1），與旁邊文字同色。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      720,
+      319,
+      18
+     ]
+    },
+    "verdict": "ok",
+    "note": "The knob place differs from Figma because it follows the value: 01:30 stands at about 40 %. Figma draws it at about 35 %.",
+    "note_zh": "圓鈕位置與 Figma 不同，是因為依數值顯示：01:30 約在 40 %，Figma 約畫在 35 %。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "The bottom button has the same height (44), shape and side margins as in Figma.",
+    "note_zh": "底部按鈕的高度（44）、形狀與左右邊距與 Figma 相符。"
+   },
+   "visual:8": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      36,
+      366,
+      12,
+      12
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "tag-plus-icon-colour",
+    "note": "The 「+」 on the tags is pure white and brighter than the tag text; in Figma it is grey like the text.",
+    "note_zh": "標籤上的 「+」 為純白，比標籤文字亮；Figma 為與文字相近的灰色。"
+   }
+  },
+  "2907:21924": {
+   "position:2907:21927": {
+    "verdict": "ok",
+    "note": "「Describe your idea」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Describe your idea」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21928;2887:57894": {
+    "verdict": "ok",
+    "note": "「Blend musical elements f」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Blend musical elements f」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21928;2887:57900": {
+    "verdict": "ok",
+    "note": "「73/5000」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「73/5000」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21928;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "「Mood」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Mood」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21928;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "「Theme」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Theme」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2907:21932": {
+    "verdict": "ok",
+    "note": "「Import Reference Image(4」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Import Reference Image(4」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2907:21933": {
+    "verdict": "ok",
+    "note": "「(Optional)」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「(Optional)」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21934;2895:13729": {
+    "verdict": "ok",
+    "note": "「Shapes your music’s styl」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Shapes your music’s styl」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21937;2895:13792": {
+    "verdict": "ok",
+    "note": "「01:30」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「01:30」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21937;2895:13796": {
+    "verdict": "ok",
+    "note": "「Number of song」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Number of song」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21937;2895:13797": {
+    "verdict": "ok",
+    "note": "「2」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「2」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21940;931:2392;315:8365": {
+    "verdict": "ok",
+    "note": "「Generate Song」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Generate Song」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21940;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "「10」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「10」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2907:21941": {
+    "verdict": "ok",
+    "note": "「Charge 5 credits per son」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Charge 5 credits per son」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:21945;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "「182」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「182」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "control:I2907:21934;2895:13732;12320:6222": {
+    "verdict": "ok",
+    "note": "The control is there on the screenshot, at the designed place.",
+    "note_zh": "截圖上有此控制項，位置與 Design 相符。"
+   },
+   "control:I2907:21934;2895:13733;12320:6222": {
+    "verdict": "ok",
+    "note": "The control is there on the screenshot, at the designed place.",
+    "note_zh": "截圖上有此控制項，位置與 Design 相符。"
+   },
+   "control:I2907:21934;2895:13734;12320:6222": {
+    "verdict": "ok",
+    "note": "The control is there on the screenshot, at the designed place.",
+    "note_zh": "截圖上有此控制項，位置與 Design 相符。"
+   },
+   "control:I2907:21937;2895:13798": {
+    "verdict": "ok",
+    "note": "The slider is there with the same track and knob. The knob stands where its value puts it.",
+    "note_zh": "滑桿存在，軌道與圓鈕樣式相同；圓鈕位置依數值而定。"
+   },
+   "unspecced:layout_reference_image_close": {
+    "verdict": "ok",
+    "note": "Drawn in Figma too, slightly shifted by the wider phone.",
+    "note_zh": "Figma 也有此控制項，只因手機較寬而略有位移。"
+   },
+   "unspecced:layout_reference_image_close#2": {
+    "verdict": "ok",
+    "note": "Drawn in Figma too, slightly shifted by the wider phone.",
+    "note_zh": "Figma 也有此控制項，只因手機較寬而略有位移。"
+   },
+   "unspecced:layout_reference_image_close#3": {
+    "verdict": "ok",
+    "note": "Drawn in Figma too, slightly shifted by the wider phone.",
+    "note_zh": "Figma 也有此控制項，只因手機較寬而略有位移。"
+   },
+   "unspecced:layout_reference_image_close#4": {
+    "verdict": "ok",
+    "note": "Drawn in Figma too, slightly shifted by the wider phone.",
+    "note_zh": "Figma 也有此控制項，只因手機較寬而略有位移。"
+   },
+   "padding:I2907:21928;2887:57897": {
+    "verdict": "ok",
+    "note": "The spacing around 「Vocal」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Vocal」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21928;2887:57900": {
+    "verdict": "ok",
+    "note": "The spacing around 「73/5000」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「73/5000」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21928;2887:62573;3308:11232;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Genre」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Genre」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21928;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Mood」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Mood」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21928;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Theme」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Theme」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21937;2895:13791": {
+    "verdict": "ok",
+    "note": "The spacing around 「Estimated song length」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Estimated song length」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21937;2895:13792": {
+    "verdict": "ok",
+    "note": "The spacing around 「01:30」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「01:30」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21937;2895:13796": {
+    "verdict": "ok",
+    "note": "The spacing around 「Number of song」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Number of song」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:21937;2895:13797": {
+    "verdict": "ok",
+    "note": "The spacing around 「2」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「2」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "align:I2907:21940;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred in the button as one group, as designed.",
+    "note_zh": "文字、點數圖示與數字以整組置中於按鈕內，與 Design 相符。"
+   },
+   "padding:I2907:21945;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The pill has the same inner spacing; only the balance has another number of digits.",
+    "note_zh": "點數膠囊的內距相同，只是餘額位數不同。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "credit-pill-outline",
+    "note": "The credit pill outline is one flat green (#1EF5B5); Figma draws a gradient from green to light blue. The AI Magic page of the app does show a gradient.",
+    "note_zh": "點數膠囊外框為單一綠色（#1EF5B5），Figma 為綠到淺藍的漸層；App 的 AI Magic 頁則有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      74,
+      276,
+      36,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "vocal-toggle-knob",
+    "note": "With 「Vocal」 off, the knob is grey (#9D9EA1) and a little smaller; Figma draws it white. It reads as disabled although it can be switched on.",
+    "note_zh": "「Vocal」 關閉時圓鈕為灰色（#9D9EA1）且略小，Figma 為白色；看起來像停用，但其實可以開啟。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      145,
+      439,
+      28,
+      28
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "thin-icon-stroke",
+    "note": "Small line icons (dropdown arrows, menu tick, the X on images) are drawn with a thinner line than in Figma.",
+    "note_zh": "小型線條圖示（下拉箭頭、選單勾選、圖片上的 X）的線條比 Figma 細。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "prompt-divider",
+    "note": "The divider above the tag buttons is a thinner, lighter line (1 dp, #363B43); Figma draws 2 pt in #252C35.",
+    "note_zh": "標籤按鈕上方的分隔線較細且較亮（1 dp、#363B43），Figma 為 2 pt、#252C35。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      48,
+      474,
+      22,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "import-image-icon-colour",
+    "note": "The add-image icon is pure white; Figma draws it light grey (#CBD5E1), like the text beside it.",
+    "note_zh": "加入圖片的圖示為純白，Figma 為淺灰（#CBD5E1），與旁邊文字同色。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      612,
+      319,
+      80
+     ]
+    },
+    "verdict": "ok",
+    "note": "Knob places differ from Figma because they follow the values: 01:30 stands at about 40 % and 2 at about 20 %. Figma puts both knobs at the same 35 %, whatever the value.",
+    "note_zh": "圓鈕位置與 Figma 不同，是因為依數值顯示：01:30 約在 40 %，2 約在 20 %；Figma 則不論數值都畫在 35 %。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "The bottom button has the same height (44), shape and side margins as in Figma.",
+    "note_zh": "底部按鈕的高度（44）、形狀與左右邊距與 Figma 相符。"
+   }
+  },
+  "2907:22842": {
+   "position:2907:22845": {
+    "verdict": "ok",
+    "note": "「Describe your idea」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Describe your idea」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22846;2887:57894": {
+    "verdict": "ok",
+    "note": "「Blend musical elements f」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Blend musical elements f」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22846;2887:57900": {
+    "verdict": "ok",
+    "note": "「73/5000」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「73/5000」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22846;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "「Mood」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Mood」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22846;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "「Theme」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Theme」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2907:22850": {
+    "verdict": "ok",
+    "note": "「Import Reference Image(0」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「Import Reference Image(0」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:2907:22851": {
+    "verdict": "ok",
+    "note": "「(Optional)」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「(Optional)」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "position:I2907:22863;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "「182」 keeps its designed place; the shift comes from the wider and taller phone.",
+    "note_zh": "「182」 維持 Design 的位置，位移來自較寬較高的手機。"
+   },
+   "unspecced:iv_vocal_gender_info": {
+    "verdict": "ok",
+    "note": "Drawn in Figma too, slightly shifted by the wider phone.",
+    "note_zh": "Figma 也有此控制項，只因手機較寬而略有位移。"
+   },
+   "unspecced:iv_language_info": {
+    "verdict": "ok",
+    "note": "Drawn in Figma too, slightly shifted by the wider phone.",
+    "note_zh": "Figma 也有此控制項，只因手機較寬而略有位移。"
+   },
+   "padding:I2907:22846;2887:57897": {
+    "verdict": "ok",
+    "note": "The spacing around 「Vocal」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Vocal」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22846;2887:57900": {
+    "verdict": "ok",
+    "note": "The spacing around 「73/5000」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「73/5000」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22846;2887:62573;3308:11232;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Genre」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Genre」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22846;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Mood」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Mood」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22846;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing around 「Theme」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Theme」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22852;2895:13713": {
+    "verdict": "ok",
+    "note": "The spacing around 「Add images to shape your」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Add images to shape your」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22855;2895:13858": {
+    "verdict": "ok",
+    "note": "The spacing around 「Vocal Gender」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Vocal Gender」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22855;2895:14088;2895:13888": {
+    "verdict": "ok",
+    "note": "The spacing around 「Female」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Female」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22855;2895:13867": {
+    "verdict": "ok",
+    "note": "The spacing around 「Language」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Language」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22855;2895:14102;2895:13888": {
+    "verdict": "ok",
+    "note": "The spacing around 「English」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「English」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22855;2895:13825": {
+    "verdict": "ok",
+    "note": "The spacing around 「Estimated song length」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Estimated song length」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "align:I2907:22855;2895:13826": {
+    "verdict": "ok",
+    "note": "「01:30」 is on the row of its label, as designed.",
+    "note_zh": "「01:30」 與其標籤同列，與 Design 相符。"
+   },
+   "padding:I2907:22855;2895:13830": {
+    "verdict": "ok",
+    "note": "The spacing around 「Number of song」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「Number of song」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "padding:I2907:22855;2895:13831": {
+    "verdict": "ok",
+    "note": "The spacing around 「2」 looks the same as in Figma; the rest is Roboto and the wider phone.",
+    "note_zh": "「2」 周圍的間距與 Figma 看起來一致，其餘差異來自 Roboto 字型與較寬的手機。"
+   },
+   "align:I2907:22858;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred in the button as one group, as designed.",
+    "note_zh": "文字、點數圖示與數字以整組置中於按鈕內，與 Design 相符。"
+   },
+   "padding:I2907:22863;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The pill has the same inner spacing; only the balance has another number of digits.",
+    "note_zh": "點數膠囊的內距相同，只是餘額位數不同。"
+   },
+   "colour:I2907:22858;931:2392": {
+    "verdict": "ok",
+    "note": "「Generate Song」 is the same blue as in Figma; another area was sampled.",
+    "note_zh": "「Generate Song」 按鈕的藍色與 Figma 相同；量測取到了其他區域。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "credit-pill-outline",
+    "note": "The credit pill outline is one flat green (#1EF5B5); Figma draws a gradient from green to light blue. The AI Magic page of the app does show a gradient.",
+    "note_zh": "點數膠囊外框為單一綠色（#1EF5B5），Figma 為綠到淺藍的漸層；App 的 AI Magic 頁則有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      84,
+      325,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "thin-icon-stroke",
+    "note": "Small line icons (dropdown arrows, menu tick, the X on images) are drawn with a thinner line than in Figma.",
+    "note_zh": "小型線條圖示（下拉箭頭、選單勾選、圖片上的 X）的線條比 Figma 細。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "prompt-divider",
+    "note": "The divider above the tag buttons is a thinner, lighter line (1 dp, #363B43); Figma draws 2 pt in #252C35.",
+    "note_zh": "標籤按鈕上方的分隔線較細且較亮（1 dp、#363B43），Figma 為 2 pt、#252C35。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      425,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "import-image-icon-colour",
+    "note": "The add-image icon is pure white; Figma draws it light grey (#CBD5E1), like the text beside it.",
+    "note_zh": "加入圖片的圖示為純白，Figma 為淺灰（#CBD5E1），與旁邊文字同色。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      638,
+      319,
+      80
+     ]
+    },
+    "verdict": "ok",
+    "note": "Knob places differ from Figma because they follow the values: 01:30 stands at about 40 % and 2 at about 20 %. Figma puts both knobs at the same 35 %, whatever the value.",
+    "note_zh": "圓鈕位置與 Figma 不同，是因為依數值顯示：01:30 約在 40 %，2 約在 20 %；Figma 則不論數值都畫在 35 %。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "The bottom button has the same height (44), shape and side margins as in Figma.",
+    "note_zh": "底部按鈕的高度（44）、形狀與左右邊距與 Figma 相符。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      115,
+      530,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "info-icon-colour",
+    "note": "The info icons beside 「Vocal Gender」 and 「Language」 are pure white; Figma draws them light grey (about #C0C8D4).",
+    "note_zh": "「Vocal Gender」 與 「Language」 旁的說明圖示為純白，Figma 為淺灰（約 #C0C8D4）。"
+   },
+   "visual:8": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      470,
+      319,
+      52
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "info-tooltip-place",
+    "note": "The tooltip starts 16 dp from the left edge and is off centre; Figma centres it on the screen with 28 pt on each side. Its size and arrow match.",
+    "note_zh": "說明泡泡從左側 16 dp 開始、未置中；Figma 置中於畫面，左右各 28 pt。大小與箭頭相符。"
+   }
+  },
+  "2899:15649": {
+   "state:2899:15649": {
+    "verdict": "ok",
+    "note": "The right screen: only the percentage moved during the capture.",
+    "note_zh": "畫面正確，截圖期間只有百分比在變動。"
+   },
+   "missing:I2899:15662;2895:13797": {
+    "verdict": "ok",
+    "note": "「2」 is a live value and is there behind the dimmed layer.",
+    "note_zh": "「2」 為變動數值，在變暗的背景中仍可看到。"
+   },
+   "missing:I2899:15665;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "「10」 is a live value and is there behind the dimmed layer.",
+    "note_zh": "「10」 為變動數值，在變暗的背景中仍可看到。"
+   },
+   "missing:I2899:15670;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "「182」 is a live value and is there behind the dimmed layer.",
+    "note_zh": "「182」 為變動數值，在變暗的背景中仍可看到。"
+   },
+   "position:2899:15652": {
+    "verdict": "ok",
+    "note": "The shift comes from the wider and taller phone.",
+    "note_zh": "位移來自較寬較高的手機。"
+   },
+   "position:I2899:15653;2887:57894": {
+    "verdict": "ok",
+    "note": "The shift comes from the wider and taller phone.",
+    "note_zh": "位移來自較寬較高的手機。"
+   },
+   "position:I2899:15653;2887:57900": {
+    "verdict": "ok",
+    "note": "The shift comes from the wider and taller phone.",
+    "note_zh": "位移來自較寬較高的手機。"
+   },
+   "position:I2899:15653;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "The shift comes from the wider and taller phone.",
+    "note_zh": "位移來自較寬較高的手機。"
+   },
+   "position:I2899:15653;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "The shift comes from the wider and taller phone.",
+    "note_zh": "位移來自較寬較高的手機。"
+   },
+   "position:2899:15657": {
+    "verdict": "ok",
+    "note": "The shift comes from the wider and taller phone.",
+    "note_zh": "位移來自較寬較高的手機。"
+   },
+   "position:2899:15658": {
+    "verdict": "ok",
+    "note": "The shift comes from the wider and taller phone.",
+    "note_zh": "位移來自較寬較高的手機。"
+   },
+   "position:I2899:15949;575:7300": {
+    "verdict": "ok",
+    "note": "The place inside the dialog matches Figma; the dialog is centred on a taller phone.",
+    "note_zh": "對話框內的位置與 Figma 相符，只是在較高的手機上置中。"
+   },
+   "position:2899:15951": {
+    "verdict": "ok",
+    "note": "The place inside the dialog matches Figma; the dialog is centred on a taller phone.",
+    "note_zh": "對話框內的位置與 Figma 相符，只是在較高的手機上置中。"
+   },
+   "padding:I2899:15653;2887:57897": {
+    "verdict": "n/a",
+    "note": "Behind the dialog and dimmed, so the inset cannot be read here.",
+    "note_zh": "位於對話框後方且變暗，此處無法判讀間距。"
+   },
+   "padding:I2899:15653;2887:57900": {
+    "verdict": "n/a",
+    "note": "Behind the dialog and dimmed, so the inset cannot be read here.",
+    "note_zh": "位於對話框後方且變暗，此處無法判讀間距。"
+   },
+   "padding:I2899:15653;2887:62573;3308:11232;12765:5628": {
+    "verdict": "n/a",
+    "note": "Behind the dialog and dimmed, so the inset cannot be read here.",
+    "note_zh": "位於對話框後方且變暗，此處無法判讀間距。"
+   },
+   "padding:I2899:15653;2887:62573;3308:11234;12765:5628": {
+    "verdict": "n/a",
+    "note": "Behind the dialog and dimmed, so the inset cannot be read here.",
+    "note_zh": "位於對話框後方且變暗，此處無法判讀間距。"
+   },
+   "padding:I2899:15659;2895:13713": {
+    "verdict": "n/a",
+    "note": "Behind the dialog and dimmed, so the inset cannot be read here.",
+    "note_zh": "位於對話框後方且變暗，此處無法判讀間距。"
+   },
+   "padding:I2899:15662;2895:13792": {
+    "verdict": "n/a",
+    "note": "Behind the dialog and dimmed, so the inset cannot be read here.",
+    "note_zh": "位於對話框後方且變暗，此處無法判讀間距。"
+   },
+   "padding:I2899:15949;575:7300": {
+    "verdict": "ok",
+    "note": "The place inside the dialog matches Figma; the dialog is centred on a taller phone.",
+    "note_zh": "對話框內的位置與 Figma 相符，只是在較高的手機上置中。"
+   },
+   "padding:2899:15951": {
+    "verdict": "ok",
+    "note": "The place inside the dialog matches Figma; the dialog is centred on a taller phone.",
+    "note_zh": "對話框內的位置與 Figma 相符，只是在較高的手機上置中。"
+   },
+   "padding:2899:15955": {
+    "verdict": "ok",
+    "note": "The place inside the dialog matches Figma; the dialog is centred on a taller phone.",
+    "note_zh": "對話框內的位置與 Figma 相符，只是在較高的手機上置中。"
+   },
+   "colour:2899:15954": {
+    "verdict": "ok",
+    "note": "「Go to My AI Music」 is the same blue as in Figma; another area was sampled.",
+    "note_zh": "「Go to My AI Music」 的藍色與 Figma 相同；量測取到了其他區域。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "credit-pill-outline",
+    "note": "The credit pill outline is one flat green (#1EF5B5); Figma draws a gradient from green to light blue. The AI Magic page of the app does show a gradient.",
+    "note_zh": "點數膠囊外框為單一綠色（#1EF5B5），Figma 為綠到淺藍的漸層；App 的 AI Magic 頁則有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      0,
+      0,
+      375,
+      812
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "dialog-background-dim",
+    "note": "The page behind the dialog is dimmed much more than in Figma (about 88 % black against 70 %), so it is almost unreadable.",
+    "note_zh": "對話框後方的頁面比 Figma 暗很多（黑色約 88 %，Figma 約 70 %），幾乎看不清楚。"
+   }
+  }
+ }
+}

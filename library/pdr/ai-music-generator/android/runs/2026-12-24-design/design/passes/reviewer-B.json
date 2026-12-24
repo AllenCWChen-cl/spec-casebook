@@ -1,0 +1,1863 @@
+{
+ "screens": {
+  "2900:16692": {
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      71,
+      191,
+      103,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "generating-label-weight",
+    "note": "Figma sets the date in Semibold and 「- Generating...」 in Regular; the app draws the whole line in Medium, so the date no longer stands out from the status.",
+    "note_zh": "Figma 的日期是 Semibold，「- Generating...」是 Regular；App 整行都是 Medium，日期與狀態沒有區隔。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      16,
+      235,
+      30,
+      94
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "generating-play-overdimmed",
+    "note": "The play buttons of the generating songs are dimmed much more (icon about #242425) than in Figma (about #555657) and almost vanish, while the heart, add and more icons beside them have the right dimming.",
+    "note_zh": "生成中歌曲的播放鈕比 Figma 暗很多（圖示約 #242425，Figma 約 #555657），幾乎看不見；同列的愛心、加入、更多圖示暗度則正確。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      303,
+      238,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "add-icon-drawing",
+    "note": "The add icon has clearly rounder corners and a thinner, smaller plus than the Figma icon, which is a nearly square box with a bold plus. Same on every song row.",
+    "note_zh": "加入圖示的圓角明顯較大，加號較細較小；Figma 是近乎直角的方框加粗加號。每一列歌曲都一樣。"
+   },
+   "missing:I2911:14878;2911:14864": {
+    "verdict": "ok",
+    "note": "The date is there with today's value 「Dec 24」.",
+    "note_zh": "日期有顯示，是當天的「Dec 24」。"
+   },
+   "copy:I2911:14878;2911:14873": {
+    "verdict": "ok",
+    "note": "The words are the same; the app puts the date and the status in one text. The weight is judged on its own.",
+    "note_zh": "文字相同，App 把日期與狀態放在同一段文字；字重另行判斷。"
+   },
+   "copy:I2911:14889;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "missing:I2911:14889;2911:14668;2907:18621": {
+    "verdict": "ok",
+    "note": "The dimmed length 「01:30」 is on the screen under the song name.",
+    "note_zh": "歌名下方有顯示變暗的長度「01:30」。"
+   },
+   "copy:I2911:14916;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "missing:I2911:14916;2911:14668;2907:18621": {
+    "verdict": "ok",
+    "note": "The dimmed length 「01:30」 is on the screen under the song name.",
+    "note_zh": "歌名下方有顯示變暗的長度「01:30」。"
+   },
+   "missing:I2909:14241;12810:7482": {
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "manage-hidden",
+    "note": "While the only task is generating the app removes 「Manage」; Figma keeps it, in blue. It is there when finished tasks are also listed.",
+    "note_zh": "只有一個生成中的任務時，App 移除「Manage」；Figma 保留藍色的「Manage」。列表另有已完成任務時則會出現。"
+   },
+   "control:I2911:14916;2911:14668;2911:14405;8860:7026": {
+    "verdict": "ok",
+    "note": "The icon is there, dimmed and switched off while the song is generating, as Figma draws it.",
+    "note_zh": "圖示有顯示，生成中變暗且不可點，與 Figma 相同。"
+   },
+   "control:I2911:14916;2911:14668;2907:18634": {
+    "verdict": "ok",
+    "note": "The icon is there, dimmed and switched off while the song is generating, as Figma draws it.",
+    "note_zh": "圖示有顯示，生成中變暗且不可點，與 Figma 相同。"
+   },
+   "control:I2911:14916;2911:14668;2909:14358": {
+    "verdict": "ok",
+    "note": "The icon is there, dimmed and switched off while the song is generating, as Figma draws it.",
+    "note_zh": "圖示有顯示，生成中變暗且不可點，與 Figma 相同。"
+   }
+  },
+  "2907:19769": {
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      303,
+      238,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "add-icon-drawing",
+    "note": "The add icon has clearly rounder corners and a thinner, smaller plus than the Figma icon, which is a nearly square box with a bold plus. Same on every song row.",
+    "note_zh": "加入圖示的圓角明顯較大，加號較細較小；Figma 是近乎直角的方框加粗加號。每一列歌曲都一樣。"
+   },
+   "copy:I2907:19772;2911:14853": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2907:19774;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2907:19775;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   }
+  },
+  "2914:25649": {
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      303,
+      238,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "add-icon-drawing",
+    "note": "The add icon has clearly rounder corners and a thinner, smaller plus than the Figma icon, which is a nearly square box with a bold plus. Same on every song row.",
+    "note_zh": "加入圖示的圓角明顯較大，加號較細較小；Figma 是近乎直角的方框加粗加號。每一列歌曲都一樣。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      66,
+      288,
+      309,
+      36
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "waveform-colour",
+    "note": "The waveform is a stronger violet (#8B89FF) than the light lavender in Figma (#B1B0FE).",
+    "note_zh": "波形是較深的紫色（#8B89FF），Figma 是淺薰衣草紫（#B1B0FE）。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      183,
+      282,
+      4,
+      50
+     ]
+    },
+    "verdict": "question",
+    "problem": "waveform-playhead-place",
+    "note": "The app keeps the playhead at the left edge and scrolls the waveform under it; Figma draws the playhead partway into a waveform that starts at the left, but with the time 00:00. Which behaviour does Design want?",
+    "note_zh": "App 的播放線固定在最左邊，由波形往左捲動；Figma 的波形從左邊開始，播放線畫在波形中間，但時間是 00:00。請 Design 確認要哪一種行為。"
+   },
+   "state:2914:25649": {
+    "verdict": "ok",
+    "note": "The song is playing, so the time and waveform move; the screen is the one Figma draws.",
+    "note_zh": "歌曲正在播放，時間與波形會動；畫面就是 Figma 畫的狀態。"
+   },
+   "copy:I2914:25653;2911:14853": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:25655;2911:14518;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:25656;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:25659;2911:14853": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:25661;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:25662;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:25663;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "missing:I2914:25666;2911:14853": {
+    "verdict": "ok",
+    "note": "The date is there with today's value 「Dec 24」.",
+    "note_zh": "日期有顯示，是當天的「Dec 24」。"
+   },
+   "copy:I2914:25668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:25669;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "position:I2914:25653;2911:14855": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:25656;2907:18621": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:25674;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:25675;12810:7478": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:25675;12810:7482": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:25676;2909:14157;5555:5350": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "control:I2914:25666;2911:14856": {
+    "verdict": "ok",
+    "note": "The copy icon is there, inside 「Copy & Generate」, which is one button.",
+    "note_zh": "複製圖示有顯示，位於「Copy & Generate」按鈕內，整顆是一個按鈕。"
+   }
+  },
+  "2914:28004": {
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      289,
+      100,
+      20,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-divider-missing",
+    "note": "The thin vertical divider between the select action and 「Cancel」 is missing, and the two sit closer together (about 13 instead of 25 pt).",
+    "note_zh": "選取動作與「Cancel」之間的細直線沒有出現，兩者間距也變小（約 13 pt，Figma 為 25 pt）。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      16,
+      235,
+      30,
+      94
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-play-not-dimmed",
+    "note": "In Manage mode Figma dims the play icons (grey, about #575B61); the app keeps them full white, as if they were in normal use.",
+    "note_zh": "管理模式中 Figma 的播放圖示變暗（灰色約 #575B61），App 仍是全白，看起來和一般狀態一樣。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      79,
+      188,
+      119,
+      26
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-copy-generate-shown",
+    "note": "Figma removes 「Copy & Generate」 from the date rows in Manage mode; the app still shows it on every task.",
+    "note_zh": "管理模式中 Figma 的日期列沒有「Copy & Generate」，App 每個任務仍然顯示。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      16,
+      738,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "manage-trash-overdimmed",
+    "note": "With nothing selected the trash icon is nearly invisible (about #2B2E31), while Figma gives trash and share the same grey (about #575B61). The share icon beside it is right, so the two do not match.",
+    "note_zh": "未選取歌曲時，垃圾桶圖示幾乎看不見（約 #2B2E31）；Figma 的垃圾桶與分享是相同灰色（約 #575B61）。App 的分享圖示正確，兩者不一致。"
+   },
+   "copy:I2914:28008;2914:28313": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:28010;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:28011;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:28014;2914:28313": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:28016;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:28017;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:28018;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "missing:I2914:28021;2914:28313": {
+    "verdict": "ok",
+    "note": "The date is there with today's value 「Dec 24」.",
+    "note_zh": "日期有顯示，是當天的「Dec 24」。"
+   },
+   "copy:I2914:28023;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:28024;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "missing:I2914:28025;2911:14768": {
+    "verdict": "n/a",
+    "note": "This task has two songs here, and the row is at or below the bottom edge in Figma.",
+    "note_zh": "此處的任務只有兩首歌，且 Figma 中該列位於畫面底部或以下。"
+   },
+   "position:I2914:28011;2911:14770": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:28029;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:28030;12810:7485": {
+    "verdict": "ok",
+    "note": "Aligned to the right edge as in Figma; Roboto is narrower. The smaller gap goes with the missing divider.",
+    "note_zh": "與 Figma 一樣靠右對齊，Roboto 字較窄；間距變小與缺少分隔線一併處理。"
+   },
+   "weight:I2914:28030;12810:7485": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "select-actions-weight",
+    "note": "The text actions at the top of Manage mode are Regular; Figma uses Semibold, which is Medium in Roboto.",
+    "note_zh": "管理模式上方的文字按鈕是 Regular；Figma 是 Semibold，對應 Roboto 應為 Medium。"
+   },
+   "position:I2914:28030;12810:7487": {
+    "verdict": "ok",
+    "note": "Aligned to the right edge as in Figma; Roboto is narrower. The smaller gap goes with the missing divider.",
+    "note_zh": "與 Figma 一樣靠右對齊，Roboto 字較窄；間距變小與缺少分隔線一併處理。"
+   },
+   "weight:I2914:28030;12810:7487": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "select-actions-weight",
+    "note": "The text actions at the top of Manage mode are Regular; Figma uses Semibold, which is Medium in Roboto.",
+    "note_zh": "管理模式上方的文字按鈕是 Regular；Figma 是 Semibold，對應 Roboto 應為 Medium。"
+   },
+   "position:I2914:28031;2909:14178;2909:14157;5555:5350": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "padding:I2914:28024;2911:14770": {
+    "verdict": "ok",
+    "note": "The length sits under the song name as on the other rows; Figma's row is behind the bottom bar.",
+    "note_zh": "長度與其他列一樣在歌名下方；Figma 的這一列在底部列後面。"
+   },
+   "visual:101": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      0,
+      722,
+      375,
+      90
+     ]
+    },
+    "verdict": "ok",
+    "note": "The bottom bar has the same fill, top line, count text and icons; it ends above the system gesture bar.",
+    "note_zh": "底部列的底色、上緣線、數量文字與圖示相同，並停在系統手勢列上方。"
+   }
+  },
+  "2914:58943": {
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      289,
+      100,
+      20,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-divider-missing",
+    "note": "The thin vertical divider between the select action and 「Cancel」 is missing, and the two sit closer together (about 13 instead of 25 pt).",
+    "note_zh": "選取動作與「Cancel」之間的細直線沒有出現，兩者間距也變小（約 13 pt，Figma 為 25 pt）。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      16,
+      235,
+      30,
+      94
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-play-not-dimmed",
+    "note": "In Manage mode Figma dims the play icons (grey, about #575B61); the app keeps them full white, as if they were in normal use.",
+    "note_zh": "管理模式中 Figma 的播放圖示變暗（灰色約 #575B61），App 仍是全白，看起來和一般狀態一樣。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      79,
+      188,
+      119,
+      26
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-copy-generate-shown",
+    "note": "Figma removes 「Copy & Generate」 from the date rows in Manage mode; the app still shows it on every task.",
+    "note_zh": "管理模式中 Figma 的日期列沒有「Copy & Generate」，App 每個任務仍然顯示。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      335,
+      238,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "manage-checkbox-style",
+    "note": "The ticked checkbox is dark blue (#1A66C0) with a white border and a large tick; Figma draws a bright blue (#2588FD) fill with no border and a smaller tick.",
+    "note_zh": "已勾選的核取方塊是深藍色（#1A66C0）加白框與較大的勾；Figma 是亮藍色（#2588FD）填滿、無外框、勾較小。"
+   },
+   "copy:I2914:58947;2914:28313": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:58949;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:58950;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:58953;2914:28313": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:58955;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:58956;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:58957;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "missing:I2914:58960;2914:28313": {
+    "verdict": "ok",
+    "note": "The date is there with today's value 「Dec 24」.",
+    "note_zh": "日期有顯示，是當天的「Dec 24」。"
+   },
+   "copy:I2914:58962;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:58963;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "missing:I2914:58964;2911:14768": {
+    "verdict": "n/a",
+    "note": "This task has two songs here, and the row is at or below the bottom edge in Figma.",
+    "note_zh": "此處的任務只有兩首歌，且 Figma 中該列位於畫面底部或以下。"
+   },
+   "position:I2914:58950;2911:14770": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:58969;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:58970;12810:7485": {
+    "verdict": "ok",
+    "note": "Aligned to the right edge as in Figma; Roboto is narrower. The smaller gap goes with the missing divider.",
+    "note_zh": "與 Figma 一樣靠右對齊，Roboto 字較窄；間距變小與缺少分隔線一併處理。"
+   },
+   "weight:I2914:58970;12810:7485": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "select-actions-weight",
+    "note": "The text actions at the top of Manage mode are Regular; Figma uses Semibold, which is Medium in Roboto.",
+    "note_zh": "管理模式上方的文字按鈕是 Regular；Figma 是 Semibold，對應 Roboto 應為 Medium。"
+   },
+   "position:I2914:58970;12810:7487": {
+    "verdict": "ok",
+    "note": "Aligned to the right edge as in Figma; Roboto is narrower. The smaller gap goes with the missing divider.",
+    "note_zh": "與 Figma 一樣靠右對齊，Roboto 字較窄；間距變小與缺少分隔線一併處理。"
+   },
+   "weight:I2914:58970;12810:7487": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "select-actions-weight",
+    "note": "The text actions at the top of Manage mode are Regular; Figma uses Semibold, which is Medium in Roboto.",
+    "note_zh": "管理模式上方的文字按鈕是 Regular；Figma 是 Semibold，對應 Roboto 應為 Medium。"
+   },
+   "position:I2914:58971;2909:14178;2909:14157;5555:5350": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "padding:I2914:58963;2911:14770": {
+    "verdict": "ok",
+    "note": "The length sits under the song name as on the other rows; Figma's row is behind the bottom bar.",
+    "note_zh": "長度與其他列一樣在歌名下方；Figma 的這一列在底部列後面。"
+   },
+   "visual:101": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      0,
+      722,
+      375,
+      90
+     ]
+    },
+    "verdict": "ok",
+    "note": "The bottom bar has the same fill, top line, count text and icons; it ends above the system gesture bar.",
+    "note_zh": "底部列的底色、上緣線、數量文字與圖示相同，並停在系統手勢列上方。"
+   }
+  },
+  "2914:59217": {
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      289,
+      100,
+      20,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-divider-missing",
+    "note": "The thin vertical divider between the select action and 「Cancel」 is missing, and the two sit closer together (about 13 instead of 25 pt).",
+    "note_zh": "選取動作與「Cancel」之間的細直線沒有出現，兩者間距也變小（約 13 pt，Figma 為 25 pt）。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      16,
+      235,
+      30,
+      94
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-play-not-dimmed",
+    "note": "In Manage mode Figma dims the play icons (grey, about #575B61); the app keeps them full white, as if they were in normal use.",
+    "note_zh": "管理模式中 Figma 的播放圖示變暗（灰色約 #575B61），App 仍是全白，看起來和一般狀態一樣。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      79,
+      188,
+      119,
+      26
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-copy-generate-shown",
+    "note": "Figma removes 「Copy & Generate」 from the date rows in Manage mode; the app still shows it on every task.",
+    "note_zh": "管理模式中 Figma 的日期列沒有「Copy & Generate」，App 每個任務仍然顯示。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      335,
+      238,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "manage-checkbox-style",
+    "note": "The ticked checkbox is dark blue (#1A66C0) with a white border and a large tick; Figma draws a bright blue (#2588FD) fill with no border and a smaller tick.",
+    "note_zh": "已勾選的核取方塊是深藍色（#1A66C0）加白框與較大的勾；Figma 是亮藍色（#2588FD）填滿、無外框、勾較小。"
+   },
+   "copy:I2914:59221;2914:28313": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:59223;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:59224;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:59227;2914:28313": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:59229;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:59230;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:59231;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "missing:I2914:59234;2914:28313": {
+    "verdict": "ok",
+    "note": "The date is there with today's value 「Dec 24」.",
+    "note_zh": "日期有顯示，是當天的「Dec 24」。"
+   },
+   "copy:I2914:59236;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:59237;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "missing:I2914:59238;2911:14768": {
+    "verdict": "n/a",
+    "note": "This task has two songs here, and the row is at or below the bottom edge in Figma.",
+    "note_zh": "此處的任務只有兩首歌，且 Figma 中該列位於畫面底部或以下。"
+   },
+   "position:I2914:59224;2911:14770": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:59243;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:59244;12810:7485": {
+    "verdict": "ok",
+    "note": "Aligned to the right edge as in Figma; Roboto is narrower. The smaller gap goes with the missing divider.",
+    "note_zh": "與 Figma 一樣靠右對齊，Roboto 字較窄；間距變小與缺少分隔線一併處理。"
+   },
+   "weight:I2914:59244;12810:7485": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "select-actions-weight",
+    "note": "The text actions at the top of Manage mode are Regular; Figma uses Semibold, which is Medium in Roboto.",
+    "note_zh": "管理模式上方的文字按鈕是 Regular；Figma 是 Semibold，對應 Roboto 應為 Medium。"
+   },
+   "position:I2914:59244;12810:7487": {
+    "verdict": "ok",
+    "note": "Aligned to the right edge as in Figma; Roboto is narrower. The smaller gap goes with the missing divider.",
+    "note_zh": "與 Figma 一樣靠右對齊，Roboto 字較窄；間距變小與缺少分隔線一併處理。"
+   },
+   "weight:I2914:59244;12810:7487": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "select-actions-weight",
+    "note": "The text actions at the top of Manage mode are Regular; Figma uses Semibold, which is Medium in Roboto.",
+    "note_zh": "管理模式上方的文字按鈕是 Regular；Figma 是 Semibold，對應 Roboto 應為 Medium。"
+   },
+   "position:I2914:59245;2909:14178;2909:14157;5555:5350": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "padding:I2914:59237;2911:14770": {
+    "verdict": "ok",
+    "note": "The length sits under the song name as on the other rows; Figma's row is behind the bottom bar.",
+    "note_zh": "長度與其他列一樣在歌名下方；Figma 的這一列在底部列後面。"
+   },
+   "visual:101": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      0,
+      722,
+      375,
+      90
+     ]
+    },
+    "verdict": "ok",
+    "note": "The bottom bar has the same fill, top line, count text and icons; it ends above the system gesture bar.",
+    "note_zh": "底部列的底色、上緣線、數量文字與圖示相同，並停在系統手勢列上方。"
+   }
+  },
+  "2914:27666": {
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      303,
+      238,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "add-icon-drawing",
+    "note": "The add icon has clearly rounder corners and a thinner, smaller plus than the Figma icon, which is a nearly square box with a bold plus. Same on every song row.",
+    "note_zh": "加入圖示的圓角明顯較大，加號較細較小；Figma 是近乎直角的方框加粗加號。每一列歌曲都一樣。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      0,
+      44,
+      375,
+      480
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "sheet-scrim-too-dark",
+    "note": "The page behind the sheet is darkened much more than in Figma: the white title drops to about #1E1E1E instead of #494949, so the page is hardly readable.",
+    "note_zh": "面板後方頁面比 Figma 暗很多：白色標題降到約 #1E1E1E，Figma 約 #494949，頁面幾乎看不清。"
+   },
+   "copy:I2914:27670;2911:14853": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:27672;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:27673;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:27676;2911:14853": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:27678;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:27679;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:27680;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "missing:I2914:27683;2911:14853": {
+    "verdict": "ok",
+    "note": "The date is there with today's value 「Dec 24」.",
+    "note_zh": "日期有顯示，是當天的「Dec 24」。"
+   },
+   "copy:I2914:27685;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:27686;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "missing:I2914:27687;2907:18616": {
+    "verdict": "n/a",
+    "note": "This task has two songs here, and the row is at or below the bottom edge in Figma.",
+    "note_zh": "此處的任務只有兩首歌，且 Figma 中該列位於畫面底部或以下。"
+   },
+   "missing:I2914:27972;293:712;202:878": {
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "report-missing",
+    "note": "The ⋮ menu has only Share, Rename and Delete; the fourth row 「Report」 with its icon is missing, so a song cannot be reported.",
+    "note_zh": "⋮ 選單只有 Share、Rename、Delete，少了第四列「Report」與圖示，使用者無法檢舉歌曲。"
+   },
+   "position:I2914:27670;2911:14855": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:27673;2907:18621": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:27676;2911:14855": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:27691;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:27692;12810:7478": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:27692;12810:7482": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:27693;2909:14157;5555:5350": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "unspecced:iv_my_music_song_favorite": {
+    "verdict": "n/a",
+    "note": "Song controls behind the open menu.",
+    "note_zh": "位於開啟選單後方的歌曲按鈕。"
+   },
+   "unspecced:iv_my_music_song_add": {
+    "verdict": "n/a",
+    "note": "Song controls behind the open menu.",
+    "note_zh": "位於開啟選單後方的歌曲按鈕。"
+   },
+   "unspecced:iv_my_music_song_more": {
+    "verdict": "n/a",
+    "note": "Song controls behind the open menu.",
+    "note_zh": "位於開啟選單後方的歌曲按鈕。"
+   },
+   "visual:101": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      0,
+      778,
+      375,
+      34
+     ]
+    },
+    "verdict": "ok",
+    "note": "The sheet ends above the system gesture bar, which stays black; Figma runs the sheet to the bottom edge. Usual Android layout.",
+    "note_zh": "面板停在系統手勢列上方，手勢列為黑色；Figma 的面板延伸到螢幕底部。屬 Android 常見版面。"
+   }
+  },
+  "2914:25221": {
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      303,
+      238,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "add-icon-drawing",
+    "note": "The add icon has clearly rounder corners and a thinner, smaller plus than the Figma icon, which is a nearly square box with a bold plus. Same on every song row.",
+    "note_zh": "加入圖示的圓角明顯較大，加號較細較小；Figma 是近乎直角的方框加粗加號。每一列歌曲都一樣。"
+   },
+   "copy:I2914:25224;2911:14853": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:25226;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:25227;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:25465;2911:14853": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:25467;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:25468;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:25530;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "missing:I2914:25559;2911:14853": {
+    "verdict": "ok",
+    "note": "The date is there with today's value 「Dec 24」.",
+    "note_zh": "日期有顯示，是當天的「Dec 24」。"
+   },
+   "copy:I2914:25561;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:25562;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "missing:I2914:25563;2907:18616": {
+    "verdict": "n/a",
+    "note": "This task has two songs here, and the row is at or below the bottom edge in Figma.",
+    "note_zh": "此處的任務只有兩首歌，且 Figma 中該列位於畫面底部或以下。"
+   },
+   "position:I2914:25224;2911:14855": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:25227;2907:18621": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:25465;2911:14855": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:25231;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:25232;12810:7478": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:25232;12810:7482": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:25233;2909:14157;5555:5350": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "control:I2914:25465;2911:14856": {
+    "verdict": "ok",
+    "note": "The copy icon is there, inside 「Copy & Generate」, which is one button.",
+    "note_zh": "複製圖示有顯示，位於「Copy & Generate」按鈕內，整顆是一個按鈕。"
+   },
+   "control:I2914:25559;2911:14856": {
+    "verdict": "ok",
+    "note": "The copy icon is there, inside 「Copy & Generate」, which is one button.",
+    "note_zh": "複製圖示有顯示，位於「Copy & Generate」按鈕內，整顆是一個按鈕。"
+   },
+   "control:I2914:25563;2909:14388;2909:14378": {
+    "verdict": "n/a",
+    "note": "This song row is cut by the bottom edge in Figma; the task has two songs here.",
+    "note_zh": "Figma 中此列被畫面底部截斷；此處的任務只有兩首歌。"
+   },
+   "control:I2914:25563;2911:14405;8860:7026": {
+    "verdict": "n/a",
+    "note": "This song row is cut by the bottom edge in Figma; the task has two songs here.",
+    "note_zh": "Figma 中此列被畫面底部截斷；此處的任務只有兩首歌。"
+   },
+   "control:I2914:25563;2907:18634": {
+    "verdict": "n/a",
+    "note": "This song row is cut by the bottom edge in Figma; the task has two songs here.",
+    "note_zh": "Figma 中此列被畫面底部截斷；此處的任務只有兩首歌。"
+   },
+   "control:I2914:25563;2909:14358": {
+    "verdict": "n/a",
+    "note": "This song row is cut by the bottom edge in Figma; the task has two songs here.",
+    "note_zh": "Figma 中此列被畫面底部截斷；此處的任務只有兩首歌。"
+   }
+  },
+  "2914:25001": {
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      71,
+      191,
+      103,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "generating-label-weight",
+    "note": "Figma sets the date in Semibold and 「- Generating...」 in Regular; the app draws the whole line in Medium, so the date no longer stands out from the status.",
+    "note_zh": "Figma 的日期是 Semibold，「- Generating...」是 Regular；App 整行都是 Medium，日期與狀態沒有區隔。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      16,
+      235,
+      30,
+      94
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "generating-play-overdimmed",
+    "note": "The play buttons of the generating songs are dimmed much more (icon about #242425) than in Figma (about #555657) and almost vanish, while the heart, add and more icons beside them have the right dimming.",
+    "note_zh": "生成中歌曲的播放鈕比 Figma 暗很多（圖示約 #242425，Figma 約 #555657），幾乎看不見；同列的愛心、加入、更多圖示暗度則正確。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      303,
+      238,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "add-icon-drawing",
+    "note": "The add icon has clearly rounder corners and a thinner, smaller plus than the Figma icon, which is a nearly square box with a bold plus. Same on every song row.",
+    "note_zh": "加入圖示的圓角明顯較大，加號較細較小；Figma 是近乎直角的方框加粗加號。每一列歌曲都一樣。"
+   },
+   "missing:I2914:25004;2911:14864": {
+    "verdict": "ok",
+    "note": "The date is there with today's value 「Dec 24」.",
+    "note_zh": "日期有顯示，是當天的「Dec 24」。"
+   },
+   "copy:I2914:25004;2911:14873": {
+    "verdict": "ok",
+    "note": "The words are the same; the app puts the date and the status in one text. The weight is judged on its own.",
+    "note_zh": "文字相同，App 把日期與狀態放在同一段文字；字重另行判斷。"
+   },
+   "copy:I2914:25006;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:25007;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "control:I2914:25007;2911:14668;2911:14405;8860:7026": {
+    "verdict": "ok",
+    "note": "The icon is there, dimmed and switched off while the song is generating, as Figma draws it.",
+    "note_zh": "圖示有顯示，生成中變暗且不可點，與 Figma 相同。"
+   },
+   "control:I2914:25007;2911:14668;2907:18634": {
+    "verdict": "ok",
+    "note": "The icon is there, dimmed and switched off while the song is generating, as Figma draws it.",
+    "note_zh": "圖示有顯示，生成中變暗且不可點，與 Figma 相同。"
+   },
+   "control:I2914:25007;2911:14668;2909:14358": {
+    "verdict": "ok",
+    "note": "The icon is there, dimmed and switched off while the song is generating, as Figma draws it.",
+    "note_zh": "圖示有顯示，生成中變暗且不可點，與 Figma 相同。"
+   },
+   "unspecced:layout_my_music_copy_generate": {
+    "verdict": "ok",
+    "note": "Belongs to the older finished tasks listed below the generating one.",
+    "note_zh": "屬於列在生成中任務下方的較早已完成任務。"
+   },
+   "unspecced:iv_my_music_song_favorite": {
+    "verdict": "ok",
+    "note": "Belongs to the older finished tasks listed below the generating one.",
+    "note_zh": "屬於列在生成中任務下方的較早已完成任務。"
+   },
+   "unspecced:iv_my_music_song_favorite#2": {
+    "verdict": "ok",
+    "note": "Belongs to the older finished tasks listed below the generating one.",
+    "note_zh": "屬於列在生成中任務下方的較早已完成任務。"
+   },
+   "unspecced:iv_my_music_song_favorite#3": {
+    "verdict": "ok",
+    "note": "Belongs to the older finished tasks listed below the generating one.",
+    "note_zh": "屬於列在生成中任務下方的較早已完成任務。"
+   },
+   "unspecced:layout_my_music_copy_generate#2": {
+    "verdict": "ok",
+    "note": "Belongs to the older finished tasks listed below the generating one.",
+    "note_zh": "屬於列在生成中任務下方的較早已完成任務。"
+   },
+   "unspecced:layout_my_music_song_root": {
+    "verdict": "ok",
+    "note": "Belongs to the older finished tasks listed below the generating one.",
+    "note_zh": "屬於列在生成中任務下方的較早已完成任務。"
+   },
+   "unspecced:layout_my_music_song_root#2": {
+    "verdict": "ok",
+    "note": "Belongs to the older finished tasks listed below the generating one.",
+    "note_zh": "屬於列在生成中任務下方的較早已完成任務。"
+   }
+  },
+  "2914:59524": {
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      131,
+      323,
+      114,
+      107
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "favorite-empty-illustration",
+    "note": "The empty page shows the headphones and notes picture; Figma draws a heart floating over a round base for 「Favorite」.",
+    "note_zh": "空白頁顯示耳機與音符插圖；Figma 的「Favorite」是愛心浮在圓形底座上。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      16,
+      323,
+      343,
+      166
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "empty-state-too-low",
+    "note": "The picture and its texts sit clearly below the middle of the screen (centre at about 60 % of the height); Figma centres the block on the screen (50 %).",
+    "note_zh": "插圖與文字明顯低於畫面中央（中心約在高度 60%）；Figma 是在整個畫面置中（50%）。"
+   },
+   "copy:2914:59666": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "favorite-quotes-missing",
+    "note": "The app leaves out the quotation marks around Favorite; Figma writes \"Favorite\", which marks it as the tab name.",
+    "note_zh": "App 少了 Favorite 前後的引號；Figma 寫成 \"Favorite\"，用來表示分頁名稱。"
+   },
+   "missing:I2914:59553;12810:7482": {
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "manage-hidden",
+    "note": "With no favorite song the app removes 「Manage」 and lets the notice take its place; Figma keeps 「Manage」, dimmed.",
+    "note_zh": "沒有最愛歌曲時，App 移除「Manage」並讓提示文字佔用該位置；Figma 保留變暗的「Manage」。"
+   },
+   "position:2914:59665": {
+    "verdict": "ok",
+    "note": "Centred across the screen as in Figma; the height of the whole block is judged on its own.",
+    "note_zh": "水平置中與 Figma 相同；整個區塊的高度另行判斷。"
+   },
+   "position:2914:59666": {
+    "verdict": "ok",
+    "note": "Centred across the screen as in Figma; the height of the whole block is judged on its own.",
+    "note_zh": "水平置中與 Figma 相同；整個區塊的高度另行判斷。"
+   }
+  },
+  "2914:59668": {
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      303,
+      204,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "add-icon-drawing",
+    "note": "The add icon has clearly rounder corners and a thinner, smaller plus than the Figma icon, which is a nearly square box with a bold plus. Same on every song row.",
+    "note_zh": "加入圖示的圓角明顯較大，加號較細較小；Figma 是近乎直角的方框加粗加號。每一列歌曲都一樣。"
+   },
+   "copy:I2914:59754;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:59755;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "position:I2914:59755;2907:18621": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:59697;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:59698;12810:7478": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:59698;12810:7482": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:59699;2909:14167;5555:5363": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   }
+  },
+  "2914:60030": {
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      303,
+      204,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "add-icon-drawing",
+    "note": "The add icon has clearly rounder corners and a thinner, smaller plus than the Figma icon, which is a nearly square box with a bold plus. Same on every song row.",
+    "note_zh": "加入圖示的圓角明顯較大，加號較細較小；Figma 是近乎直角的方框加粗加號。每一列歌曲都一樣。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      0,
+      44,
+      375,
+      480
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "sheet-scrim-too-dark",
+    "note": "The page behind the sheet is darkened much more than in Figma: the white title drops to about #1E1E1E instead of #494949, so the page is hardly readable.",
+    "note_zh": "面板後方頁面比 Figma 暗很多：白色標題降到約 #1E1E1E，Figma 約 #494949，頁面幾乎看不清。"
+   },
+   "copy:I2914:60033;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:60034;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "position:I2914:60034;2907:18621": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:60038;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:60039;12810:7478": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:60039;12810:7482": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:60040;2909:14167;5555:5363": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:60157;8797:10988;6039:8993": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:60157;8797:11172;8797:11010": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "padding:I2914:60157;8797:10988;6039:8993": {
+    "verdict": "ok",
+    "note": "The rows keep Figma's height (about 48 dp) and the text is centred on its circle; the measured shift comes from the sheet's place.",
+    "note_zh": "各列高度與 Figma 相同（約 48 dp），文字與圓圈對齊；量到的差異來自面板位置。"
+   },
+   "padding:I2914:60157;8797:11122;8797:11010": {
+    "verdict": "ok",
+    "note": "The rows keep Figma's height (about 48 dp) and the text is centred on its circle; the measured shift comes from the sheet's place.",
+    "note_zh": "各列高度與 Figma 相同（約 48 dp），文字與圓圈對齊；量到的差異來自面板位置。"
+   },
+   "padding:I2914:60157;8797:11132;8797:11010": {
+    "verdict": "ok",
+    "note": "The rows keep Figma's height (about 48 dp) and the text is centred on its circle; the measured shift comes from the sheet's place.",
+    "note_zh": "各列高度與 Figma 相同（約 48 dp），文字與圓圈對齊；量到的差異來自面板位置。"
+   },
+   "padding:I2914:60157;8797:11142;8797:11010": {
+    "verdict": "ok",
+    "note": "The rows keep Figma's height (about 48 dp) and the text is centred on its circle; the measured shift comes from the sheet's place.",
+    "note_zh": "各列高度與 Figma 相同（約 48 dp），文字與圓圈對齊；量到的差異來自面板位置。"
+   },
+   "padding:I2914:60157;8797:11172;8797:11010": {
+    "verdict": "ok",
+    "note": "The rows keep Figma's height (about 48 dp) and the text is centred on its circle; the measured shift comes from the sheet's place.",
+    "note_zh": "各列高度與 Figma 相同（約 48 dp），文字與圓圈對齊；量到的差異來自面板位置。"
+   },
+   "visual:101": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      0,
+      778,
+      375,
+      34
+     ]
+    },
+    "verdict": "ok",
+    "note": "The sheet ends above the system gesture bar, which stays black; Figma runs the sheet to the bottom edge. Usual Android layout.",
+    "note_zh": "面板停在系統手勢列上方，手勢列為黑色；Figma 的面板延伸到螢幕底部。屬 Android 常見版面。"
+   },
+   "visual:102": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      118,
+      697,
+      20,
+      68
+     ]
+    },
+    "verdict": "ok",
+    "note": "The arrows in the two name options are the Roboto glyph, slightly smaller and lower than in Figma.",
+    "note_zh": "兩個名稱選項的箭頭是 Roboto 字符，比 Figma 略小略低。"
+   }
+  },
+  "2914:60370": {
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      289,
+      100,
+      20,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-divider-missing",
+    "note": "The thin vertical divider between the select action and 「Cancel」 is missing, and the two sit closer together (about 13 instead of 25 pt).",
+    "note_zh": "選取動作與「Cancel」之間的細直線沒有出現，兩者間距也變小（約 13 pt，Figma 為 25 pt）。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      16,
+      201,
+      30,
+      94
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-play-not-dimmed",
+    "note": "In Manage mode Figma dims the play icons (grey, about #575B61); the app keeps them full white, as if they were in normal use.",
+    "note_zh": "管理模式中 Figma 的播放圖示變暗（灰色約 #575B61），App 仍是全白，看起來和一般狀態一樣。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      335,
+      138,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-sort-missing",
+    "note": "Figma keeps the sort icon at the right of the tabs, dimmed, in Manage mode; the app removes it.",
+    "note_zh": "管理模式中 Figma 在分頁列右側保留變暗的排序圖示，App 則整個移除。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      16,
+      738,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "manage-trash-overdimmed",
+    "note": "With nothing selected the trash icon is nearly invisible (about #2B2E31), while Figma gives trash and share the same grey (about #575B61). The share icon beside it is right, so the two do not match.",
+    "note_zh": "未選取歌曲時，垃圾桶圖示幾乎看不見（約 #2B2E31）；Figma 的垃圾桶與分享是相同灰色（約 #575B61）。App 的分享圖示正確，兩者不一致。"
+   },
+   "copy:I2914:60373;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:60374;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "position:I2914:60374;2911:14770": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:60487;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:60488;12810:7485": {
+    "verdict": "ok",
+    "note": "Aligned to the right edge as in Figma; Roboto is narrower. The smaller gap goes with the missing divider.",
+    "note_zh": "與 Figma 一樣靠右對齊，Roboto 字較窄；間距變小與缺少分隔線一併處理。"
+   },
+   "weight:I2914:60488;12810:7485": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "select-actions-weight",
+    "note": "The text actions at the top of Manage mode are Regular; Figma uses Semibold, which is Medium in Roboto.",
+    "note_zh": "管理模式上方的文字按鈕是 Regular；Figma 是 Semibold，對應 Roboto 應為 Medium。"
+   },
+   "position:I2914:60488;12810:7487": {
+    "verdict": "ok",
+    "note": "Aligned to the right edge as in Figma; Roboto is narrower. The smaller gap goes with the missing divider.",
+    "note_zh": "與 Figma 一樣靠右對齊，Roboto 字較窄；間距變小與缺少分隔線一併處理。"
+   },
+   "weight:I2914:60488;12810:7487": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "select-actions-weight",
+    "note": "The text actions at the top of Manage mode are Regular; Figma uses Semibold, which is Medium in Roboto.",
+    "note_zh": "管理模式上方的文字按鈕是 Regular；Figma 是 Semibold，對應 Roboto 應為 Medium。"
+   },
+   "position:I2914:60489;2909:14179;2909:14167;5555:5363": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "visual:101": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      0,
+      722,
+      375,
+      90
+     ]
+    },
+    "verdict": "ok",
+    "note": "The bottom bar has the same fill, top line, count text and icons; it ends above the system gesture bar.",
+    "note_zh": "底部列的底色、上緣線、數量文字與圖示相同，並停在系統手勢列上方。"
+   }
+  },
+  "2914:60608": {
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      289,
+      100,
+      20,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-divider-missing",
+    "note": "The thin vertical divider between the select action and 「Cancel」 is missing, and the two sit closer together (about 13 instead of 25 pt).",
+    "note_zh": "選取動作與「Cancel」之間的細直線沒有出現，兩者間距也變小（約 13 pt，Figma 為 25 pt）。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      16,
+      201,
+      30,
+      94
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-play-not-dimmed",
+    "note": "In Manage mode Figma dims the play icons (grey, about #575B61); the app keeps them full white, as if they were in normal use.",
+    "note_zh": "管理模式中 Figma 的播放圖示變暗（灰色約 #575B61），App 仍是全白，看起來和一般狀態一樣。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      335,
+      138,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-sort-missing",
+    "note": "Figma keeps the sort icon at the right of the tabs, dimmed, in Manage mode; the app removes it.",
+    "note_zh": "管理模式中 Figma 在分頁列右側保留變暗的排序圖示，App 則整個移除。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      335,
+      204,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "manage-checkbox-style",
+    "note": "The ticked checkbox is dark blue (#1A66C0) with a white border and a large tick; Figma draws a bright blue (#2588FD) fill with no border and a smaller tick.",
+    "note_zh": "已勾選的核取方塊是深藍色（#1A66C0）加白框與較大的勾；Figma 是亮藍色（#2588FD）填滿、無外框、勾較小。"
+   },
+   "copy:I2914:60611;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:60612;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "position:I2914:60612;2911:14770": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:60617;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:60618;12810:7485": {
+    "verdict": "ok",
+    "note": "Aligned to the right edge as in Figma; Roboto is narrower. The smaller gap goes with the missing divider.",
+    "note_zh": "與 Figma 一樣靠右對齊，Roboto 字較窄；間距變小與缺少分隔線一併處理。"
+   },
+   "weight:I2914:60618;12810:7485": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "select-actions-weight",
+    "note": "The text actions at the top of Manage mode are Regular; Figma uses Semibold, which is Medium in Roboto.",
+    "note_zh": "管理模式上方的文字按鈕是 Regular；Figma 是 Semibold，對應 Roboto 應為 Medium。"
+   },
+   "position:I2914:60618;12810:7487": {
+    "verdict": "ok",
+    "note": "Aligned to the right edge as in Figma; Roboto is narrower. The smaller gap goes with the missing divider.",
+    "note_zh": "與 Figma 一樣靠右對齊，Roboto 字較窄；間距變小與缺少分隔線一併處理。"
+   },
+   "weight:I2914:60618;12810:7487": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "select-actions-weight",
+    "note": "The text actions at the top of Manage mode are Regular; Figma uses Semibold, which is Medium in Roboto.",
+    "note_zh": "管理模式上方的文字按鈕是 Regular；Figma 是 Semibold，對應 Roboto 應為 Medium。"
+   },
+   "position:I2914:60619;2909:14179;2909:14167;5555:5363": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "visual:101": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      0,
+      722,
+      375,
+      90
+     ]
+    },
+    "verdict": "ok",
+    "note": "The bottom bar has the same fill, top line, count text and icons; it ends above the system gesture bar.",
+    "note_zh": "底部列的底色、上緣線、數量文字與圖示相同，並停在系統手勢列上方。"
+   }
+  },
+  "2914:60881": {
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      289,
+      100,
+      20,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-divider-missing",
+    "note": "The thin vertical divider between the select action and 「Cancel」 is missing, and the two sit closer together (about 13 instead of 25 pt).",
+    "note_zh": "選取動作與「Cancel」之間的細直線沒有出現，兩者間距也變小（約 13 pt，Figma 為 25 pt）。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      16,
+      201,
+      30,
+      94
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-play-not-dimmed",
+    "note": "In Manage mode Figma dims the play icons (grey, about #575B61); the app keeps them full white, as if they were in normal use.",
+    "note_zh": "管理模式中 Figma 的播放圖示變暗（灰色約 #575B61），App 仍是全白，看起來和一般狀態一樣。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      335,
+      138,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-sort-missing",
+    "note": "Figma keeps the sort icon at the right of the tabs, dimmed, in Manage mode; the app removes it.",
+    "note_zh": "管理模式中 Figma 在分頁列右側保留變暗的排序圖示，App 則整個移除。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      335,
+      204,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "manage-checkbox-style",
+    "note": "The ticked checkbox is dark blue (#1A66C0) with a white border and a large tick; Figma draws a bright blue (#2588FD) fill with no border and a smaller tick.",
+    "note_zh": "已勾選的核取方塊是深藍色（#1A66C0）加白框與較大的勾；Figma 是亮藍色（#2588FD）填滿、無外框、勾較小。"
+   },
+   "copy:I2914:60884;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "copy:I2914:60885;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song name; the wider row shows more of it before the ellipsis, and the numbers follow the songs marked.",
+    "note_zh": "範例歌名；較寬的列在省略號前顯示更多字，編號依實際歌曲而定。"
+   },
+   "position:I2914:60885;2911:14770": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:60890;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "position:I2914:60891;12810:7485": {
+    "verdict": "ok",
+    "note": "Aligned to the right edge as in Figma; Roboto is narrower. The smaller gap goes with the missing divider.",
+    "note_zh": "與 Figma 一樣靠右對齊，Roboto 字較窄；間距變小與缺少分隔線一併處理。"
+   },
+   "weight:I2914:60891;12810:7485": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "select-actions-weight",
+    "note": "The text actions at the top of Manage mode are Regular; Figma uses Semibold, which is Medium in Roboto.",
+    "note_zh": "管理模式上方的文字按鈕是 Regular；Figma 是 Semibold，對應 Roboto 應為 Medium。"
+   },
+   "position:I2914:60891;12810:7487": {
+    "verdict": "ok",
+    "note": "Aligned to the right edge as in Figma; Roboto is narrower. The smaller gap goes with the missing divider.",
+    "note_zh": "與 Figma 一樣靠右對齊，Roboto 字較窄；間距變小與缺少分隔線一併處理。"
+   },
+   "weight:I2914:60891;12810:7487": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "select-actions-weight",
+    "note": "The text actions at the top of Manage mode are Regular; Figma uses Semibold, which is Medium in Roboto.",
+    "note_zh": "管理模式上方的文字按鈕是 Regular；Figma 是 Semibold，對應 Roboto 應為 Medium。"
+   },
+   "position:I2914:60892;2909:14179;2909:14167;5555:5363": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the taller, wider phone and the narrower font.",
+    "note_zh": "版面位置相同；位移來自較高較寬的手機與較窄的字型。"
+   },
+   "visual:101": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      0,
+      722,
+      375,
+      90
+     ]
+    },
+    "verdict": "ok",
+    "note": "The bottom bar has the same fill, top line, count text and icons; it ends above the system gesture bar.",
+    "note_zh": "底部列的底色、上緣線、數量文字與圖示相同，並停在系統手勢列上方。"
+   }
+  }
+ }
+}

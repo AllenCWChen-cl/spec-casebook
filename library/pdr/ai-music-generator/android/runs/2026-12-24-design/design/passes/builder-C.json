@@ -1,0 +1,1611 @@
+{
+ "screens": {
+  "2971:8176": {
+   "missing:I2971:8179;2971:8859": {
+    "verdict": "ok",
+    "note": "Sample date: the app shows its own date in the same place.",
+    "note_zh": "範例日期：App 在相同位置顯示實際日期。"
+   },
+   "copy:I2971:8179;2971:8860": {
+    "verdict": "ok",
+    "note": "The app writes the date and the status as one line; the words match Design.",
+    "note_zh": "App 將日期與狀態寫成同一行，文字與 Design 相同。"
+   },
+   "missing:I2971:8181;2971:8149": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "missing:I2971:8181;2971:8151": {
+    "verdict": "ok",
+    "note": "The song length is shown under the title in the same style; only the value or place differs.",
+    "note_zh": "歌曲長度以相同樣式顯示在歌名下方，只有數值或位置不同。"
+   },
+   "missing:I2971:8182;2971:8149": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "missing:I2971:8182;2971:8151": {
+    "verdict": "ok",
+    "note": "The song length is shown under the title in the same style; only the value or place differs.",
+    "note_zh": "歌曲長度以相同樣式顯示在歌名下方，只有數值或位置不同。"
+   },
+   "missing:I2971:8183;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "copy:I2971:8184;2971:8149": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "copy:I2971:8185;2971:8149": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "missing:I2971:8185;3051:9363;1979:8547": {
+    "verdict": "ok",
+    "note": "「View Details」 is on every failed song; this task has another number of failed songs.",
+    "note_zh": "每首失敗歌曲都有「View Details」，只是此任務的失敗歌曲數不同。"
+   },
+   "copy:I2971:8186;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "missing:I2971:8748;2911:14853": {
+    "verdict": "ok",
+    "note": "Sample date: the app shows its own date in the same place.",
+    "note_zh": "範例日期：App 在相同位置顯示實際日期。"
+   },
+   "copy:I2971:8750;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "copy:I2971:8751;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "copy:I2971:8752;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "weight:I2971:8181;3051:9363;1979:8547": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "view-details-weight",
+    "note": "「View Details」 is Medium in the app, Regular in Design, so it reads heavier than the frame. The same on every failed song.",
+    "note_zh": "「View Details」在 App 為 Medium，Design 為 Regular，看起來比設計稿粗。每一首失敗歌曲都一樣。"
+   },
+   "weight:I2971:8182;3051:9363;1979:8547": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "view-details-weight",
+    "note": "「View Details」 is Medium in the app, Regular in Design, so it reads heavier than the frame. The same on every failed song.",
+    "note_zh": "「View Details」在 App 為 Medium，Design 為 Regular，看起來比設計稿粗。每一首失敗歌曲都一樣。"
+   },
+   "weight:I2971:8184;3051:9363;1979:8547": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "view-details-weight",
+    "note": "「View Details」 is Medium in the app, Regular in Design, so it reads heavier than the frame. The same on every failed song.",
+    "note_zh": "「View Details」在 App 為 Medium，Design 為 Regular，看起來比設計稿粗。每一首失敗歌曲都一樣。"
+   },
+   "unspecced:iv_my_music_song_favorite": {
+    "verdict": "ok",
+    "note": "The control belongs to a song row and Design draws it on such rows.",
+    "note_zh": "此控制項屬於歌曲列，Design 的歌曲列也有。"
+   },
+   "unspecced:iv_my_music_song_more": {
+    "verdict": "ok",
+    "note": "The control belongs to a song row and Design draws it on such rows.",
+    "note_zh": "此控制項屬於歌曲列，Design 的歌曲列也有。"
+   },
+   "unspecced:iv_my_music_song_favorite#2": {
+    "verdict": "ok",
+    "note": "The control belongs to a song row and Design draws it on such rows.",
+    "note_zh": "此控制項屬於歌曲列，Design 的歌曲列也有。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      20,
+      238,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "failed-icon-red",
+    "note": "The warning triangle of a failed song is red (#F44056); Design draws it grey (#8893A6).",
+    "note_zh": "失敗歌曲的警告三角形為紅色 (#F44056)；Design 為灰色 (#8893A6)。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      71,
+      191,
+      53,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "task-status-weight",
+    "note": "The status after the date (「- Failed」, 「- Generating...」) is as heavy as the date; Design sets the date in Semibold and the status in Regular.",
+    "note_zh": "日期後的狀態（「- Failed」、「- Generating...」）與日期一樣粗；Design 的日期為 Semibold，狀態為 Regular。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      128,
+      193,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "info-icon-colour",
+    "note": "The info icon is pure white; Design draws it light grey (#C0C8D3).",
+    "note_zh": "資訊圖示為純白色；Design 為淺灰色 (#C0C8D3)。"
+   }
+  },
+  "2971:7169": {
+   "missing:I2971:7172;2911:14864": {
+    "verdict": "ok",
+    "note": "Sample date: the app shows its own date in the same place.",
+    "note_zh": "範例日期：App 在相同位置顯示實際日期。"
+   },
+   "copy:I2971:7172;2911:14873": {
+    "verdict": "ok",
+    "note": "The app writes the date and the status as one line; the words match Design.",
+    "note_zh": "App 將日期與狀態寫成同一行，文字與 Design 相同。"
+   },
+   "missing:I2971:7174;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "missing:I2971:7174;2911:14668;2907:18621": {
+    "verdict": "ok",
+    "note": "The song length is shown under the title in the same style; only the value or place differs.",
+    "note_zh": "歌曲長度以相同樣式顯示在歌名下方，只有數值或位置不同。"
+   },
+   "copy:I2971:7175;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "missing:I2971:7175;2911:14668;2907:18621": {
+    "verdict": "ok",
+    "note": "The song length is shown under the title in the same style; only the value or place differs.",
+    "note_zh": "歌曲長度以相同樣式顯示在歌名下方，只有數值或位置不同。"
+   },
+   "copy:I2971:7592;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "missing:I2971:7592;2911:14668;2907:18621": {
+    "verdict": "ok",
+    "note": "The song length is shown under the title in the same style; only the value or place differs.",
+    "note_zh": "歌曲長度以相同樣式顯示在歌名下方，只有數值或位置不同。"
+   },
+   "copy:I2971:7620;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "missing:I2971:7620;2911:14668;2907:18621": {
+    "verdict": "ok",
+    "note": "The song length is shown under the title in the same style; only the value or place differs.",
+    "note_zh": "歌曲長度以相同樣式顯示在歌名下方，只有數值或位置不同。"
+   },
+   "copy:I2971:7648;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "missing:I2971:7648;2911:14668;2907:18621": {
+    "verdict": "ok",
+    "note": "The song length is shown under the title in the same style; only the value or place differs.",
+    "note_zh": "歌曲長度以相同樣式顯示在歌名下方，只有數值或位置不同。"
+   },
+   "copy:I2971:7676;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "missing:I2971:8655;2911:14853": {
+    "verdict": "ok",
+    "note": "Sample date: the app shows its own date in the same place.",
+    "note_zh": "範例日期：App 在相同位置顯示實際日期。"
+   },
+   "copy:I2971:8657;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "missing:I2971:8658;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "copy:I2971:8659;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "position:I2971:7179;12383:9233": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I2971:7180;12810:7482": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I2971:7181;2909:14156;5555:5363": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I2971:7181;2909:14157;5555:5350": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "control:I2971:7175;2911:14668;2911:14405;8860:7026": {
+    "verdict": "ok",
+    "note": "The control is there, in the row where Design draws it.",
+    "note_zh": "控制項存在，位於 Design 所畫的同一列。"
+   },
+   "control:I2971:7175;2911:14668;2907:18634": {
+    "verdict": "ok",
+    "note": "The control is there, in the row where Design draws it.",
+    "note_zh": "控制項存在，位於 Design 所畫的同一列。"
+   },
+   "control:I2971:7175;2911:14668;2909:14358": {
+    "verdict": "ok",
+    "note": "The control is there, in the row where Design draws it.",
+    "note_zh": "控制項存在，位於 Design 所畫的同一列。"
+   },
+   "control:I2971:7592;2911:14668;2909:14388;2909:14378": {
+    "verdict": "ok",
+    "note": "The control is there, in the row where Design draws it.",
+    "note_zh": "控制項存在，位於 Design 所畫的同一列。"
+   },
+   "control:I2971:7592;2911:14668;2911:14405;8860:7026": {
+    "verdict": "ok",
+    "note": "The control is there, in the row where Design draws it.",
+    "note_zh": "控制項存在，位於 Design 所畫的同一列。"
+   },
+   "control:I2971:7592;2911:14668;2907:18634": {
+    "verdict": "ok",
+    "note": "The control is there, in the row where Design draws it.",
+    "note_zh": "控制項存在，位於 Design 所畫的同一列。"
+   },
+   "control:I2971:7592;2911:14668;2909:14358": {
+    "verdict": "ok",
+    "note": "The control is there, in the row where Design draws it.",
+    "note_zh": "控制項存在，位於 Design 所畫的同一列。"
+   },
+   "control:I2971:8655;2911:14856": {
+    "verdict": "ok",
+    "note": "The control is there, in the row where Design draws it.",
+    "note_zh": "控制項存在，位於 Design 所畫的同一列。"
+   },
+   "unspecced:iv_my_music_song_play": {
+    "verdict": "ok",
+    "note": "The control belongs to a song row and Design draws it on such rows.",
+    "note_zh": "此控制項屬於歌曲列，Design 的歌曲列也有。"
+   },
+   "unspecced:iv_my_music_song_favorite": {
+    "verdict": "ok",
+    "note": "The control belongs to a song row and Design draws it on such rows.",
+    "note_zh": "此控制項屬於歌曲列，Design 的歌曲列也有。"
+   },
+   "unspecced:iv_my_music_song_add": {
+    "verdict": "ok",
+    "note": "The control belongs to a song row and Design draws it on such rows.",
+    "note_zh": "此控制項屬於歌曲列，Design 的歌曲列也有。"
+   },
+   "unspecced:iv_my_music_song_more": {
+    "verdict": "ok",
+    "note": "The control belongs to a song row and Design draws it on such rows.",
+    "note_zh": "此控制項屬於歌曲列，Design 的歌曲列也有。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      71,
+      191,
+      103,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "task-status-weight",
+    "note": "The status after the date (「- Failed」, 「- Generating...」) is as heavy as the date; Design sets the date in Semibold and the status in Regular.",
+    "note_zh": "日期後的狀態（「- Failed」、「- Generating...」）與日期一樣粗；Design 的日期為 Semibold，狀態為 Regular。"
+   }
+  },
+  "2914:61760": {
+   "missing:I2914:61766;5895:2649;621:14133;553:19834": {
+    "verdict": "ok",
+    "note": "The badge is there with its word; its colour is judged separately.",
+    "note_zh": "標籤與文字都在，顏色另外判斷。"
+   },
+   "missing:I2914:61767;5895:3374;7144:36783": {
+    "verdict": "ok",
+    "note": "「AI」 is part of the icon and the app draws it.",
+    "note_zh": "「AI」是圖示的一部分，App 有畫出。"
+   },
+   "position:I2914:61763;5917:1324": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I2914:61765;5909:2868": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I2914:61767;5895:3375": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "size:2914:61814": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "personal-library-title",
+    "note": "The 「Personal Library」 heading is larger and bolder than in Design (Bold 18 sp against Semibold 16 pt), and heavier than 「By Theme」 and 「By Mood」.",
+    "note_zh": "「Personal Library」標題比 Design 大且粗（Bold 18 sp，Design 為 Semibold 16 pt），也比「By Theme」、「By Mood」粗。"
+   },
+   "weight:2914:61814": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "personal-library-title",
+    "note": "The 「Personal Library」 heading is larger and bolder than in Design (Bold 18 sp against Semibold 16 pt), and heavier than 「By Theme」 and 「By Mood」.",
+    "note_zh": "「Personal Library」標題比 Design 大且粗（Bold 18 sp，Design 為 Semibold 16 pt），也比「By Theme」、「By Mood」粗。"
+   },
+   "position:I2914:61942;513:536": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "unspecced:tab_sound_stripe": {
+    "verdict": "ok",
+    "note": "A further music tab of the shared page, partly off the screen.",
+    "note_zh": "共用頁面的另一個音樂分頁，部分在畫面外。"
+   },
+   "colour:I2914:61767;5895:3375": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "music-tab-colour",
+    "note": "The tab that is not selected is neutral grey (white at 70%, seen as #B7B7B7); Design uses blue-grey #8893A6. 「Meta」 beside it differs the same way.",
+    "note_zh": "未選取的分頁為中性灰（白色 70%，畫面為 #B7B7B7）；Design 為藍灰 #8893A6。旁邊的「Meta」也一樣。"
+   },
+   "spacing:I2914:61766;5895:2648-I2914:61767;5895:3374": {
+    "verdict": "ok",
+    "note": "The gap is smaller because the info icon is smaller, which is judged separately.",
+    "note_zh": "間距較小是因為資訊圖示較小，圖示大小另外判斷。"
+   },
+   "padding:I2914:61763;5917:1324": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "colour:I2914:61766;5895:2649;621:14133": {
+    "verdict": "question",
+    "severity": "minor",
+    "problem": "pro-badge-colour",
+    "note": "The 「Pro」 badge on the tabs is dimmed gold; Design draws it purple. The badge belongs to the shared Music page: is the new purple meant for this version?",
+    "note_zh": "分頁上的「Pro」標籤為變暗的金色；Design 為紫色。此標籤屬於共用的音樂頁面，這個版本是否要改為紫色？"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      224,
+      159,
+      34,
+      18
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "music-tab-icon-small",
+    "note": "The info icon of 「Meta」 and the note icon of 「AI Music Generator」 are clearly smaller than in Design.",
+    "note_zh": "「Meta」的資訊圖示與「AI Music Generator」的音符圖示明顯比 Design 小。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      0,
+      592,
+      375,
+      220
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "bottom-panel-not-to-edge",
+    "note": "The panel stops above the system gesture area and leaves a black strip; Design fills it down to the screen edge.",
+    "note_zh": "面板只到系統手勢列上方，下面留下一條黑色區域；Design 會填滿到螢幕底部。"
+   }
+  },
+  "2914:61249": {
+   "missing:I2918:5917;580:16457;7144:36783": {
+    "verdict": "ok",
+    "note": "「AI」 is part of the icon and the app draws it.",
+    "note_zh": "「AI」是圖示的一部分，App 有畫出。"
+   },
+   "copy:I2918:5917;580:16458": {
+    "verdict": "ok",
+    "note": "Both sentences are shown, on two lines as in Design.",
+    "note_zh": "兩句文字都有顯示，與 Design 一樣分兩行。"
+   },
+   "lines:I2918:5917;585:19998;585:19945": {
+    "verdict": "ok",
+    "note": "The text is on the same number of lines as in Design; the box is only taller.",
+    "note_zh": "文字行數與 Design 相同，只是文字框較高。"
+   },
+   "padding:I2914:61253;5917:1324": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "padding:I2918:5917;580:16458": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "padding:I2918:5917;585:19998;585:19945": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      16,
+      366,
+      343,
+      98
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "notice-card-no-blur",
+    "note": "The tags behind the notice card show through it as readable text; Design blurs what is behind the card.",
+    "note_zh": "提示卡片後方的標籤文字會清楚透出；Design 對卡片後方做了模糊處理。"
+   }
+  },
+  "2914:24883": {
+   "missing:I2914:24894;12810:7482": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-hidden-when-empty",
+    "note": "「Manage」 is not shown on the empty page; Design keeps it in place, dimmed. The same on the portrait and landscape empty pages.",
+    "note_zh": "空白頁面沒有顯示「Manage」；Design 保留在原位並以變暗呈現。直式與橫式空白頁都一樣。"
+   },
+   "position:2914:25167": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:2914:25168": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I2914:25210;931:2392;315:8365": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   }
+  },
+  "2979:52282": {
+   "missing:I2979:52304;2895:13713": {
+    "verdict": "n/a",
+    "note": "Hidden below the fold or behind another layer in this capture.",
+    "note_zh": "在此截圖中位於畫面外或被其他圖層遮住。"
+   },
+   "position:I2985:54684;2985:52826": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "lines:I2985:54684;2985:52826": {
+    "verdict": "ok",
+    "note": "The text is on the same number of lines as in Design; the box is only taller.",
+    "note_zh": "文字行數與 Design 相同，只是文字框較高。"
+   },
+   "position:I2985:54684;2985:52829": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I2985:54684;2985:52832": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I2985:54684;2985:54067;2985:53828;12765:5628": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I2985:54684;2985:54067;2985:53829;12765:5628": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I2985:54684;2985:54067;2985:53830;12765:5628": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I2979:52343;931:2388;315:8365": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I2979:52343;931:2388;325:186": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:2979:52344": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I2979:52355;245:2027": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "padding:I2985:54684;2985:52829": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "padding:I2985:54684;2985:54067;2985:53828;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "padding:I2985:54684;2985:54067;2985:53829;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "padding:I2985:54684;2985:54067;2985:53830;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "align:I2979:52343;931:2388;315:8365": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred together as one group, as in Design.",
+    "note_zh": "文字、點數圖示與數字作為一組置中，與 Design 相同。"
+   },
+   "align:I2979:52343;931:2388;325:186": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred together as one group, as in Design.",
+    "note_zh": "文字、點數圖示與數字作為一組置中，與 Design 相同。"
+   },
+   "padding:I2979:52355;245:2027": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      118,
+      148,
+      37,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "vocal-toggle-knob-grey",
+    "note": "The knob of the switched-off 「Vocal」 toggle is grey (#9D9EA1); Design draws it white.",
+    "note_zh": "「Vocal」關閉時的圓鈕為灰色 (#9D9EA1)；Design 為白色。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      678,
+      9,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "credit-border-no-gradient",
+    "note": "The border of the credit balance is one green; Design draws a green to blue gradient.",
+    "note_zh": "點數餘額的外框為單一綠色；Design 為綠到藍的漸層。"
+   }
+  },
+  "2985:54723": {
+   "lines:I2985:54727;2985:52826": {
+    "verdict": "ok",
+    "note": "The text is on the same number of lines as in Design; the box is only taller.",
+    "note_zh": "文字行數與 Design 相同，只是文字框較高。"
+   },
+   "position:I2985:54740;931:2388;315:8365": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I2985:54740;931:2388;325:186": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:2985:54741": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "padding:I2985:54727;2985:52829": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "padding:I2985:54727;2985:54067;2985:53828;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "padding:I2985:54727;2985:54067;2985:53829;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "padding:I2985:54727;2985:54067;2985:53830;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "align:I2985:54740;931:2388;315:8365": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred together as one group, as in Design.",
+    "note_zh": "文字、點數圖示與數字作為一組置中，與 Design 相同。"
+   },
+   "align:I2985:54740;931:2388;325:186": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred together as one group, as in Design.",
+    "note_zh": "文字、點數圖示與數字作為一組置中，與 Design 相同。"
+   },
+   "padding:I2985:54752;245:2027": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      118,
+      148,
+      37,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "vocal-toggle-knob-grey",
+    "note": "The knob of the switched-off 「Vocal」 toggle is grey (#9D9EA1); Design draws it white.",
+    "note_zh": "「Vocal」關閉時的圓鈕為灰色 (#9D9EA1)；Design 為白色。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      678,
+      9,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "credit-border-no-gradient",
+    "note": "The border of the credit balance is one green; Design draws a green to blue gradient.",
+    "note_zh": "點數餘額的外框為單一綠色；Design 為綠到藍的漸層。"
+   }
+  },
+  "3007:20054": {
+   "copy:I3007:20058;2985:54595": {
+    "verdict": "ok",
+    "note": "The prompt was entered four times for this capture; the end of the text is shown.",
+    "note_zh": "此截圖輸入了四次提示詞，畫面顯示的是文字末段。"
+   },
+   "truncated:I3007:20058;2985:54604;2985:53598;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "tag-row-one-tag",
+    "note": "With 「Genre」 open in landscape only 「Acoustic」 shows, stretched and cut at the right edge of the 「Theme」 chip. Design shows a row of tags across the whole card (Acoustic to Hip Hop).",
+    "note_zh": "橫式展開「Genre」時只看得到「Acoustic」，標籤被拉長並在「Theme」右緣被切掉。Design 在整張卡片寬度排出一列標籤（Acoustic 到 Hip Hop）。"
+   },
+   "truncated:I3007:20058;2985:54604;2985:53599;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "tag-row-one-tag",
+    "note": "With 「Genre」 open in landscape only 「Acoustic」 shows, stretched and cut at the right edge of the 「Theme」 chip. Design shows a row of tags across the whole card (Acoustic to Hip Hop).",
+    "note_zh": "橫式展開「Genre」時只看得到「Acoustic」，標籤被拉長並在「Theme」右緣被切掉。Design 在整張卡片寬度排出一列標籤（Acoustic 到 Hip Hop）。"
+   },
+   "truncated:I3007:20058;2985:54604;2985:53600;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "tag-row-one-tag",
+    "note": "With 「Genre」 open in landscape only 「Acoustic」 shows, stretched and cut at the right edge of the 「Theme」 chip. Design shows a row of tags across the whole card (Acoustic to Hip Hop).",
+    "note_zh": "橫式展開「Genre」時只看得到「Acoustic」，標籤被拉長並在「Theme」右緣被切掉。Design 在整張卡片寬度排出一列標籤（Acoustic 到 Hip Hop）。"
+   },
+   "truncated:I3007:20058;2985:54604;2985:53601;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "tag-row-one-tag",
+    "note": "With 「Genre」 open in landscape only 「Acoustic」 shows, stretched and cut at the right edge of the 「Theme」 chip. Design shows a row of tags across the whole card (Acoustic to Hip Hop).",
+    "note_zh": "橫式展開「Genre」時只看得到「Acoustic」，標籤被拉長並在「Theme」右緣被切掉。Design 在整張卡片寬度排出一列標籤（Acoustic 到 Hip Hop）。"
+   },
+   "truncated:I3007:20058;2985:54604;2985:53602;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "tag-row-one-tag",
+    "note": "With 「Genre」 open in landscape only 「Acoustic」 shows, stretched and cut at the right edge of the 「Theme」 chip. Design shows a row of tags across the whole card (Acoustic to Hip Hop).",
+    "note_zh": "橫式展開「Genre」時只看得到「Acoustic」，標籤被拉長並在「Theme」右緣被切掉。Design 在整張卡片寬度排出一列標籤（Acoustic 到 Hip Hop）。"
+   },
+   "truncated:I3007:20058;2985:54604;2985:53603;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "tag-row-one-tag",
+    "note": "With 「Genre」 open in landscape only 「Acoustic」 shows, stretched and cut at the right edge of the 「Theme」 chip. Design shows a row of tags across the whole card (Acoustic to Hip Hop).",
+    "note_zh": "橫式展開「Genre」時只看得到「Acoustic」，標籤被拉長並在「Theme」右緣被切掉。Design 在整張卡片寬度排出一列標籤（Acoustic 到 Hip Hop）。"
+   },
+   "truncated:I3007:20058;2985:54604;2985:53604;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "tag-row-one-tag",
+    "note": "With 「Genre」 open in landscape only 「Acoustic」 shows, stretched and cut at the right edge of the 「Theme」 chip. Design shows a row of tags across the whole card (Acoustic to Hip Hop).",
+    "note_zh": "橫式展開「Genre」時只看得到「Acoustic」，標籤被拉長並在「Theme」右緣被切掉。Design 在整張卡片寬度排出一列標籤（Acoustic 到 Hip Hop）。"
+   },
+   "missing:I3007:20074;2895:14120": {
+    "verdict": "n/a",
+    "note": "Hidden below the fold or behind another layer in this capture.",
+    "note_zh": "在此截圖中位於畫面外或被其他圖層遮住。"
+   },
+   "missing:I3007:20075;2895:14120": {
+    "verdict": "n/a",
+    "note": "Hidden below the fold or behind another layer in this capture.",
+    "note_zh": "在此截圖中位於畫面外或被其他圖層遮住。"
+   },
+   "position:3007:20057": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I3007:20058;2985:54601": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I3007:20058;2985:54604;2985:53594;12765:5628": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I3007:20058;2985:54604;2985:53595;12765:5628": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I3007:20058;2985:54604;2985:53598;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "tag-row-one-tag",
+    "note": "With 「Genre」 open in landscape only 「Acoustic」 shows, stretched and cut at the right edge of the 「Theme」 chip. Design shows a row of tags across the whole card (Acoustic to Hip Hop).",
+    "note_zh": "橫式展開「Genre」時只看得到「Acoustic」，標籤被拉長並在「Theme」右緣被切掉。Design 在整張卡片寬度排出一列標籤（Acoustic 到 Hip Hop）。"
+   },
+   "position:I3007:20058;2985:54604;2985:53599;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "tag-row-one-tag",
+    "note": "With 「Genre」 open in landscape only 「Acoustic」 shows, stretched and cut at the right edge of the 「Theme」 chip. Design shows a row of tags across the whole card (Acoustic to Hip Hop).",
+    "note_zh": "橫式展開「Genre」時只看得到「Acoustic」，標籤被拉長並在「Theme」右緣被切掉。Design 在整張卡片寬度排出一列標籤（Acoustic 到 Hip Hop）。"
+   },
+   "position:I3007:20058;2985:54604;2985:53600;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "tag-row-one-tag",
+    "note": "With 「Genre」 open in landscape only 「Acoustic」 shows, stretched and cut at the right edge of the 「Theme」 chip. Design shows a row of tags across the whole card (Acoustic to Hip Hop).",
+    "note_zh": "橫式展開「Genre」時只看得到「Acoustic」，標籤被拉長並在「Theme」右緣被切掉。Design 在整張卡片寬度排出一列標籤（Acoustic 到 Hip Hop）。"
+   },
+   "position:I3007:20058;2985:54604;2985:53601;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "tag-row-one-tag",
+    "note": "With 「Genre」 open in landscape only 「Acoustic」 shows, stretched and cut at the right edge of the 「Theme」 chip. Design shows a row of tags across the whole card (Acoustic to Hip Hop).",
+    "note_zh": "橫式展開「Genre」時只看得到「Acoustic」，標籤被拉長並在「Theme」右緣被切掉。Design 在整張卡片寬度排出一列標籤（Acoustic 到 Hip Hop）。"
+   },
+   "position:I3007:20058;2985:54604;2985:53602;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "tag-row-one-tag",
+    "note": "With 「Genre」 open in landscape only 「Acoustic」 shows, stretched and cut at the right edge of the 「Theme」 chip. Design shows a row of tags across the whole card (Acoustic to Hip Hop).",
+    "note_zh": "橫式展開「Genre」時只看得到「Acoustic」，標籤被拉長並在「Theme」右緣被切掉。Design 在整張卡片寬度排出一列標籤（Acoustic 到 Hip Hop）。"
+   },
+   "position:I3007:20058;2985:54604;2985:53603;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "tag-row-one-tag",
+    "note": "With 「Genre」 open in landscape only 「Acoustic」 shows, stretched and cut at the right edge of the 「Theme」 chip. Design shows a row of tags across the whole card (Acoustic to Hip Hop).",
+    "note_zh": "橫式展開「Genre」時只看得到「Acoustic」，標籤被拉長並在「Theme」右緣被切掉。Design 在整張卡片寬度排出一列標籤（Acoustic 到 Hip Hop）。"
+   },
+   "position:I3007:20058;2985:54604;2985:53604;12765:1819": {
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "tag-row-one-tag",
+    "note": "With 「Genre」 open in landscape only 「Acoustic」 shows, stretched and cut at the right edge of the 「Theme」 chip. Design shows a row of tags across the whole card (Acoustic to Hip Hop).",
+    "note_zh": "橫式展開「Genre」時只看得到「Acoustic」，標籤被拉長並在「Theme」右緣被切掉。Design 在整張卡片寬度排出一列標籤（Acoustic 到 Hip Hop）。"
+   },
+   "size:I3007:20067;2983:52550": {
+    "verdict": "n/a",
+    "note": "The measure compared this with another element; nothing to judge here.",
+    "note_zh": "量測比對到其他元素，此項無需判斷。"
+   },
+   "weight:I3007:20067;2983:52550": {
+    "verdict": "n/a",
+    "note": "The measure compared this with another element; nothing to judge here.",
+    "note_zh": "量測比對到其他元素，此項無需判斷。"
+   },
+   "position:3007:20092": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I3007:20094;245:2027": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "colour:I3007:20082;931:2388": {
+    "verdict": "question",
+    "severity": "minor",
+    "problem": "generate-enabled-with-prompt",
+    "note": "With the prompt filled in the app enables 「Generate Song」 (blue). The landscape frame draws it disabled, but the portrait frame with a prompt draws it blue. The landscape frame looks out of date; Design to confirm.",
+    "note_zh": "輸入提示詞後 App 的「Generate Song」為可按的藍色。橫式設計稿畫成停用，但直式已輸入提示詞的設計稿為藍色。橫式稿可能有誤，請 Design 確認。"
+   },
+   "colour:I3007:20058;2985:54601": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "char-counter-colour",
+    "note": "With text entered the character counter is light grey (#CCD5E1); Design draws it white.",
+    "note_zh": "輸入文字後，字數計數為淺灰 (#CCD5E1)；Design 為白色。"
+   },
+   "colour:I3007:20082;931:2388;315:8365": {
+    "verdict": "question",
+    "severity": "minor",
+    "problem": "generate-enabled-with-prompt",
+    "note": "With the prompt filled in the app enables 「Generate Song」 (blue). The landscape frame draws it disabled, but the portrait frame with a prompt draws it blue. The landscape frame looks out of date; Design to confirm.",
+    "note_zh": "輸入提示詞後 App 的「Generate Song」為可按的藍色。橫式設計稿畫成停用，但直式已輸入提示詞的設計稿為藍色。橫式稿可能有誤，請 Design 確認。"
+   },
+   "padding:I3007:20058;2985:54598": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "padding:I3007:20058;2985:54604;2985:53593;12765:5632": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "padding:I3007:20058;2985:54604;2985:53594;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "padding:I3007:20058;2985:54604;2985:53595;12765:5628": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "padding:I3007:20067;2983:52528": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "padding:I3007:20067;2983:52530;2895:13888": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "padding:I3007:20067;2983:52534": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "padding:I3007:20067;2983:52536;2895:13957": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "padding:I3007:20067;2983:52539": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "padding:I3007:20067;2983:52549": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "align:I3007:20082;931:2388;315:8365": {
+    "verdict": "ok",
+    "note": "The label, credit icon and number are centred together as one group, as in Design.",
+    "note_zh": "文字、點數圖示與數字作為一組置中，與 Design 相同。"
+   },
+   "padding:I3007:20094;245:2027": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "border:I3007:20067;2983:52536": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "landscape-dropdown-covers-field",
+    "note": "In landscape the language menu opens over its own field, so the field and its blue open border cannot be seen, and it covers part of 「Generate Song」. Design opens the menu above the field, as portrait does.",
+    "note_zh": "橫式的語言選單直接蓋住自己的欄位，看不到欄位與展開時的藍色外框，也蓋住部分「Generate Song」。Design 的選單開在欄位上方，直式也是如此。"
+   },
+   "colour:3007:20068": {
+    "verdict": "n/a",
+    "note": "The measure compared this with another element; nothing to judge here.",
+    "note_zh": "量測比對到其他元素，此項無需判斷。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      678,
+      9,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "credit-border-no-gradient",
+    "note": "The border of the credit balance is one green; Design draws a green to blue gradient.",
+    "note_zh": "點數餘額的外框為單一綠色；Design 為綠到藍的漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      72,
+      230,
+      714,
+      28
+     ]
+    },
+    "verdict": "bug",
+    "severity": "major",
+    "problem": "tag-row-one-tag",
+    "note": "With 「Genre」 open in landscape only 「Acoustic」 shows, stretched and cut at the right edge of the 「Theme」 chip. Design shows a row of tags across the whole card (Acoustic to Hip Hop).",
+    "note_zh": "橫式展開「Genre」時只看得到「Acoustic」，標籤被拉長並在「Theme」右緣被切掉。Design 在整張卡片寬度排出一列標籤（Acoustic 到 Hip Hop）。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      585,
+      262,
+      200,
+      264
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "landscape-dropdown-covers-field",
+    "note": "In landscape the language menu opens over its own field, so the field and its blue open border cannot be seen, and it covers part of 「Generate Song」. Design opens the menu above the field, as portrait does.",
+    "note_zh": "橫式的語言選單直接蓋住自己的欄位，看不到欄位與展開時的藍色外框，也蓋住部分「Generate Song」。Design 的選單開在欄位上方，直式也是如此。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      585,
+      262,
+      200,
+      40
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "dropdown-square-corners",
+    "note": "The first row of the language menu has square corners that stick out of the menu's rounded border; Design clips it to the rounded corners.",
+    "note_zh": "語言選單第一列的直角超出選單的圓角外框；Design 會依圓角裁切。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      601,
+      433,
+      168,
+      93
+     ]
+    },
+    "verdict": "question",
+    "severity": "minor",
+    "problem": "language-order",
+    "note": "The app lists Spanish and Persian after German, before French; Design lists French, Italian, Korean. Which order is wanted?",
+    "note_zh": "App 在 German 之後先列 Spanish、Persian 才是 French；Design 依序為 French、Italian、Korean。應以哪個順序為準？"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      159,
+      496,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "info-icon-colour",
+    "note": "The info icon is pure white; Design draws it light grey (#C0C8D3).",
+    "note_zh": "資訊圖示為純白色；Design 為淺灰色 (#C0C8D3)。"
+   }
+  },
+  "2995:59619": {
+   "missing:I2995:59657;12810:7482": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-hidden-when-empty",
+    "note": "「Manage」 is not shown on the empty page; Design keeps it in place, dimmed. The same on the portrait and landscape empty pages.",
+    "note_zh": "空白頁面沒有顯示「Manage」；Design 保留在原位並以變暗呈現。直式與橫式空白頁都一樣。"
+   },
+   "position:2995:59966": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:2995:59967": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I2995:59968;931:2392;315:8365": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   }
+  },
+  "2995:60694": {
+   "missing:I2995:60699;2911:14853": {
+    "verdict": "ok",
+    "note": "Sample date: the app shows its own date in the same place.",
+    "note_zh": "範例日期：App 在相同位置顯示實際日期。"
+   },
+   "copy:I2995:60701;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "copy:I2995:60702;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "copy:I2995:60703;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "missing:I2995:60703;2907:18621": {
+    "verdict": "ok",
+    "note": "The song length is shown under the title in the same style; only the value or place differs.",
+    "note_zh": "歌曲長度以相同樣式顯示在歌名下方，只有數值或位置不同。"
+   },
+   "unspecced:iv_my_music_song_favorite": {
+    "verdict": "ok",
+    "note": "The control belongs to a song row and Design draws it on such rows.",
+    "note_zh": "此控制項屬於歌曲列，Design 的歌曲列也有。"
+   },
+   "unspecced:iv_my_music_song_favorite#2": {
+    "verdict": "ok",
+    "note": "The control belongs to a song row and Design draws it on such rows.",
+    "note_zh": "此控制項屬於歌曲列，Design 的歌曲列也有。"
+   },
+   "unspecced:layout_my_music_copy_generate": {
+    "verdict": "ok",
+    "note": "The control belongs to a song row and Design draws it on such rows.",
+    "note_zh": "此控制項屬於歌曲列，Design 的歌曲列也有。"
+   },
+   "unspecced:iv_my_music_song_favorite#3": {
+    "verdict": "ok",
+    "note": "The control belongs to a song row and Design draws it on such rows.",
+    "note_zh": "此控制項屬於歌曲列，Design 的歌曲列也有。"
+   },
+   "padding:I2995:60699;2911:14855": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   }
+  },
+  "2995:59254": {
+   "missing:I2995:59259;2911:14864": {
+    "verdict": "ok",
+    "note": "Sample date: the app shows its own date in the same place.",
+    "note_zh": "範例日期：App 在相同位置顯示實際日期。"
+   },
+   "copy:I2995:59259;2911:14873": {
+    "verdict": "ok",
+    "note": "The app writes the date and the status as one line; the words match Design.",
+    "note_zh": "App 將日期與狀態寫成同一行，文字與 Design 相同。"
+   },
+   "copy:I2995:59261;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "copy:I2995:59262;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "copy:I2995:59263;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "missing:I2995:59266;2911:14853": {
+    "verdict": "ok",
+    "note": "Sample date: the app shows its own date in the same place.",
+    "note_zh": "範例日期：App 在相同位置顯示實際日期。"
+   },
+   "copy:I2995:59268;2911:14518;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "copy:I2995:59269;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "missing:I2995:59272;2971:8859": {
+    "verdict": "ok",
+    "note": "Sample date: the app shows its own date in the same place.",
+    "note_zh": "範例日期：App 在相同位置顯示實際日期。"
+   },
+   "copy:I2995:59272;2971:8860": {
+    "verdict": "ok",
+    "note": "The app writes the date and the status as one line; the words match Design.",
+    "note_zh": "App 將日期與狀態寫成同一行，文字與 Design 相同。"
+   },
+   "copy:I2995:59274;2971:8149": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "missing:I2995:59274;3051:9363;1979:8547": {
+    "verdict": "ok",
+    "note": "「View Details」 is on every failed song; this task has another number of failed songs.",
+    "note_zh": "每首失敗歌曲都有「View Details」，只是此任務的失敗歌曲數不同。"
+   },
+   "copy:I2995:59275;2971:8149": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "missing:I2995:59275;3051:9363;1979:8547": {
+    "verdict": "ok",
+    "note": "「View Details」 is on every failed song; this task has another number of failed songs.",
+    "note_zh": "每首失敗歌曲都有「View Details」，只是此任務的失敗歌曲數不同。"
+   },
+   "copy:I2995:59276;2971:8149": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "unspecced:layout_my_music_copy_generate": {
+    "verdict": "ok",
+    "note": "The control belongs to a song row and Design draws it on such rows.",
+    "note_zh": "此控制項屬於歌曲列，Design 的歌曲列也有。"
+   },
+   "colour:I2995:59266;2911:14854": {
+    "verdict": "ok",
+    "note": "The tag has the same dark blue-grey fill as Design in the second part of the capture.",
+    "note_zh": "在截圖第二部分，標籤底色與 Design 相同，為深藍灰。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      735,
+      52,
+      53,
+      16
+     ]
+    },
+    "verdict": "question",
+    "severity": "minor",
+    "problem": "manage-while-generating",
+    "note": "While songs are generating the landscape frame dims 「Manage」, but the portrait frame draws it active blue. The app keeps it active in both. Which one is wanted?",
+    "note_zh": "歌曲生成中時，橫式設計稿的「Manage」變暗，直式設計稿則為可按的藍色；App 兩者都可按。應以哪個為準？"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      119,
+      135,
+      103,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "task-status-weight",
+    "note": "The status after the date (「- Failed」, 「- Generating...」) is as heavy as the date; Design sets the date in Semibold and the status in Regular.",
+    "note_zh": "日期後的狀態（「- Failed」、「- Generating...」）與日期一樣粗；Design 的日期為 Semibold，狀態為 Regular。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      114,
+      472,
+      506,
+      48
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "waveform-colour",
+    "note": "The waveform is a stronger purple (#8B89FF); Design draws it pale purple (#B1B0FE).",
+    "note_zh": "波形為較深的紫色 (#8B89FF)；Design 為淡紫色 (#B1B0FE)。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      67,
+      660,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "failed-icon-red",
+    "note": "The warning triangle of a failed song is red (#F44056); Design draws it grey (#8893A6).",
+    "note_zh": "失敗歌曲的警告三角形為紅色 (#F44056)；Design 為灰色 (#8893A6)。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      121,
+      613,
+      53,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "task-status-weight",
+    "note": "The status after the date (「- Failed」, 「- Generating...」) is as heavy as the date; Design sets the date in Semibold and the status in Regular.",
+    "note_zh": "日期後的狀態（「- Failed」、「- Generating...」）與日期一樣粗；Design 的日期為 Semibold，狀態為 Regular。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      178,
+      615,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "info-icon-colour",
+    "note": "The info icon is pure white; Design draws it light grey (#C0C8D3).",
+    "note_zh": "資訊圖示為純白色；Design 為淺灰色 (#C0C8D3)。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      682,
+      657,
+      94,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "view-details-weight",
+    "note": "「View Details」 is Medium in the app, Regular in Design, so it reads heavier than the frame. The same on every failed song.",
+    "note_zh": "「View Details」在 App 為 Medium，Design 為 Regular，看起來比設計稿粗。每一首失敗歌曲都一樣。"
+   }
+  },
+  "3000:10289": {
+   "missing:I3000:10294;2914:28313": {
+    "verdict": "ok",
+    "note": "Sample date: the app shows its own date in the same place.",
+    "note_zh": "範例日期：App 在相同位置顯示實際日期。"
+   },
+   "copy:I3000:10296;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "copy:I3000:10297;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "missing:I3000:10298;2911:14770": {
+    "verdict": "ok",
+    "note": "The song length is shown under the title in the same style; only the value or place differs.",
+    "note_zh": "歌曲長度以相同樣式顯示在歌名下方，只有數值或位置不同。"
+   },
+   "copy:I3004:36196;13009:11316": {
+    "verdict": "ok",
+    "note": "「1 song selected」 is right: the portrait frames say so, and 「Image」 in the landscape frame is a slip.",
+    "note_zh": "「1 song selected」正確：直式設計稿即為此文字，橫式稿的「Image」是筆誤。"
+   },
+   "position:3000:10322": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I3000:10613;12810:7485": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "weight:I3000:10613;12810:7485": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-select-cancel-weight",
+    "note": "「Select All」 and 「Cancel」 are Regular; Design sets them Semibold (Medium on Android). The same in portrait.",
+    "note_zh": "「Select All」與「Cancel」為 Regular；Design 為 Semibold（Android 應為 Medium）。直式也一樣。"
+   },
+   "position:I3000:10613;12810:7487": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "weight:I3000:10613;12810:7487": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-select-cancel-weight",
+    "note": "「Select All」 and 「Cancel」 are Regular; Design sets them Semibold (Medium on Android). The same in portrait.",
+    "note_zh": "「Select All」與「Cancel」為 Regular；Design 為 Semibold（Android 應為 Medium）。直式也一樣。"
+   },
+   "position:I3000:10328;2909:14178;2909:14156;5555:5363": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "position:I3000:10328;2909:14178;2909:14157;5555:5350": {
+    "verdict": "ok",
+    "note": "The place follows the screen size and the narrower Android font; the layout is the same.",
+    "note_zh": "位置隨螢幕尺寸與較窄的 Android 字型改變，版面相同。"
+   },
+   "unspecced:layout_my_music_copy_generate": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "copy-generate-in-manage",
+    "note": "「Copy & Generate」 still shows beside the date in select mode; Design hides it. The same in portrait.",
+    "note_zh": "選取模式下日期旁仍顯示「Copy & Generate」；Design 會隱藏。直式也一樣。"
+   },
+   "unspecced:layout_my_music_copy_generate#2": {
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "copy-generate-in-manage",
+    "note": "「Copy & Generate」 still shows beside the date in select mode; Design hides it. The same in portrait.",
+    "note_zh": "選取模式下日期旁仍顯示「Copy & Generate」；Design 會隱藏。直式也一樣。"
+   },
+   "padding:I3004:36196;13009:11316": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      710,
+      52,
+      3,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "manage-divider-missing",
+    "note": "The thin vertical divider between 「Select All」 and 「Cancel」 is missing.",
+    "note_zh": "「Select All」與「Cancel」之間少了直線分隔線。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      64,
+      179,
+      30,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "play-not-dimmed-in-manage",
+    "note": "The play buttons keep their normal white icon in select mode; Design dims them. The same in portrait.",
+    "note_zh": "選取模式下播放鍵仍為白色；Design 會變暗。直式也一樣。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      750,
+      184,
+      20,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "checkbox-style",
+    "note": "A ticked checkbox is dark blue (#1A66C0) with a white border; Design draws a plain bright blue box (#2589FE) without a border.",
+    "note_zh": "勾選後的方框為深藍色 (#1A66C0) 加白色外框；Design 為沒有外框的亮藍色 (#2589FE)。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      0,
+      322,
+      812,
+      53
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "bottom-panel-not-to-edge",
+    "note": "The panel stops above the system gesture area and leaves a black strip; Design fills it down to the screen edge.",
+    "note_zh": "面板只到系統手勢列上方，下面留下一條黑色區域；Design 會填滿到螢幕底部。"
+   }
+  },
+  "2995:61024": {
+   "missing:I2995:61029;2911:14853": {
+    "verdict": "question",
+    "severity": "minor",
+    "problem": "favorite-date-groups",
+    "note": "The landscape frame shows a date and 「Copy & Generate」 behind the panel on 「Favorite」; the app lists favorites with no date, as the portrait frames do. Which one is wanted?",
+    "note_zh": "橫式設計稿在「Favorite」面板後方有日期與「Copy & Generate」；App 的最愛清單沒有日期分組，與直式設計稿相同。應以哪個為準？"
+   },
+   "missing:I2995:61029;2911:14855": {
+    "verdict": "question",
+    "severity": "minor",
+    "problem": "favorite-date-groups",
+    "note": "The landscape frame shows a date and 「Copy & Generate」 behind the panel on 「Favorite」; the app lists favorites with no date, as the portrait frames do. Which one is wanted?",
+    "note_zh": "橫式設計稿在「Favorite」面板後方有日期與「Copy & Generate」；App 的最愛清單沒有日期分組，與直式設計稿相同。應以哪個為準？"
+   },
+   "copy:I2995:61031;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "copy:I2995:61032;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider screen shows more of it before it is cut.",
+    "note_zh": "範例歌名；較寬的螢幕會多顯示幾個字才截斷。"
+   },
+   "missing:I2995:61033;2907:18621": {
+    "verdict": "n/a",
+    "note": "Hidden below the fold or behind another layer in this capture.",
+    "note_zh": "在此截圖中位於畫面外或被其他圖層遮住。"
+   },
+   "unspecced:iv_my_music_song_favorite": {
+    "verdict": "ok",
+    "note": "The control belongs to a song row and Design draws it on such rows.",
+    "note_zh": "此控制項屬於歌曲列，Design 的歌曲列也有。"
+   },
+   "unspecced:iv_my_music_song_add": {
+    "verdict": "ok",
+    "note": "The control belongs to a song row and Design draws it on such rows.",
+    "note_zh": "此控制項屬於歌曲列，Design 的歌曲列也有。"
+   },
+   "unspecced:iv_my_music_song_favorite#2": {
+    "verdict": "ok",
+    "note": "The control belongs to a song row and Design draws it on such rows.",
+    "note_zh": "此控制項屬於歌曲列，Design 的歌曲列也有。"
+   },
+   "padding:2995:61057": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "padding:I3000:9719;8797:10988;6039:8993": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "padding:I3000:9719;8797:11122;8797:11010": {
+    "verdict": "ok",
+    "note": "The spacing is in proportion on this screen; the small difference is not visible.",
+    "note_zh": "間距與此螢幕成比例，微小差異肉眼看不出來。"
+   },
+   "colour:I2995:61029;2911:14854": {
+    "verdict": "n/a",
+    "note": "The measure compared this with another element; nothing to judge here.",
+    "note_zh": "量測比對到其他元素，此項無需判斷。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      0,
+      0,
+      437,
+      375
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "sort-scrim-dark",
+    "note": "The page behind 「Sort By」 is dimmed much more than in Design and is almost unreadable. The same in portrait.",
+    "note_zh": "「Sort By」後方頁面比 Design 暗很多，幾乎看不清楚。直式也一樣。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      437,
+      0,
+      375,
+      375
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "bottom-panel-not-to-edge",
+    "note": "The panel stops above the system gesture area and leaves a black strip; Design fills it down to the screen edge.",
+    "note_zh": "面板只到系統手勢列上方，下面留下一條黑色區域；Design 會填滿到螢幕底部。"
+   }
+  }
+ }
+}

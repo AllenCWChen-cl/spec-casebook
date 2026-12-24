@@ -1,52 +1,52 @@
 {
   "ds-main-flow.png": {
     "board": "2897:14681",
-    "group": "d-main",
+    "group": null,
     "hash": "565f6abf",
-    "overlay": "",
-    "captured_at": "2026-12-22T02:42:21.779Z"
+    "source_hash": "49b4b4ba",
+    "captured_at": "2026-12-24T06:36:06.713Z"
   },
   "ds-generator.png": {
     "board": "2907:19955",
-    "group": "d-form",
+    "group": null,
     "hash": "7ab1b54a",
-    "overlay": "",
-    "captured_at": "2026-12-22T02:42:22.071Z"
+    "source_hash": "a0758814",
+    "captured_at": "2026-12-24T06:36:07.002Z"
   },
   "ds-recent-task.png": {
     "board": "2914:23123",
-    "group": "d-task",
+    "group": null,
     "hash": "a3f548fd",
-    "overlay": "",
-    "captured_at": "2026-12-22T02:42:22.465Z"
+    "source_hash": "212c6b9d",
+    "captured_at": "2026-12-24T06:36:07.305Z"
   },
   "ds-other.png": {
     "board": "2914:61700",
-    "group": "d-other",
+    "group": null,
     "hash": "71ae7623",
-    "overlay": "",
-    "captured_at": "2026-12-22T02:42:22.700Z"
+    "source_hash": "657ddc8e",
+    "captured_at": "2026-12-24T06:36:07.585Z"
   },
   "ds-error.png": {
     "board": "2971:6602",
-    "group": "d-other",
+    "group": null,
     "hash": "c0856fc4",
-    "overlay": "",
-    "captured_at": "2026-12-22T02:42:22.971Z"
+    "source_hash": "ac5a29e7",
+    "captured_at": "2026-12-24T06:36:07.872Z"
   },
   "ds-land-generator.png": {
     "board": "2985:54875",
-    "group": "d-land",
+    "group": null,
     "hash": "ae2395c0",
-    "overlay": "",
-    "captured_at": "2026-12-22T02:42:23.277Z"
+    "source_hash": "43ec9e55",
+    "captured_at": "2026-12-24T06:36:08.372Z"
   },
   "ds-land-recent-task.png": {
     "board": "2986:55851",
-    "group": "d-land",
+    "group": null,
     "hash": "3bd2d7c5",
-    "overlay": "",
-    "captured_at": "2026-12-22T02:42:23.599Z"
+    "source_hash": "f2ac4add",
+    "captured_at": "2026-12-24T06:36:08.725Z"
   },
   "pm-entry.png": {
     "board": "0:1/pm-entry",

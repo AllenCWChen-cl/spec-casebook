@@ -27,7 +27,7 @@ import { appElements, figmaScreen } from './design-match.ts';
 import { featureOfRunDir } from './feature-config.ts';
 import { featureDir } from './library.ts';
 
-type Watch = { case: string; row: string[]; screens: Record<string, { name: string; texts: string[]; dark?: boolean | null; kb?: boolean; own?: string[]; not?: string[] }> };
+type Watch = { case: string; row: string[]; screens: Record<string, { name: string; texts: string[]; dark?: boolean | null; kb?: boolean; land?: boolean; own?: string[]; not?: string[] }> };
 const read = (p: string): any => JSON.parse(readFileSync(p, 'utf8'));
 const watchFile = (runDir: string) => join(runDir, '.design-watch.json');
 const planFile = (runDir: string) => join(dirname(dirname(resolve(runDir))), 'design', 'plan.json');
@@ -55,6 +55,17 @@ export function saveCapture(runDir: string, screen: string, o: { part?: number; 
     png: `screenshots/design/${name}.png`, xml: `screenshots/design/${name}.xml`, ...(o.views ? { views: `screenshots/design/${name}.views.json` } : {}), win: { w: o.win.width, h: o.win.height }, ...o.extra }) + '\n');
   return { kase, png: `screenshots/design/${name}.png` };
 }
+
+// A frame or a phone turned to landscape (2026-12-24: a feature drawn both ways has the same texts in both, so a portrait
+// capture matched its landscape frame). A long landscape page is taller than wide: `flag` is what figma-source.ts found.
+const turned = (w: number, h: number, flag?: boolean) => flag ?? w > h;
+/** Which way the phone is turned, from the page source's own window size: true landscape, null when it does not say. */
+export function landscapeSource(xml: string): boolean | null {
+  const tag = xml.match(/<(?:hierarchy|XCUIElementTypeApplication)\b[^>]*>/)?.[0] ?? '';
+  const [w, h] = ['width', 'height'].map(k => Number(tag.match(new RegExp(`\\b${k}="(\\d+)"`))?.[1] ?? 0));
+  return w && h ? w > h : null;
+}
+const pngLandscape = (png: Buffer) => png.length > 24 && png.readUInt32BE(0) === 0x89504e47 ? png.readUInt32BE(16) > png.readUInt32BE(20) : null;
 
 const luma = (r: number, g: number, b: number) => (0.2126 * r + 0.7152 * g + 0.0722 * b) / 255;
 
@@ -121,35 +132,35 @@ export function blankShot(png: Buffer): string | null {
 
 // Short Figma texts and the background appearance of every routed screen, cached in the run folder until plan.json
 // changes.
-type Frame = { texts: string[]; dark: boolean | null; kb: boolean; own?: string[]; not?: string[] };
+type Frame = { texts: string[]; dark: boolean | null; kb: boolean; land: boolean; own?: string[]; not?: string[] };
 // a frame's appearance from its fill, else from its crop's pixels (a gradient or image background has no single fill:
 // the template chat's dark frame passed a light capture, 2026-11-04); `kb`: the frame draws the keyboard up
 function screenTexts(runDir: string, plan: any, out: string): Record<string, Frame> {
   const cache = join(runDir, '.design-texts.json'), stamp = statSync(planFile(runDir)).mtimeMs;
-  if (existsSync(cache)) { try { const c = read(cache); if (c.plan === stamp && c.v === 5) return c.screens; } catch {} }
+  if (existsSync(cache)) { try { const c = read(cache); if (c.plan === stamp && c.v === 6) return c.screens; } catch {} }
   const boards = new Map<string, any[]>(), screens: Record<string, Frame> = {}, lines = new Map<string, Set<string>>();
   for (const s of plan.screens.filter((x: any) => x.status === 'routed')) {
     if (!boards.has(s.board)) { const f = join(out, `${s.board.replace(/[:;]/g, '-')}.json`); boards.set(s.board, existsSync(f) ? read(f).nodes : []); }
     const nodes = boards.get(s.board)!;
     const fs = figmaScreen(nodes, s, new Set()), texts = fs.texts.filter((t: any) => t.text.length <= 60).map((t: any) => normLabel(t.text)).filter((t: string) => t && t !== '#');
     const crop = join(out, 'crops', s.board.replace(/[:;]/g, '-'), `${s.id.replace(/[:;]/g, '-')}.png`);
-    screens[s.id] = { texts: [...new Set<string>(texts)], dark: darkFill(nodes.find((n: any) => n.id === s.id)) ?? (existsSync(crop) ? darkShot(readFileSync(crop)) : null), kb: fs.keyboard };
+    screens[s.id] = { texts: [...new Set<string>(texts)], dark: darkFill(nodes.find((n: any) => n.id === s.id)) ?? (existsSync(crop) ? darkShot(readFileSync(crop)) : null), kb: fs.keyboard, land: turned(s.abs[2], s.abs[3], s.landscape) };
     lines.set(s.id, new Set(fs.texts.flatMap((t: any) => String(t.text).split('\n')).map((l: string) => normLabel(l.trim())).filter((l: string) => l.length >= 6)));
   }
   // a screen another one holds every short text of needs a line of its own on the phone too
   for (const [id, f] of Object.entries(screens)) {
-    const covered = Object.entries(screens).some(([o, g]) => o !== id && f.texts.length > 0 && f.texts.every(t => g.texts.includes(t)));
+    const covered = Object.entries(screens).some(([o, g]) => o !== id && g.land === f.land && f.texts.length > 0 && f.texts.every(t => g.texts.includes(t)));
     if (!covered) continue;
     const own = [...lines.get(id) ?? []].filter(l => ![...lines].some(([o, ls]) => o !== id && ls.has(l)));
     if (own.length) f.own = own;
   }
   // and the screen covered is not taken while a line of its own of the covering one shows
   for (const [id, f] of Object.entries(screens)) {
-    const not = Object.entries(screens).filter(([o, g]) => o !== id && f.texts.length > 0 && f.texts.every(t => g.texts.includes(t)))
+    const not = Object.entries(screens).filter(([o, g]) => o !== id && g.land === f.land && f.texts.length > 0 && f.texts.every(t => g.texts.includes(t)))
       .flatMap(([o]) => [...lines.get(o) ?? []].filter(l => ![...lines].some(([p, ls]) => p !== o && ls.has(l))));
     if (not.length) f.not = [...new Set(not)];
   }
-  writeFileSync(cache, JSON.stringify({ v: 5, plan: stamp, screens }));
+  writeFileSync(cache, JSON.stringify({ v: 6, plan: stamp, screens }));
   return screens;
 }
 
@@ -161,7 +172,8 @@ export function stateMismatch(runDir: string, screen: string, png: Buffer, kb: b
     const plan = read(planFile(runDir)), out = join(featureDir(feature), 'specs', plan.spec_set, 'extracted', 'figma-source', 'design', 'out');
     if (!existsSync(join(out, 'screens.json'))) return [];
     const f = screenTexts(runDir, plan, out)[screen]; if (!f) return [];
-    const why: string[] = [], dark = darkShot(png);
+    const why: string[] = [], dark = darkShot(png), land = pngLandscape(png);
+    if (land !== null && land !== f.land) why.push(`Figma draws it in ${f.land ? 'landscape' : 'portrait'}, the phone is in ${land ? 'landscape' : 'portrait'} (turn the phone)`);
     if (f.dark !== null && dark !== null && f.dark !== dark) why.push(`Figma draws it ${f.dark ? 'dark' : 'light'}, the phone shows it ${dark ? 'dark' : 'light'} (set the phone or app to ${f.dark ? 'dark' : 'light'} mode; if it is already, the app ignores it: capture with --anyway "app ignores ${f.dark ? 'dark' : 'light'} mode")`);
     if (kb !== null && kb !== f.kb) why.push(f.kb ? 'Figma draws the keyboard up, it is down (focus the field)' : 'the keyboard is up, Figma draws it down (hide it)');
     return why;
@@ -191,7 +203,7 @@ export function armWatch(runDir: string, caseId: string | null): string[] {
     const done = capturedScreens(runDir), texts = screenTexts(runDir, plan, out);
     const byId = new Map<string, any>(plan.screens.map((s: any) => [s.id, s]));
     const screens: Watch['screens'] = {};
-    for (const [id, t] of Object.entries(texts)) if (!done.has(id) && byId.has(id)) screens[id] = { name: byId.get(id).name, texts: t.texts, dark: t.dark, kb: t.kb, ...(t.own ? { own: t.own } : {}), ...(t.not ? { not: t.not } : {}) };
+    for (const [id, t] of Object.entries(texts)) if (!done.has(id) && byId.has(id)) screens[id] = { name: byId.get(id).name, texts: t.texts, dark: t.dark, kb: t.kb, land: t.land, ...(t.own ? { own: t.own } : {}), ...(t.not ? { not: t.not } : {}) };
     const row = (plan.by_case?.[caseId] ?? []).filter((id: string) => screens[id]);
     writeFileSync(watchFile(runDir), JSON.stringify({ case: caseId, row, screens } satisfies Watch));
     if (row.length) {
@@ -251,7 +263,8 @@ export async function watchSource(runDir: string, xml: string, png: () => Promis
       const own = w.screens[id].own, not = w.screens[id].not, mine = (!own || own.some(seen)) && !not?.some(seen);
       return { id, hits, of: t.length, r: t.length && mine ? hits / t.length : 0 };
     };
-    const all = Object.keys(w.screens).map(score).sort((a, b) => b.r - a.r || b.hits - a.hits);
+    const land = landscapeSource(xml);   // only the frames drawn the way the phone is turned
+    const all = Object.keys(w.screens).filter(id => land === null || (w.screens[id].land ?? false) === land).map(score).sort((a, b) => b.r - a.r || b.hits - a.hits);
     const rowSet = new Set(w.row), key = (id: string) => [...w.screens[id].texts].sort().join('\n');
     // frames drawn with the same texts (copies of one screen) cannot be told apart: they share the capture; any other
     // tie at the top is left alone

@@ -1,0 +1,355 @@
+{
+ "2971:8176": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     20,
+     238,
+     24,
+     24
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     71,
+     191,
+     53,
+     20
+    ]
+   }
+  },
+  "visual:3": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     128,
+     193,
+     16,
+     16
+    ]
+   }
+  }
+ },
+ "2971:7169": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     71,
+     191,
+     103,
+     20
+    ]
+   }
+  }
+ },
+ "2914:61760": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     224,
+     159,
+     34,
+     18
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     0,
+     592,
+     375,
+     220
+    ]
+   }
+  }
+ },
+ "2914:61249": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     16,
+     366,
+     343,
+     98
+    ]
+   }
+  }
+ },
+ "2914:24883": {},
+ "2979:52282": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     118,
+     148,
+     37,
+     20
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     678,
+     9,
+     70,
+     30
+    ]
+   }
+  }
+ },
+ "2985:54723": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     118,
+     148,
+     37,
+     20
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     678,
+     9,
+     70,
+     30
+    ]
+   }
+  }
+ },
+ "3007:20054": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     678,
+     9,
+     70,
+     30
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     72,
+     230,
+     714,
+     28
+    ]
+   }
+  },
+  "visual:3": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     585,
+     262,
+     200,
+     264
+    ]
+   }
+  },
+  "visual:4": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     585,
+     262,
+     200,
+     40
+    ]
+   }
+  },
+  "visual:5": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     601,
+     433,
+     168,
+     93
+    ]
+   }
+  },
+  "visual:6": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     159,
+     496,
+     16,
+     16
+    ]
+   }
+  }
+ },
+ "2995:59619": {},
+ "2995:60694": {},
+ "2995:59254": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     735,
+     52,
+     53,
+     16
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     119,
+     135,
+     103,
+     20
+    ]
+   }
+  },
+  "visual:3": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     114,
+     472,
+     506,
+     48
+    ]
+   }
+  },
+  "visual:4": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     67,
+     660,
+     24,
+     24
+    ]
+   }
+  },
+  "visual:5": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     121,
+     613,
+     53,
+     20
+    ]
+   }
+  },
+  "visual:6": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     178,
+     615,
+     16,
+     16
+    ]
+   }
+  },
+  "visual:7": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     682,
+     657,
+     94,
+     30
+    ]
+   }
+  }
+ },
+ "3000:10289": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     710,
+     52,
+     3,
+     16
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     64,
+     179,
+     30,
+     30
+    ]
+   }
+  },
+  "visual:3": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     750,
+     184,
+     20,
+     20
+    ]
+   }
+  },
+  "visual:4": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     0,
+     322,
+     812,
+     53
+    ]
+   }
+  }
+ },
+ "2995:61024": {
+  "visual:1": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     0,
+     0,
+     437,
+     375
+    ]
+   }
+  },
+  "visual:2": {
+   "kind": "visual",
+   "figma": {
+    "box": [
+     437,
+     0,
+     375,
+     375
+    ]
+   }
+  }
+ }
+}

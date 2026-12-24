@@ -1,0 +1,1688 @@
+{
+ "screens": {
+  "2900:16692": {
+   "missing:I2911:14878;2911:14864": {
+    "verdict": "ok",
+    "note": "The date is on the screen with the date of the test.",
+    "note_zh": "畫面上有顯示日期，為測試當天日期。"
+   },
+   "copy:I2911:14878;2911:14873": {
+    "verdict": "ok",
+    "note": "Same words; the app draws the date and the status as one text. The weight is listed separately.",
+    "note_zh": "文字相同，App 將日期與狀態畫成同一段文字；字重另列一項。"
+   },
+   "copy:I2911:14889;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "missing:I2911:14889;2911:14668;2907:18621": {
+    "verdict": "ok",
+    "note": "The length is on the screen, dimmed as in Design.",
+    "note_zh": "畫面上有顯示長度，且與 Design 一樣變暗。"
+   },
+   "copy:I2911:14916;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "missing:I2911:14916;2911:14668;2907:18621": {
+    "verdict": "ok",
+    "note": "The length is on the screen, dimmed as in Design.",
+    "note_zh": "畫面上有顯示長度，且與 Design 一樣變暗。"
+   },
+   "missing:I2909:14241;12810:7482": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "Design shows 「Manage」 while the only task is generating; the app removes the button until a task has finished.",
+    "note_zh": "Design 在唯一的任務生成中時仍顯示「Manage」，App 則不顯示，直到有任務完成。",
+    "problem": "manage-button-hidden"
+   },
+   "control:I2911:14916;2911:14668;2911:14405;8860:7026": {
+    "verdict": "ok",
+    "note": "The icon is on the screen, dimmed and disabled while generating, as in Design.",
+    "note_zh": "畫面上有此圖示，生成中變暗且不可點，與 Design 相同。"
+   },
+   "control:I2911:14916;2911:14668;2907:18634": {
+    "verdict": "ok",
+    "note": "The icon is on the screen, dimmed and disabled while generating, as in Design.",
+    "note_zh": "畫面上有此圖示，生成中變暗且不可點，與 Design 相同。"
+   },
+   "control:I2911:14916;2911:14668;2909:14358": {
+    "verdict": "ok",
+    "note": "The icon is on the screen, dimmed and disabled while generating, as in Design.",
+    "note_zh": "畫面上有此圖示，生成中變暗且不可點，與 Design 相同。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      71,
+      191,
+      103,
+      20
+     ]
+    },
+    "note": "「- Generating...」 is drawn Medium like the date; Design keeps the date Semibold and the status Regular.",
+    "note_zh": "「- Generating...」與日期同為 Medium，Design 的日期為 Semibold、狀態文字為 Regular。",
+    "problem": "generating-label-weight"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      235,
+      30,
+      94
+     ]
+    },
+    "note": "The play icon of a generating song is almost invisible (#242425); Design dims it to the same gray as the other icons (#555657).",
+    "note_zh": "生成中歌曲的播放圖示幾乎看不見 (#242425)，Design 與其他圖示同為灰色 (#555657)。",
+    "problem": "generating-play-too-dim"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      303,
+      238,
+      24,
+      24
+     ]
+    },
+    "note": "The add icon has clearly rounder corners than the nearly square one in Design. Same on every song row.",
+    "note_zh": "加入圖示的圓角明顯比 Design 接近方形的圖示大。所有歌曲列都一樣。",
+    "problem": "add-icon-corners"
+   }
+  },
+  "2907:19769": {
+   "copy:I2907:19772;2911:14853": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2907:19774;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2907:19775;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      303,
+      238,
+      24,
+      24
+     ]
+    },
+    "note": "The add icon has clearly rounder corners than the nearly square one in Design. Same on every song row.",
+    "note_zh": "加入圖示的圓角明顯比 Design 接近方形的圖示大。所有歌曲列都一樣。",
+    "problem": "add-icon-corners"
+   }
+  },
+  "2914:25649": {
+   "state:2914:25649": {
+    "verdict": "ok",
+    "note": "A song is playing, so the time and waveform move during the capture; the screen is the frame's state.",
+    "note_zh": "歌曲播放中，時間與波形會移動；畫面狀態與 Design 相同。"
+   },
+   "copy:I2914:25653;2911:14853": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:25655;2911:14518;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:25656;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:25659;2911:14853": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:25661;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:25662;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:25663;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "missing:I2914:25666;2911:14853": {
+    "verdict": "ok",
+    "note": "The date is on the screen with the date of the test.",
+    "note_zh": "畫面上有顯示日期，為測試當天日期。"
+   },
+   "copy:I2914:25668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:25669;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "position:I2914:25653;2911:14855": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:25656;2907:18621": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:25674;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:25675;12810:7478": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:25675;12810:7482": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:25676;2909:14157;5555:5350": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "control:I2914:25666;2911:14856": {
+    "verdict": "ok",
+    "note": "The copy icon is on the screen, inside the 「Copy & Generate」 button.",
+    "note_zh": "畫面上有複製圖示，位於「Copy & Generate」按鈕內。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      303,
+      238,
+      24,
+      24
+     ]
+    },
+    "note": "The add icon has clearly rounder corners than the nearly square one in Design. Same on every song row.",
+    "note_zh": "加入圖示的圓角明顯比 Design 接近方形的圖示大。所有歌曲列都一樣。",
+    "problem": "add-icon-corners"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      66,
+      288,
+      309,
+      36
+     ]
+    },
+    "note": "The waveform is a stronger purple (#8B89FF); Design uses a light lavender (#B1B0FE).",
+    "note_zh": "波形為較深的紫色 (#8B89FF)，Design 為淺薰衣草紫 (#B1B0FE)。",
+    "problem": "waveform-colour"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "verdict": "question",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      183,
+      282,
+      4,
+      50
+     ]
+    },
+    "note": "Design draws the playhead inside the waveform with the played part to its left; in the app it stays at the left edge and the played part is gone. The frame also shows 00:00 there, so Design should confirm the intended behaviour.",
+    "note_zh": "Design 的播放線在波形中間，左側保留已播放的部分；App 的播放線固定在最左側，看不到已播放的部分。但 Design 同時顯示 00:00，需請 Design 確認預期行為。",
+    "problem": "waveform-playhead"
+   }
+  },
+  "2914:28004": {
+   "copy:I2914:28008;2914:28313": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:28010;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:28011;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:28014;2914:28313": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:28016;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:28017;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:28018;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "missing:I2914:28021;2914:28313": {
+    "verdict": "ok",
+    "note": "The date is on the screen with the date of the test.",
+    "note_zh": "畫面上有顯示日期，為測試當天日期。"
+   },
+   "copy:I2914:28023;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:28024;2911:14768": {
+    "verdict": "n/a",
+    "note": "Under the bottom bar in Design.",
+    "note_zh": "Design 中位於底部列後方。"
+   },
+   "missing:I2914:28025;2911:14768": {
+    "verdict": "n/a",
+    "note": "This row is at the lower edge or under a bar or sheet in Design, and the task tested has fewer songs.",
+    "note_zh": "Design 中此列位於下緣或被底部列／選單蓋住，且測試的任務歌曲數較少。"
+   },
+   "position:I2914:28011;2911:14770": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:28029;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:28030;12810:7485": {
+    "verdict": "ok",
+    "note": "Right aligned as in Design; the narrower gap between the two buttons comes with the missing divider, listed separately.",
+    "note_zh": "與 Design 相同靠右對齊；兩個按鈕間距較窄與缺少分隔線有關，另列一項。"
+   },
+   "weight:I2914:28030;12810:7485": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The manage-mode text buttons are drawn Regular; Design uses Semibold (Medium on Android). Same on every manage-mode screen.",
+    "note_zh": "管理模式的文字按鈕為 Regular，Design 為 Semibold（Android 對應 Medium）。所有管理模式畫面都一樣。",
+    "problem": "manage-text-weight"
+   },
+   "position:I2914:28030;12810:7487": {
+    "verdict": "ok",
+    "note": "Right aligned as in Design; the narrower gap between the two buttons comes with the missing divider, listed separately.",
+    "note_zh": "與 Design 相同靠右對齊；兩個按鈕間距較窄與缺少分隔線有關，另列一項。"
+   },
+   "weight:I2914:28030;12810:7487": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The manage-mode text buttons are drawn Regular; Design uses Semibold (Medium on Android). Same on every manage-mode screen.",
+    "note_zh": "管理模式的文字按鈕為 Regular，Design 為 Semibold（Android 對應 Medium）。所有管理模式畫面都一樣。",
+    "problem": "manage-text-weight"
+   },
+   "position:I2914:28031;2909:14178;2909:14157;5555:5350": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "padding:I2914:28024;2911:14770": {
+    "verdict": "n/a",
+    "note": "The song row lies under the bottom bar in Design, so this is not a padding inside the bar.",
+    "note_zh": "Design 中這一列歌曲被底部列蓋住，並不是底部列內的間距。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      289,
+      100,
+      20,
+      20
+     ]
+    },
+    "note": "The thin vertical divider between 「Select All」 / 「Deselect All」 and 「Cancel」 is missing, and the two buttons sit about half as far apart.",
+    "note_zh": "「Select All」／「Deselect All」與「Cancel」之間缺少細直分隔線，兩個按鈕的間距也只有約一半。",
+    "problem": "manage-divider-missing"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      235,
+      30,
+      94
+     ]
+    },
+    "note": "The play buttons stay bright white in manage mode; Design dims them to gray (#575B61).",
+    "note_zh": "管理模式下播放圖示仍為亮白色，Design 會變暗為灰色 (#575B61)。",
+    "problem": "manage-play-not-dimmed"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      79,
+      188,
+      119,
+      26
+     ]
+    },
+    "note": "「Copy & Generate」 stays beside each date in manage mode; Design hides it and shows only the date.",
+    "note_zh": "管理模式下每個日期旁仍顯示「Copy & Generate」，Design 會隱藏它，只留日期。",
+    "problem": "manage-copy-generate-shown"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      738,
+      24,
+      24
+     ]
+    },
+    "note": "With nothing selected the trash icon is almost invisible (#2B2E31); Design dims it to the same gray as the share icon (#575B61).",
+    "note_zh": "未選取歌曲時垃圾桶圖示幾乎看不見 (#2B2E31)，Design 與分享圖示同為灰色 (#575B61)。",
+    "problem": "manage-trash-too-dim"
+   }
+  },
+  "2914:58943": {
+   "copy:I2914:58947;2914:28313": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:58949;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:58950;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:58953;2914:28313": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:58955;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:58956;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:58957;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "missing:I2914:58960;2914:28313": {
+    "verdict": "ok",
+    "note": "The date is on the screen with the date of the test.",
+    "note_zh": "畫面上有顯示日期，為測試當天日期。"
+   },
+   "copy:I2914:58962;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:58963;2911:14768": {
+    "verdict": "n/a",
+    "note": "Under the bottom bar in Design.",
+    "note_zh": "Design 中位於底部列後方。"
+   },
+   "missing:I2914:58964;2911:14768": {
+    "verdict": "n/a",
+    "note": "This row is at the lower edge or under a bar or sheet in Design, and the task tested has fewer songs.",
+    "note_zh": "Design 中此列位於下緣或被底部列／選單蓋住，且測試的任務歌曲數較少。"
+   },
+   "position:I2914:58950;2911:14770": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:58969;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:58970;12810:7485": {
+    "verdict": "ok",
+    "note": "Right aligned as in Design; the narrower gap between the two buttons comes with the missing divider, listed separately.",
+    "note_zh": "與 Design 相同靠右對齊；兩個按鈕間距較窄與缺少分隔線有關，另列一項。"
+   },
+   "weight:I2914:58970;12810:7485": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The manage-mode text buttons are drawn Regular; Design uses Semibold (Medium on Android). Same on every manage-mode screen.",
+    "note_zh": "管理模式的文字按鈕為 Regular，Design 為 Semibold（Android 對應 Medium）。所有管理模式畫面都一樣。",
+    "problem": "manage-text-weight"
+   },
+   "position:I2914:58970;12810:7487": {
+    "verdict": "ok",
+    "note": "Right aligned as in Design; the narrower gap between the two buttons comes with the missing divider, listed separately.",
+    "note_zh": "與 Design 相同靠右對齊；兩個按鈕間距較窄與缺少分隔線有關，另列一項。"
+   },
+   "weight:I2914:58970;12810:7487": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The manage-mode text buttons are drawn Regular; Design uses Semibold (Medium on Android). Same on every manage-mode screen.",
+    "note_zh": "管理模式的文字按鈕為 Regular，Design 為 Semibold（Android 對應 Medium）。所有管理模式畫面都一樣。",
+    "problem": "manage-text-weight"
+   },
+   "position:I2914:58971;2909:14178;2909:14157;5555:5350": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "padding:I2914:58963;2911:14770": {
+    "verdict": "n/a",
+    "note": "The song row lies under the bottom bar in Design, so this is not a padding inside the bar.",
+    "note_zh": "Design 中這一列歌曲被底部列蓋住，並不是底部列內的間距。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      289,
+      100,
+      20,
+      20
+     ]
+    },
+    "note": "The thin vertical divider between 「Select All」 / 「Deselect All」 and 「Cancel」 is missing, and the two buttons sit about half as far apart.",
+    "note_zh": "「Select All」／「Deselect All」與「Cancel」之間缺少細直分隔線，兩個按鈕的間距也只有約一半。",
+    "problem": "manage-divider-missing"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      235,
+      30,
+      94
+     ]
+    },
+    "note": "The play buttons stay bright white in manage mode; Design dims them to gray (#575B61).",
+    "note_zh": "管理模式下播放圖示仍為亮白色，Design 會變暗為灰色 (#575B61)。",
+    "problem": "manage-play-not-dimmed"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      79,
+      188,
+      119,
+      26
+     ]
+    },
+    "note": "「Copy & Generate」 stays beside each date in manage mode; Design hides it and shows only the date.",
+    "note_zh": "管理模式下每個日期旁仍顯示「Copy & Generate」，Design 會隱藏它，只留日期。",
+    "problem": "manage-copy-generate-shown"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      335,
+      238,
+      24,
+      24
+     ]
+    },
+    "note": "The checked box is dark blue (#1A66C0) with a white border; Design draws it bright blue (#2588FD) without a border.",
+    "note_zh": "勾選框為深藍 (#1A66C0) 加白色外框，Design 為亮藍 (#2588FD) 且無外框。",
+    "problem": "manage-checkbox-style"
+   }
+  },
+  "2914:59217": {
+   "copy:I2914:59221;2914:28313": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:59223;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:59224;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:59227;2914:28313": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:59229;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:59230;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:59231;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "missing:I2914:59234;2914:28313": {
+    "verdict": "ok",
+    "note": "The date is on the screen with the date of the test.",
+    "note_zh": "畫面上有顯示日期，為測試當天日期。"
+   },
+   "copy:I2914:59236;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:59237;2911:14768": {
+    "verdict": "n/a",
+    "note": "Under the bottom bar in Design.",
+    "note_zh": "Design 中位於底部列後方。"
+   },
+   "missing:I2914:59238;2911:14768": {
+    "verdict": "n/a",
+    "note": "This row is at the lower edge or under a bar or sheet in Design, and the task tested has fewer songs.",
+    "note_zh": "Design 中此列位於下緣或被底部列／選單蓋住，且測試的任務歌曲數較少。"
+   },
+   "position:I2914:59224;2911:14770": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:59243;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:59244;12810:7485": {
+    "verdict": "ok",
+    "note": "Right aligned as in Design; the narrower gap between the two buttons comes with the missing divider, listed separately.",
+    "note_zh": "與 Design 相同靠右對齊；兩個按鈕間距較窄與缺少分隔線有關，另列一項。"
+   },
+   "weight:I2914:59244;12810:7485": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The manage-mode text buttons are drawn Regular; Design uses Semibold (Medium on Android). Same on every manage-mode screen.",
+    "note_zh": "管理模式的文字按鈕為 Regular，Design 為 Semibold（Android 對應 Medium）。所有管理模式畫面都一樣。",
+    "problem": "manage-text-weight"
+   },
+   "position:I2914:59244;12810:7487": {
+    "verdict": "ok",
+    "note": "Right aligned as in Design; the narrower gap between the two buttons comes with the missing divider, listed separately.",
+    "note_zh": "與 Design 相同靠右對齊；兩個按鈕間距較窄與缺少分隔線有關，另列一項。"
+   },
+   "weight:I2914:59244;12810:7487": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The manage-mode text buttons are drawn Regular; Design uses Semibold (Medium on Android). Same on every manage-mode screen.",
+    "note_zh": "管理模式的文字按鈕為 Regular，Design 為 Semibold（Android 對應 Medium）。所有管理模式畫面都一樣。",
+    "problem": "manage-text-weight"
+   },
+   "position:I2914:59245;2909:14178;2909:14157;5555:5350": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "padding:I2914:59237;2911:14770": {
+    "verdict": "n/a",
+    "note": "The song row lies under the bottom bar in Design, so this is not a padding inside the bar.",
+    "note_zh": "Design 中這一列歌曲被底部列蓋住，並不是底部列內的間距。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      289,
+      100,
+      20,
+      20
+     ]
+    },
+    "note": "The thin vertical divider between 「Select All」 / 「Deselect All」 and 「Cancel」 is missing, and the two buttons sit about half as far apart.",
+    "note_zh": "「Select All」／「Deselect All」與「Cancel」之間缺少細直分隔線，兩個按鈕的間距也只有約一半。",
+    "problem": "manage-divider-missing"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      235,
+      30,
+      94
+     ]
+    },
+    "note": "The play buttons stay bright white in manage mode; Design dims them to gray (#575B61).",
+    "note_zh": "管理模式下播放圖示仍為亮白色，Design 會變暗為灰色 (#575B61)。",
+    "problem": "manage-play-not-dimmed"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      79,
+      188,
+      119,
+      26
+     ]
+    },
+    "note": "「Copy & Generate」 stays beside each date in manage mode; Design hides it and shows only the date.",
+    "note_zh": "管理模式下每個日期旁仍顯示「Copy & Generate」，Design 會隱藏它，只留日期。",
+    "problem": "manage-copy-generate-shown"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      335,
+      238,
+      24,
+      24
+     ]
+    },
+    "note": "The checked box is dark blue (#1A66C0) with a white border; Design draws it bright blue (#2588FD) without a border.",
+    "note_zh": "勾選框為深藍 (#1A66C0) 加白色外框，Design 為亮藍 (#2588FD) 且無外框。",
+    "problem": "manage-checkbox-style"
+   }
+  },
+  "2914:27666": {
+   "copy:I2914:27670;2911:14853": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:27672;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:27673;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:27676;2911:14853": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:27678;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:27679;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:27680;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "missing:I2914:27683;2911:14853": {
+    "verdict": "n/a",
+    "note": "Behind the song menu.",
+    "note_zh": "位於歌曲選單後方。"
+   },
+   "copy:I2914:27685;2907:18616": {
+    "verdict": "n/a",
+    "note": "Behind the song menu.",
+    "note_zh": "位於歌曲選單後方。"
+   },
+   "copy:I2914:27686;2907:18616": {
+    "verdict": "n/a",
+    "note": "Behind the song menu.",
+    "note_zh": "位於歌曲選單後方。"
+   },
+   "missing:I2914:27687;2907:18616": {
+    "verdict": "n/a",
+    "note": "This row is at the lower edge or under a bar or sheet in Design, and the task tested has fewer songs.",
+    "note_zh": "Design 中此列位於下緣或被底部列／選單蓋住，且測試的任務歌曲數較少。"
+   },
+   "missing:I2914:27972;293:712;202:878": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "The song menu ends at 「Delete」: the 「Report」 row and its icon are missing.",
+    "note_zh": "歌曲選單只到「Delete」，缺少「Report」列與其圖示。",
+    "problem": "menu-report-missing"
+   },
+   "position:I2914:27670;2911:14855": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:27673;2907:18621": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:27676;2911:14855": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:27691;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:27692;12810:7478": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:27692;12810:7482": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:27693;2909:14157;5555:5350": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      303,
+      238,
+      24,
+      24
+     ]
+    },
+    "note": "The add icon has clearly rounder corners than the nearly square one in Design. Same on every song row.",
+    "note_zh": "加入圖示的圓角明顯比 Design 接近方形的圖示大。所有歌曲列都一樣。",
+    "problem": "add-icon-corners"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      0,
+      44,
+      375,
+      480
+     ]
+    },
+    "note": "The page behind the sheet is much darker than in Design: white text drops to #1E1E1E against #494949, so the list is barely visible.",
+    "note_zh": "選單後方的頁面比 Design 暗很多：白色文字變為 #1E1E1E，Design 為 #494949，列表幾乎看不見。",
+    "problem": "sheet-dimming-too-dark"
+   }
+  },
+  "2914:25221": {
+   "copy:I2914:25224;2911:14853": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:25226;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:25227;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:25465;2911:14853": {
+    "verdict": "ok",
+    "note": "Sample date.",
+    "note_zh": "範例日期。"
+   },
+   "copy:I2914:25467;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:25468;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:25530;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "missing:I2914:25559;2911:14853": {
+    "verdict": "ok",
+    "note": "The date is on the screen with the date of the test.",
+    "note_zh": "畫面上有顯示日期，為測試當天日期。"
+   },
+   "copy:I2914:25561;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:25562;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "missing:I2914:25563;2907:18616": {
+    "verdict": "n/a",
+    "note": "This row is at the lower edge or under a bar or sheet in Design, and the task tested has fewer songs.",
+    "note_zh": "Design 中此列位於下緣或被底部列／選單蓋住，且測試的任務歌曲數較少。"
+   },
+   "position:I2914:25224;2911:14855": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:25227;2907:18621": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:25465;2911:14855": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:25231;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:25232;12810:7478": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:25232;12810:7482": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:25233;2909:14157;5555:5350": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "control:I2914:25465;2911:14856": {
+    "verdict": "ok",
+    "note": "The copy icon is on the screen, inside the 「Copy & Generate」 button.",
+    "note_zh": "畫面上有複製圖示，位於「Copy & Generate」按鈕內。"
+   },
+   "control:I2914:25559;2911:14856": {
+    "verdict": "ok",
+    "note": "The copy icon is on the screen, inside the 「Copy & Generate」 button.",
+    "note_zh": "畫面上有複製圖示，位於「Copy & Generate」按鈕內。"
+   },
+   "control:I2914:25563;2909:14388;2909:14378": {
+    "verdict": "n/a",
+    "note": "Belongs to the last song row, which the task tested does not have.",
+    "note_zh": "屬於最後一列歌曲，測試的任務沒有這一首。"
+   },
+   "control:I2914:25563;2911:14405;8860:7026": {
+    "verdict": "n/a",
+    "note": "Belongs to the last song row, which the task tested does not have.",
+    "note_zh": "屬於最後一列歌曲，測試的任務沒有這一首。"
+   },
+   "control:I2914:25563;2907:18634": {
+    "verdict": "n/a",
+    "note": "Belongs to the last song row, which the task tested does not have.",
+    "note_zh": "屬於最後一列歌曲，測試的任務沒有這一首。"
+   },
+   "control:I2914:25563;2909:14358": {
+    "verdict": "n/a",
+    "note": "Belongs to the last song row, which the task tested does not have.",
+    "note_zh": "屬於最後一列歌曲，測試的任務沒有這一首。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      303,
+      238,
+      24,
+      24
+     ]
+    },
+    "note": "The add icon has clearly rounder corners than the nearly square one in Design. Same on every song row.",
+    "note_zh": "加入圖示的圓角明顯比 Design 接近方形的圖示大。所有歌曲列都一樣。",
+    "problem": "add-icon-corners"
+   }
+  },
+  "2914:25001": {
+   "missing:I2914:25004;2911:14864": {
+    "verdict": "ok",
+    "note": "The date is on the screen with the date of the test.",
+    "note_zh": "畫面上有顯示日期，為測試當天日期。"
+   },
+   "copy:I2914:25004;2911:14873": {
+    "verdict": "ok",
+    "note": "Same words; the app draws the date and the status as one text. The weight is listed separately.",
+    "note_zh": "文字相同，App 將日期與狀態畫成同一段文字；字重另列一項。"
+   },
+   "copy:I2914:25006;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "copy:I2914:25007;2911:14668;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the wider phone shows more of it before the ellipsis.",
+    "note_zh": "範例歌名；較寬的手機在省略號前可顯示較多文字。"
+   },
+   "control:I2914:25007;2911:14668;2911:14405;8860:7026": {
+    "verdict": "ok",
+    "note": "The icon is on the screen, dimmed and disabled while generating, as in Design.",
+    "note_zh": "畫面上有此圖示，生成中變暗且不可點，與 Design 相同。"
+   },
+   "control:I2914:25007;2911:14668;2907:18634": {
+    "verdict": "ok",
+    "note": "The icon is on the screen, dimmed and disabled while generating, as in Design.",
+    "note_zh": "畫面上有此圖示，生成中變暗且不可點，與 Design 相同。"
+   },
+   "control:I2914:25007;2911:14668;2909:14358": {
+    "verdict": "ok",
+    "note": "The icon is on the screen, dimmed and disabled while generating, as in Design.",
+    "note_zh": "畫面上有此圖示，生成中變暗且不可點，與 Design 相同。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      71,
+      191,
+      103,
+      20
+     ]
+    },
+    "note": "「- Generating...」 is drawn Medium like the date; Design keeps the date Semibold and the status Regular.",
+    "note_zh": "「- Generating...」與日期同為 Medium，Design 的日期為 Semibold、狀態文字為 Regular。",
+    "problem": "generating-label-weight"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      235,
+      30,
+      94
+     ]
+    },
+    "note": "The play icon of a generating song is almost invisible (#242425); Design dims it to the same gray as the other icons (#555657).",
+    "note_zh": "生成中歌曲的播放圖示幾乎看不見 (#242425)，Design 與其他圖示同為灰色 (#555657)。",
+    "problem": "generating-play-too-dim"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      303,
+      238,
+      24,
+      24
+     ]
+    },
+    "note": "The add icon has clearly rounder corners than the nearly square one in Design. Same on every song row.",
+    "note_zh": "加入圖示的圓角明顯比 Design 接近方形的圖示大。所有歌曲列都一樣。",
+    "problem": "add-icon-corners"
+   }
+  },
+  "2914:59524": {
+   "copy:2914:59666": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "Design puts Favorite in quotation marks (\"Favorite\"); the app shows it without them.",
+    "note_zh": "Design 的 Favorite 有加引號（\"Favorite\"），App 沒有引號。",
+    "problem": "empty-favorite-quotes"
+   },
+   "missing:I2914:59553;12810:7482": {
+    "verdict": "bug",
+    "severity": "major",
+    "note": "Design keeps 「Manage」 on the empty Favorite tab, dimmed; the app removes the button.",
+    "note_zh": "Design 在空的 Favorite 分頁仍顯示變暗的「Manage」，App 則完全移除此按鈕。",
+    "problem": "manage-button-hidden"
+   },
+   "position:2914:59665": {
+    "verdict": "ok",
+    "note": "Centred, with the same distance between the two lines; the place of the whole block is judged separately.",
+    "note_zh": "水平置中，兩行間距相同；整個區塊的位置另列一項。"
+   },
+   "position:2914:59666": {
+    "verdict": "ok",
+    "note": "Centred, with the same distance between the two lines; the place of the whole block is judged separately.",
+    "note_zh": "水平置中，兩行間距相同；整個區塊的位置另列一項。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "major",
+    "figma": {
+     "box": [
+      131,
+      323,
+      114,
+      107
+     ]
+    },
+    "note": "The empty Favorite tab shows headphones with music notes; Design draws a heart above a round stand.",
+    "note_zh": "空的 Favorite 分頁顯示耳機與音符，Design 為圓形底座上方的愛心。",
+    "problem": "empty-favorite-illustration"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      323,
+      343,
+      166
+     ]
+    },
+    "note": "The illustration and texts sit clearly lower than in Design, which centres them on the full screen; the app centres them in the area below the tabs.",
+    "note_zh": "插圖與文字明顯比 Design 低：Design 以整個畫面置中，App 則在分頁列下方的區域置中。",
+    "problem": "empty-favorite-too-low"
+   }
+  },
+  "2914:59668": {
+   "copy:I2914:59754;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the ellipsis place and the song order depend on the content.",
+    "note_zh": "範例歌名；省略號位置與歌曲順序依內容而定。"
+   },
+   "copy:I2914:59755;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the ellipsis place and the song order depend on the content.",
+    "note_zh": "範例歌名；省略號位置與歌曲順序依內容而定。"
+   },
+   "position:I2914:59755;2907:18621": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:59697;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:59698;12810:7478": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:59698;12810:7482": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:59699;2909:14167;5555:5363": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      303,
+      204,
+      24,
+      24
+     ]
+    },
+    "note": "The add icon has clearly rounder corners than the nearly square one in Design. Same on every song row.",
+    "note_zh": "加入圖示的圓角明顯比 Design 接近方形的圖示大。所有歌曲列都一樣。",
+    "problem": "add-icon-corners"
+   }
+  },
+  "2914:60030": {
+   "copy:I2914:60033;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the ellipsis place and the song order depend on the content.",
+    "note_zh": "範例歌名；省略號位置與歌曲順序依內容而定。"
+   },
+   "copy:I2914:60034;2907:18616": {
+    "verdict": "ok",
+    "note": "Sample song title; the ellipsis place and the song order depend on the content.",
+    "note_zh": "範例歌名；省略號位置與歌曲順序依內容而定。"
+   },
+   "position:I2914:60034;2907:18621": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:60038;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:60039;12810:7478": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:60039;12810:7482": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:60040;2909:14167;5555:5363": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:60157;8797:10988;6039:8993": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:60157;8797:11172;8797:11010": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "padding:I2914:60157;8797:10988;6039:8993": {
+    "verdict": "ok",
+    "note": "The sheet has the same row pitch and height in dp; only the scale to the wider phone differs.",
+    "note_zh": "選單的列距與高度以 dp 計算與 Design 相同，差異只來自較寬手機的比例換算。"
+   },
+   "padding:I2914:60157;8797:11122;8797:11010": {
+    "verdict": "ok",
+    "note": "The sheet has the same row pitch and height in dp; only the scale to the wider phone differs.",
+    "note_zh": "選單的列距與高度以 dp 計算與 Design 相同，差異只來自較寬手機的比例換算。"
+   },
+   "padding:I2914:60157;8797:11132;8797:11010": {
+    "verdict": "ok",
+    "note": "The sheet has the same row pitch and height in dp; only the scale to the wider phone differs.",
+    "note_zh": "選單的列距與高度以 dp 計算與 Design 相同，差異只來自較寬手機的比例換算。"
+   },
+   "padding:I2914:60157;8797:11142;8797:11010": {
+    "verdict": "ok",
+    "note": "The sheet has the same row pitch and height in dp; only the scale to the wider phone differs.",
+    "note_zh": "選單的列距與高度以 dp 計算與 Design 相同，差異只來自較寬手機的比例換算。"
+   },
+   "padding:I2914:60157;8797:11172;8797:11010": {
+    "verdict": "ok",
+    "note": "The sheet has the same row pitch and height in dp; only the scale to the wider phone differs.",
+    "note_zh": "選單的列距與高度以 dp 計算與 Design 相同，差異只來自較寬手機的比例換算。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "figma": {
+     "box": [
+      303,
+      204,
+      24,
+      24
+     ]
+    },
+    "note": "The add icon has clearly rounder corners than the nearly square one in Design. Same on every song row.",
+    "note_zh": "加入圖示的圓角明顯比 Design 接近方形的圖示大。所有歌曲列都一樣。",
+    "problem": "add-icon-corners"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      0,
+      44,
+      375,
+      480
+     ]
+    },
+    "note": "The page behind the sheet is much darker than in Design: white text drops to #1E1E1E against #494949, so the list is barely visible.",
+    "note_zh": "選單後方的頁面比 Design 暗很多：白色文字變為 #1E1E1E，Design 為 #494949，列表幾乎看不見。",
+    "problem": "sheet-dimming-too-dark"
+   }
+  },
+  "2914:60370": {
+   "copy:I2914:60373;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the ellipsis place and the song order depend on the content.",
+    "note_zh": "範例歌名；省略號位置與歌曲順序依內容而定。"
+   },
+   "copy:I2914:60374;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the ellipsis place and the song order depend on the content.",
+    "note_zh": "範例歌名；省略號位置與歌曲順序依內容而定。"
+   },
+   "position:I2914:60374;2911:14770": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:60487;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:60488;12810:7485": {
+    "verdict": "ok",
+    "note": "Right aligned as in Design; the narrower gap between the two buttons comes with the missing divider, listed separately.",
+    "note_zh": "與 Design 相同靠右對齊；兩個按鈕間距較窄與缺少分隔線有關，另列一項。"
+   },
+   "weight:I2914:60488;12810:7485": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The manage-mode text buttons are drawn Regular; Design uses Semibold (Medium on Android). Same on every manage-mode screen.",
+    "note_zh": "管理模式的文字按鈕為 Regular，Design 為 Semibold（Android 對應 Medium）。所有管理模式畫面都一樣。",
+    "problem": "manage-text-weight"
+   },
+   "position:I2914:60488;12810:7487": {
+    "verdict": "ok",
+    "note": "Right aligned as in Design; the narrower gap between the two buttons comes with the missing divider, listed separately.",
+    "note_zh": "與 Design 相同靠右對齊；兩個按鈕間距較窄與缺少分隔線有關，另列一項。"
+   },
+   "weight:I2914:60488;12810:7487": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The manage-mode text buttons are drawn Regular; Design uses Semibold (Medium on Android). Same on every manage-mode screen.",
+    "note_zh": "管理模式的文字按鈕為 Regular，Design 為 Semibold（Android 對應 Medium）。所有管理模式畫面都一樣。",
+    "problem": "manage-text-weight"
+   },
+   "position:I2914:60489;2909:14179;2909:14167;5555:5363": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      289,
+      100,
+      20,
+      20
+     ]
+    },
+    "note": "The thin vertical divider between 「Select All」 / 「Deselect All」 and 「Cancel」 is missing, and the two buttons sit about half as far apart.",
+    "note_zh": "「Select All」／「Deselect All」與「Cancel」之間缺少細直分隔線，兩個按鈕的間距也只有約一半。",
+    "problem": "manage-divider-missing"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      201,
+      30,
+      94
+     ]
+    },
+    "note": "The play buttons stay bright white in manage mode; Design dims them to gray (#575B61).",
+    "note_zh": "管理模式下播放圖示仍為亮白色，Design 會變暗為灰色 (#575B61)。",
+    "problem": "manage-play-not-dimmed"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "major",
+    "figma": {
+     "box": [
+      335,
+      138,
+      24,
+      24
+     ]
+    },
+    "note": "The sort icon at the right of the tabs is gone in manage mode; Design keeps it, dimmed.",
+    "note_zh": "管理模式下分頁列右側的排序圖示消失，Design 保留並變暗。",
+    "problem": "manage-sort-icon-missing"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      738,
+      24,
+      24
+     ]
+    },
+    "note": "With nothing selected the trash icon is almost invisible (#2B2E31); Design dims it to the same gray as the share icon (#575B61).",
+    "note_zh": "未選取歌曲時垃圾桶圖示幾乎看不見 (#2B2E31)，Design 與分享圖示同為灰色 (#575B61)。",
+    "problem": "manage-trash-too-dim"
+   }
+  },
+  "2914:60608": {
+   "copy:I2914:60611;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the ellipsis place and the song order depend on the content.",
+    "note_zh": "範例歌名；省略號位置與歌曲順序依內容而定。"
+   },
+   "copy:I2914:60612;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the ellipsis place and the song order depend on the content.",
+    "note_zh": "範例歌名；省略號位置與歌曲順序依內容而定。"
+   },
+   "position:I2914:60612;2911:14770": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:60617;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:60618;12810:7485": {
+    "verdict": "ok",
+    "note": "Right aligned as in Design; the narrower gap between the two buttons comes with the missing divider, listed separately.",
+    "note_zh": "與 Design 相同靠右對齊；兩個按鈕間距較窄與缺少分隔線有關，另列一項。"
+   },
+   "weight:I2914:60618;12810:7485": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The manage-mode text buttons are drawn Regular; Design uses Semibold (Medium on Android). Same on every manage-mode screen.",
+    "note_zh": "管理模式的文字按鈕為 Regular，Design 為 Semibold（Android 對應 Medium）。所有管理模式畫面都一樣。",
+    "problem": "manage-text-weight"
+   },
+   "position:I2914:60618;12810:7487": {
+    "verdict": "ok",
+    "note": "Right aligned as in Design; the narrower gap between the two buttons comes with the missing divider, listed separately.",
+    "note_zh": "與 Design 相同靠右對齊；兩個按鈕間距較窄與缺少分隔線有關，另列一項。"
+   },
+   "weight:I2914:60618;12810:7487": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The manage-mode text buttons are drawn Regular; Design uses Semibold (Medium on Android). Same on every manage-mode screen.",
+    "note_zh": "管理模式的文字按鈕為 Regular，Design 為 Semibold（Android 對應 Medium）。所有管理模式畫面都一樣。",
+    "problem": "manage-text-weight"
+   },
+   "position:I2914:60619;2909:14179;2909:14167;5555:5363": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      289,
+      100,
+      20,
+      20
+     ]
+    },
+    "note": "The thin vertical divider between 「Select All」 / 「Deselect All」 and 「Cancel」 is missing, and the two buttons sit about half as far apart.",
+    "note_zh": "「Select All」／「Deselect All」與「Cancel」之間缺少細直分隔線，兩個按鈕的間距也只有約一半。",
+    "problem": "manage-divider-missing"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      201,
+      30,
+      94
+     ]
+    },
+    "note": "The play buttons stay bright white in manage mode; Design dims them to gray (#575B61).",
+    "note_zh": "管理模式下播放圖示仍為亮白色，Design 會變暗為灰色 (#575B61)。",
+    "problem": "manage-play-not-dimmed"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "major",
+    "figma": {
+     "box": [
+      335,
+      138,
+      24,
+      24
+     ]
+    },
+    "note": "The sort icon at the right of the tabs is gone in manage mode; Design keeps it, dimmed.",
+    "note_zh": "管理模式下分頁列右側的排序圖示消失，Design 保留並變暗。",
+    "problem": "manage-sort-icon-missing"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      335,
+      204,
+      24,
+      24
+     ]
+    },
+    "note": "The checked box is dark blue (#1A66C0) with a white border; Design draws it bright blue (#2588FD) without a border.",
+    "note_zh": "勾選框為深藍 (#1A66C0) 加白色外框，Design 為亮藍 (#2588FD) 且無外框。",
+    "problem": "manage-checkbox-style"
+   }
+  },
+  "2914:60881": {
+   "copy:I2914:60884;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the ellipsis place and the song order depend on the content.",
+    "note_zh": "範例歌名；省略號位置與歌曲順序依內容而定。"
+   },
+   "copy:I2914:60885;2911:14768": {
+    "verdict": "ok",
+    "note": "Sample song title; the ellipsis place and the song order depend on the content.",
+    "note_zh": "範例歌名；省略號位置與歌曲順序依內容而定。"
+   },
+   "position:I2914:60885;2911:14770": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:60890;12383:9233": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "position:I2914:60891;12810:7485": {
+    "verdict": "ok",
+    "note": "Right aligned as in Design; the narrower gap between the two buttons comes with the missing divider, listed separately.",
+    "note_zh": "與 Design 相同靠右對齊；兩個按鈕間距較窄與缺少分隔線有關，另列一項。"
+   },
+   "weight:I2914:60891;12810:7485": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The manage-mode text buttons are drawn Regular; Design uses Semibold (Medium on Android). Same on every manage-mode screen.",
+    "note_zh": "管理模式的文字按鈕為 Regular，Design 為 Semibold（Android 對應 Medium）。所有管理模式畫面都一樣。",
+    "problem": "manage-text-weight"
+   },
+   "position:I2914:60891;12810:7487": {
+    "verdict": "ok",
+    "note": "Right aligned as in Design; the narrower gap between the two buttons comes with the missing divider, listed separately.",
+    "note_zh": "與 Design 相同靠右對齊；兩個按鈕間距較窄與缺少分隔線有關，另列一項。"
+   },
+   "weight:I2914:60891;12810:7487": {
+    "verdict": "bug",
+    "severity": "minor",
+    "note": "The manage-mode text buttons are drawn Regular; Design uses Semibold (Medium on Android). Same on every manage-mode screen.",
+    "note_zh": "管理模式的文字按鈕為 Regular，Design 為 Semibold（Android 對應 Medium）。所有管理模式畫面都一樣。",
+    "problem": "manage-text-weight"
+   },
+   "position:I2914:60892;2909:14179;2909:14167;5555:5363": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the shift comes from the wider and taller phone and the Android font width.",
+    "note_zh": "版面位置相同，位移來自較寬較高的手機與 Android 字寬。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      289,
+      100,
+      20,
+      20
+     ]
+    },
+    "note": "The thin vertical divider between 「Select All」 / 「Deselect All」 and 「Cancel」 is missing, and the two buttons sit about half as far apart.",
+    "note_zh": "「Select All」／「Deselect All」與「Cancel」之間缺少細直分隔線，兩個按鈕的間距也只有約一半。",
+    "problem": "manage-divider-missing"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      16,
+      201,
+      30,
+      94
+     ]
+    },
+    "note": "The play buttons stay bright white in manage mode; Design dims them to gray (#575B61).",
+    "note_zh": "管理模式下播放圖示仍為亮白色，Design 會變暗為灰色 (#575B61)。",
+    "problem": "manage-play-not-dimmed"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "major",
+    "figma": {
+     "box": [
+      335,
+      138,
+      24,
+      24
+     ]
+    },
+    "note": "The sort icon at the right of the tabs is gone in manage mode; Design keeps it, dimmed.",
+    "note_zh": "管理模式下分頁列右側的排序圖示消失，Design 保留並變暗。",
+    "problem": "manage-sort-icon-missing"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "verdict": "bug",
+    "severity": "minor",
+    "figma": {
+     "box": [
+      335,
+      204,
+      24,
+      24
+     ]
+    },
+    "note": "The checked box is dark blue (#1A66C0) with a white border; Design draws it bright blue (#2588FD) without a border.",
+    "note_zh": "勾選框為深藍 (#1A66C0) 加白色外框，Design 為亮藍 (#2588FD) 且無外框。",
+    "problem": "manage-checkbox-style"
+   }
+  }
+ }
+}

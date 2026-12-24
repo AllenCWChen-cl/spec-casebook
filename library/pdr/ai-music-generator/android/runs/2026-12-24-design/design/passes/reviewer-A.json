@@ -1,0 +1,3191 @@
+{
+ "screens": {
+  "2897:14834": {
+   "missing:2897:14840": {
+    "verdict": "n/a",
+    "note": "Scrolled out of view: the page is at another scroll position than the Design.",
+    "note_zh": "捲動位置與 Design 不同，這段文字不在畫面內。"
+   },
+   "missing:2897:14845": {
+    "verdict": "n/a",
+    "note": "Scrolled out of view: the page is at another scroll position than the Design.",
+    "note_zh": "捲動位置與 Design 不同，這段文字不在畫面內。"
+   },
+   "missing:2897:15117": {
+    "verdict": "n/a",
+    "note": "Scrolled out of view: the page is at another scroll position than the Design.",
+    "note_zh": "捲動位置與 Design 不同，這段文字不在畫面內。"
+   },
+   "size:2897:15122": {
+    "verdict": "ok",
+    "note": "The label is about 1 sp smaller (13 sp, Design 14 pt), hard to see, and the same on every tile of the shared home page.",
+    "note_zh": "標籤約小 1 sp（13 sp，Design 14 pt），肉眼不易看出，且共用首頁的所有圖塊都相同。"
+   },
+   "size:2897:15127": {
+    "verdict": "ok",
+    "note": "The label is about 1 sp smaller (13 sp, Design 14 pt), hard to see, and the same on every tile of the shared home page.",
+    "note_zh": "標籤約小 1 sp（13 sp，Design 14 pt），肉眼不易看出，且共用首頁的所有圖塊都相同。"
+   },
+   "size:2897:15132": {
+    "verdict": "ok",
+    "note": "The label is about 1 sp smaller (13 sp, Design 14 pt), hard to see, and the same on every tile of the shared home page.",
+    "note_zh": "標籤約小 1 sp（13 sp，Design 14 pt），肉眼不易看出，且共用首頁的所有圖塊都相同。"
+   },
+   "size:2897:15137": {
+    "verdict": "ok",
+    "note": "The label is about 1 sp smaller (13 sp, Design 14 pt), hard to see, and the same on every tile of the shared home page.",
+    "note_zh": "標籤約小 1 sp（13 sp，Design 14 pt），肉眼不易看出，且共用首頁的所有圖塊都相同。"
+   },
+   "size:I2897:14940;1187:7885;1187:7874;138:5126": {
+    "verdict": "ok",
+    "note": "Compared with the bottom tab label by mistake; the page title 「AI Magic」 is white, 16 sp Medium as in the Design.",
+    "note_zh": "誤與底部分頁標籤比較；頁面標題「AI Magic」是白色、16 sp Medium，與 Design 一致。"
+   },
+   "unspecced:ai_magic_title_view": {
+    "verdict": "ok",
+    "note": "A home page control the Design also draws, at another height because the page is scrolled differently.",
+    "note_zh": "這是 Design 也有畫的首頁控制項，因捲動位置不同而高度不同。"
+   },
+   "unspecced:my_artwork_title_view": {
+    "verdict": "ok",
+    "note": "A home page control the Design also draws, at another height because the page is scrolled differently.",
+    "note_zh": "這是 Design 也有畫的首頁控制項，因捲動位置不同而高度不同。"
+   },
+   "unspecced:credit_remain_area": {
+    "verdict": "ok",
+    "note": "A home page control the Design also draws, at another height because the page is scrolled differently.",
+    "note_zh": "這是 Design 也有畫的首頁控制項，因捲動位置不同而高度不同。"
+   },
+   "unspecced:24,128": {
+    "verdict": "ok",
+    "note": "A home page control the Design also draws, at another height because the page is scrolled differently.",
+    "note_zh": "這是 Design 也有畫的首頁控制項，因捲動位置不同而高度不同。"
+   },
+   "unspecced:192,128": {
+    "verdict": "ok",
+    "note": "A home page control the Design also draws, at another height because the page is scrolled differently.",
+    "note_zh": "這是 Design 也有畫的首頁控制項，因捲動位置不同而高度不同。"
+   },
+   "unspecced:layout_premium": {
+    "verdict": "ok",
+    "note": "A home page control the Design also draws, at another height because the page is scrolled differently.",
+    "note_zh": "這是 Design 也有畫的首頁控制項，因捲動位置不同而高度不同。"
+   },
+   "unspecced:layout_project": {
+    "verdict": "ok",
+    "note": "A home page control the Design also draws, at another height because the page is scrolled differently.",
+    "note_zh": "這是 Design 也有畫的首頁控制項，因捲動位置不同而高度不同。"
+   },
+   "colour:I2897:14940;1187:7885;1187:7874;138:5126": {
+    "verdict": "ok",
+    "note": "Compared with the bottom tab label by mistake; the page title 「AI Magic」 is white, 16 sp Medium as in the Design.",
+    "note_zh": "誤與底部分頁標籤比較；頁面標題「AI Magic」是白色、16 sp Medium，與 Design 一致。"
+   },
+   "colour:2897:15147": {
+    "verdict": "ok",
+    "note": "Only the grey placeholder behind a picture; the tile picture covers it.",
+    "note_zh": "這只是圖片後方的灰色佔位底，實際由圖塊圖片蓋住。"
+   },
+   "colour:2897:15143": {
+    "verdict": "ok",
+    "note": "Only the grey placeholder behind a picture; the tile picture covers it.",
+    "note_zh": "這只是圖片後方的灰色佔位底，實際由圖塊圖片蓋住。"
+   },
+   "colour:2897:15151": {
+    "verdict": "ok",
+    "note": "Only the grey placeholder behind a picture; the tile picture covers it.",
+    "note_zh": "這只是圖片後方的灰色佔位底，實際由圖塊圖片蓋住。"
+   },
+   "colour:2897:15155": {
+    "verdict": "ok",
+    "note": "Only the grey placeholder behind a picture; the tile picture covers it.",
+    "note_zh": "這只是圖片後方的灰色佔位底，實際由圖塊圖片蓋住。"
+   },
+   "colour:2897:15174": {
+    "verdict": "ok",
+    "note": "Only the grey placeholder behind a picture; the tile picture covers it.",
+    "note_zh": "這只是圖片後方的灰色佔位底，實際由圖塊圖片蓋住。"
+   },
+   "colour:2897:15163": {
+    "verdict": "ok",
+    "note": "Only the grey placeholder behind a picture; the tile picture covers it.",
+    "note_zh": "這只是圖片後方的灰色佔位底，實際由圖塊圖片蓋住。"
+   },
+   "colour:2897:15178": {
+    "verdict": "ok",
+    "note": "Only the grey placeholder behind a picture; the tile picture covers it.",
+    "note_zh": "這只是圖片後方的灰色佔位底，實際由圖塊圖片蓋住。"
+   },
+   "colour:2897:15182": {
+    "verdict": "ok",
+    "note": "Only the grey placeholder behind a picture; the tile picture covers it.",
+    "note_zh": "這只是圖片後方的灰色佔位底，實際由圖塊圖片蓋住。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      320,
+      731,
+      24,
+      24
+     ]
+    },
+    "verdict": "ok",
+    "note": "The 「Mine」 tab shows a Santa face, a seasonal icon of the shared home page, not part of this feature.",
+    "note_zh": "「Mine」分頁顯示聖誕老人圖示，是共用首頁的節慶圖示，不屬於本功能。"
+   }
+  },
+  "2907:21011": {
+   "position:2907:21014": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21015;2887:56997": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "lines:I2907:21015;2887:56997": {
+    "verdict": "ok",
+    "note": "The hint takes two lines on both; the empty text area was counted.",
+    "note_zh": "兩邊的提示文字都是兩行，是把空白輸入區也算進去了。"
+   },
+   "position:I2907:21015;2887:57003": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21015;2887:62554;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21015;2887:62554;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2907:21019": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2907:21020": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21021;2895:13713": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21024;2895:13792": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21024;2895:13796": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21024;2895:13797": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21027;931:2388;315:8365": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21027;931:2388;325:186": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2907:21028": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21032;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "control:I2907:21015;2887:62554;3308:11233;12765:5630": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "control:I2907:21015;2887:62554;3308:11234;12765:5630": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "control:I2907:21024;2895:13793": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "control:I2907:21024;2895:13798": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "control:I2907:21032;227:4733": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "control:I2907:21032;245:1504": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "padding:I2907:21015;2887:57000": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21015;2887:57003": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21015;2887:62554;3308:11232;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21015;2887:62554;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21015;2887:62554;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21021;2895:13713": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21024;2895:13791": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21024;2895:13792": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21024;2895:13796": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21024;2895:13797": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "align:I2907:21027;931:2388;325:186": {
+    "verdict": "ok",
+    "note": "No visible shift: the text sits in its row or button as the Design draws it, only narrower or higher with the phone.",
+    "note_zh": "看不出偏移：文字在該列或按鈕中的位置與 Design 相同，只因手機寬高而略窄或略高。"
+   },
+   "padding:I2907:21032;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "credit-pill-border-gradient",
+    "note": "The credit pill has a solid green outline (#1EF5B5); the Design draws a green to light blue gradient (#1EF5B5 to #6DC2FF). The pill on the home page has the gradient.",
+    "note_zh": "點數膠囊的外框是單一綠色（#1EF5B5），Design 是綠到淺藍的漸層（#1EF5B5 到 #6DC2FF）。首頁的點數膠囊有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      74,
+      276,
+      36,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "vocal-off-knob-grey",
+    "note": "With 「Vocal」 off, the switch knob is grey (#9D9EA1); the Design draws it white (#FFFFFF), so the app switch looks disabled.",
+    "note_zh": "「Vocal」關閉時，開關的圓鈕是灰色（#9D9EA1），Design 是白色（#FFFFFF），App 看起來像停用。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      84,
+      325,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "chevron-line-thin",
+    "note": "The arrows on 「Genre」, 「Mood」 and 「Theme」 are drawn with a thinner line (about 1.1 dp) than the Design (1.5 pt), lighter than the back and history icons.",
+    "note_zh": "「Genre」、「Mood」、「Theme」的箭頭線條較細（約 1.1 dp），Design 是 1.5 pt，看起來比返回與歷史圖示輕。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "ok",
+    "note": "The divider has the colour the Design sets (#363B43) and is 1 dp thick.",
+    "note_zh": "分隔線顏色與 Design 設定相同（#363B43），粗細 1 dp。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      425,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "add-image-icon-colour",
+    "note": "The add image icon is pure white; the Design uses light grey (#CCD5E1).",
+    "note_zh": "加入圖片的圖示是純白，Design 是淺灰（#CCD5E1）。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      550,
+      319,
+      80
+     ]
+    },
+    "verdict": "ok",
+    "note": "The taller phone shows the whole settings card above the button; the Design cuts it at the fold. The slider knobs follow the real values.",
+    "note_zh": "手機較高，設定卡片完整顯示在按鈕上方，Design 則在畫面底部截斷。滑桿圓鈕依實際數值擺放。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "The disabled button has the fill the Design sets (#2A2E34), with the same shape and dimmed text.",
+    "note_zh": "停用按鈕的底色與 Design 設定相同（#2A2E34），形狀與變暗的文字也一致。"
+   }
+  },
+  "2885:55441": {
+   "position:2885:55445": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2892:34491;2887:56997": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "lines:I2892:34491;2887:56997": {
+    "verdict": "ok",
+    "note": "The hint takes two lines on both; the empty text area was counted.",
+    "note_zh": "兩邊的提示文字都是兩行，是把空白輸入區也算進去了。"
+   },
+   "position:I2892:34491;2887:57003": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2892:34491;2887:62554;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2892:34491;2887:62554;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2885:55492": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2885:55493": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2895:13771;2895:13713": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2895:14252;2895:13792": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2895:14252;2895:13796": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2895:14252;2895:13797": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2885:55511;931:2388;315:8365": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2885:55511;931:2388;325:186": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2885:55512": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2885:55516;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "control:I2892:34491;2887:62554;3308:11233;12765:5630": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "control:I2892:34491;2887:62554;3308:11234;12765:5630": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "control:I2895:14252;2895:13793": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "control:I2895:14252;2895:13798": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "control:I2885:55516;227:4733": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "control:I2885:55516;245:1504": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "padding:I2892:34491;2887:57000": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2892:34491;2887:57003": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2892:34491;2887:62554;3308:11232;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2892:34491;2887:62554;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2892:34491;2887:62554;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2895:13771;2895:13713": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2895:14252;2895:13791": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2895:14252;2895:13792": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2895:14252;2895:13796": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2895:14252;2895:13797": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "align:I2885:55511;931:2388;325:186": {
+    "verdict": "ok",
+    "note": "No visible shift: the text sits in its row or button as the Design draws it, only narrower or higher with the phone.",
+    "note_zh": "看不出偏移：文字在該列或按鈕中的位置與 Design 相同，只因手機寬高而略窄或略高。"
+   },
+   "padding:I2885:55516;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "credit-pill-border-gradient",
+    "note": "The credit pill has a solid green outline (#1EF5B5); the Design draws a green to light blue gradient (#1EF5B5 to #6DC2FF). The pill on the home page has the gradient.",
+    "note_zh": "點數膠囊的外框是單一綠色（#1EF5B5），Design 是綠到淺藍的漸層（#1EF5B5 到 #6DC2FF）。首頁的點數膠囊有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      74,
+      276,
+      36,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "vocal-off-knob-grey",
+    "note": "With 「Vocal」 off, the switch knob is grey (#9D9EA1); the Design draws it white (#FFFFFF), so the app switch looks disabled.",
+    "note_zh": "「Vocal」關閉時，開關的圓鈕是灰色（#9D9EA1），Design 是白色（#FFFFFF），App 看起來像停用。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      84,
+      325,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "chevron-line-thin",
+    "note": "The arrows on 「Genre」, 「Mood」 and 「Theme」 are drawn with a thinner line (about 1.1 dp) than the Design (1.5 pt), lighter than the back and history icons.",
+    "note_zh": "「Genre」、「Mood」、「Theme」的箭頭線條較細（約 1.1 dp），Design 是 1.5 pt，看起來比返回與歷史圖示輕。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "ok",
+    "note": "The divider has the colour the Design sets (#363B43) and is 1 dp thick.",
+    "note_zh": "分隔線顏色與 Design 設定相同（#363B43），粗細 1 dp。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      425,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "add-image-icon-colour",
+    "note": "The add image icon is pure white; the Design uses light grey (#CCD5E1).",
+    "note_zh": "加入圖片的圖示是純白，Design 是淺灰（#CCD5E1）。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      550,
+      319,
+      80
+     ]
+    },
+    "verdict": "ok",
+    "note": "The taller phone shows the whole settings card above the button; the Design cuts it at the fold. The slider knobs follow the real values.",
+    "note_zh": "手機較高，設定卡片完整顯示在按鈕上方，Design 則在畫面底部截斷。滑桿圓鈕依實際數值擺放。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "The disabled button has the fill the Design sets (#2A2E34), with the same shape and dimmed text.",
+    "note_zh": "停用按鈕的底色與 Design 設定相同（#2A2E34），形狀與變暗的文字也一致。"
+   }
+  },
+  "2897:14458": {
+   "position:2897:14461": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2897:14462;2887:57894": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2897:14462;2887:57900": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2897:14462;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2897:14462;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2897:14466": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2897:14467": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2897:14468;2895:13713": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2897:14471;2895:13792": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2897:14471;2895:13796": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2897:14471;2895:13797": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2897:14474;931:2392;315:8365": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2897:14474;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2897:14475": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2897:14479;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "padding:I2897:14462;2887:57897": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2897:14462;2887:57900": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2897:14462;2887:62573;3308:11232;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2897:14462;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2897:14462;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2897:14468;2895:13713": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2897:14471;2895:13791": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2897:14471;2895:13792": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2897:14471;2895:13796": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2897:14471;2895:13797": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "align:I2897:14474;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "No visible shift: the text sits in its row or button as the Design draws it, only narrower or higher with the phone.",
+    "note_zh": "看不出偏移：文字在該列或按鈕中的位置與 Design 相同，只因手機寬高而略窄或略高。"
+   },
+   "padding:I2897:14479;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "credit-pill-border-gradient",
+    "note": "The credit pill has a solid green outline (#1EF5B5); the Design draws a green to light blue gradient (#1EF5B5 to #6DC2FF). The pill on the home page has the gradient.",
+    "note_zh": "點數膠囊的外框是單一綠色（#1EF5B5），Design 是綠到淺藍的漸層（#1EF5B5 到 #6DC2FF）。首頁的點數膠囊有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      74,
+      276,
+      36,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "vocal-off-knob-grey",
+    "note": "With 「Vocal」 off, the switch knob is grey (#9D9EA1); the Design draws it white (#FFFFFF), so the app switch looks disabled.",
+    "note_zh": "「Vocal」關閉時，開關的圓鈕是灰色（#9D9EA1），Design 是白色（#FFFFFF），App 看起來像停用。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      84,
+      325,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "chevron-line-thin",
+    "note": "The arrows on 「Genre」, 「Mood」 and 「Theme」 are drawn with a thinner line (about 1.1 dp) than the Design (1.5 pt), lighter than the back and history icons.",
+    "note_zh": "「Genre」、「Mood」、「Theme」的箭頭線條較細（約 1.1 dp），Design 是 1.5 pt，看起來比返回與歷史圖示輕。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "ok",
+    "note": "The divider has the colour the Design sets (#363B43) and is 1 dp thick.",
+    "note_zh": "分隔線顏色與 Design 設定相同（#363B43），粗細 1 dp。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      425,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "add-image-icon-colour",
+    "note": "The add image icon is pure white; the Design uses light grey (#CCD5E1).",
+    "note_zh": "加入圖片的圖示是純白，Design 是淺灰（#CCD5E1）。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      550,
+      319,
+      80
+     ]
+    },
+    "verdict": "ok",
+    "note": "The taller phone shows the whole settings card above the button; the Design cuts it at the fold. The slider knobs follow the real values.",
+    "note_zh": "手機較高，設定卡片完整顯示在按鈕上方，Design 則在畫面底部截斷。滑桿圓鈕依實際數值擺放。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "Same blue button, height, credit icon and price as the Design.",
+    "note_zh": "按鈕的藍色、高度、點數圖示與價格都與 Design 一致。"
+   }
+  },
+  "2907:21315": {
+   "copy:I2907:21319;2887:62865": {
+    "verdict": "ok",
+    "note": "Same prompt; the app has it four times and is scrolled to its end.",
+    "note_zh": "相同的提示文字；App 內重複四次並捲到結尾。"
+   },
+   "position:2907:21318": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21319;2887:62871": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21319;2887:62874;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21319;2887:62874;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2907:21324": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21325;2895:13713": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21328;2895:13792": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21328;2895:13796": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21328;2895:13797": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21331;931:2392;315:8365": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21331;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2907:21332": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21336;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "padding:I2907:21319;2887:62868": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21319;2887:62871": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21319;2887:62874;3308:11232;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21319;2887:62874;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21319;2887:62874;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21325;2895:13713": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21328;2895:13791": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21328;2895:13792": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21328;2895:13796": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21328;2895:13797": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "align:I2907:21331;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "No visible shift: the text sits in its row or button as the Design draws it, only narrower or higher with the phone.",
+    "note_zh": "看不出偏移：文字在該列或按鈕中的位置與 Design 相同，只因手機寬高而略窄或略高。"
+   },
+   "padding:I2907:21336;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "credit-pill-border-gradient",
+    "note": "The credit pill has a solid green outline (#1EF5B5); the Design draws a green to light blue gradient (#1EF5B5 to #6DC2FF). The pill on the home page has the gradient.",
+    "note_zh": "點數膠囊的外框是單一綠色（#1EF5B5），Design 是綠到淺藍的漸層（#1EF5B5 到 #6DC2FF）。首頁的點數膠囊有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      74,
+      276,
+      36,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "vocal-off-knob-grey",
+    "note": "With 「Vocal」 off, the switch knob is grey (#9D9EA1); the Design draws it white (#FFFFFF), so the app switch looks disabled.",
+    "note_zh": "「Vocal」關閉時，開關的圓鈕是灰色（#9D9EA1），Design 是白色（#FFFFFF），App 看起來像停用。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      84,
+      325,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "chevron-line-thin",
+    "note": "The arrows on 「Genre」, 「Mood」 and 「Theme」 are drawn with a thinner line (about 1.1 dp) than the Design (1.5 pt), lighter than the back and history icons.",
+    "note_zh": "「Genre」、「Mood」、「Theme」的箭頭線條較細（約 1.1 dp），Design 是 1.5 pt，看起來比返回與歷史圖示輕。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "ok",
+    "note": "The divider has the colour the Design sets (#363B43) and is 1 dp thick.",
+    "note_zh": "分隔線顏色與 Design 設定相同（#363B43），粗細 1 dp。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      425,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "add-image-icon-colour",
+    "note": "The add image icon is pure white; the Design uses light grey (#CCD5E1).",
+    "note_zh": "加入圖片的圖示是純白，Design 是淺灰（#CCD5E1）。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      550,
+      319,
+      80
+     ]
+    },
+    "verdict": "ok",
+    "note": "The taller phone shows the whole settings card above the button; the Design cuts it at the fold. The slider knobs follow the real values.",
+    "note_zh": "手機較高，設定卡片完整顯示在按鈕上方，Design 則在畫面底部截斷。滑桿圓鈕依實際數值擺放。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "Same blue button, height, credit icon and price as the Design.",
+    "note_zh": "按鈕的藍色、高度、點數圖示與價格都與 Design 一致。"
+   }
+  },
+  "2907:22152": {
+   "position:2907:22155": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22156;2887:57894": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22156;2887:57900": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22156;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22156;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2907:22160": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2907:22161": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22162;2895:13713": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22165;2895:14088;2895:13888": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22165;2895:14102;2895:13888": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22165;2895:13825": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22165;2895:13826": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22165;2895:13830": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22165;2895:13831": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22168;931:2392;315:8365": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22168;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2907:22169": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22173;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "control:I2907:22165;2895:13859": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "control:I2907:22165;2895:13868": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "control:I2907:22165;2895:13827": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "control:I2907:22165;2895:13832": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "unspecced:iv_vocal_gender_info": {
+    "verdict": "ok",
+    "note": "This is the info icon the Design draws beside the label.",
+    "note_zh": "這是 Design 在標題旁畫的資訊圖示。"
+   },
+   "unspecced:iv_language_info": {
+    "verdict": "ok",
+    "note": "This is the info icon the Design draws beside the label.",
+    "note_zh": "這是 Design 在標題旁畫的資訊圖示。"
+   },
+   "padding:I2907:22156;2887:57897": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22156;2887:57900": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22156;2887:62573;3308:11232;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:22156;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:22156;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:22162;2895:13713": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22165;2895:13858": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22165;2895:14088;2895:13888": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:22165;2895:13867": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22165;2895:14102;2895:13888": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:22165;2895:13825": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "align:I2907:22165;2895:13826": {
+    "verdict": "ok",
+    "note": "No visible shift: the text sits in its row or button as the Design draws it, only narrower or higher with the phone.",
+    "note_zh": "看不出偏移：文字在該列或按鈕中的位置與 Design 相同，只因手機寬高而略窄或略高。"
+   },
+   "padding:I2907:22165;2895:13830": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22165;2895:13831": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "align:I2907:22168;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "No visible shift: the text sits in its row or button as the Design draws it, only narrower or higher with the phone.",
+    "note_zh": "看不出偏移：文字在該列或按鈕中的位置與 Design 相同，只因手機寬高而略窄或略高。"
+   },
+   "padding:I2907:22173;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "colour:I2907:22168;931:2392": {
+    "verdict": "ok",
+    "note": "Measured beside the button; the button itself is the same blue (#2589FE).",
+    "note_zh": "量到按鈕旁邊的底色；按鈕本身是相同的藍色（#2589FE）。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "credit-pill-border-gradient",
+    "note": "The credit pill has a solid green outline (#1EF5B5); the Design draws a green to light blue gradient (#1EF5B5 to #6DC2FF). The pill on the home page has the gradient.",
+    "note_zh": "點數膠囊的外框是單一綠色（#1EF5B5），Design 是綠到淺藍的漸層（#1EF5B5 到 #6DC2FF）。首頁的點數膠囊有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      84,
+      325,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "chevron-line-thin",
+    "note": "The arrows on 「Genre」, 「Mood」 and 「Theme」 are drawn with a thinner line (about 1.1 dp) than the Design (1.5 pt), lighter than the back and history icons.",
+    "note_zh": "「Genre」、「Mood」、「Theme」的箭頭線條較細（約 1.1 dp），Design 是 1.5 pt，看起來比返回與歷史圖示輕。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "ok",
+    "note": "The divider has the colour the Design sets (#363B43) and is 1 dp thick.",
+    "note_zh": "分隔線顏色與 Design 設定相同（#363B43），粗細 1 dp。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      425,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "add-image-icon-colour",
+    "note": "The add image icon is pure white; the Design uses light grey (#CCD5E1).",
+    "note_zh": "加入圖片的圖示是純白，Design 是淺灰（#CCD5E1）。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      638,
+      319,
+      80
+     ]
+    },
+    "verdict": "ok",
+    "note": "The taller phone shows the whole settings card above the button; the Design cuts it at the fold. The slider knobs follow the real values.",
+    "note_zh": "手機較高，設定卡片完整顯示在按鈕上方，Design 則在畫面底部截斷。滑桿圓鈕依實際數值擺放。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "Same blue button, height, credit icon and price as the Design.",
+    "note_zh": "按鈕的藍色、高度、點數圖示與價格都與 Design 一致。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      115,
+      530,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "info-icon-colour",
+    "note": "The info icons beside 「Vocal Gender」 and 「Language」 are pure white; the Design uses light grey (#CCD5E1).",
+    "note_zh": "「Vocal Gender」與「Language」旁的資訊圖示是純白，Design 是淺灰（#CCD5E1）。"
+   },
+   "visual:101": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      326,
+      530,
+      14,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "chevron-line-thin",
+    "note": "The arrows on the 「Vocal Gender」 and 「Language」 boxes are drawn with a thinner line (about 1.1 dp) than the Design (1.5 pt), lighter than the back and history icons.",
+    "note_zh": "「Vocal Gender」與「Language」欄位的箭頭線條較細（約 1.1 dp），Design 是 1.5 pt，看起來比返回與歷史圖示輕。"
+   }
+  },
+  "2907:22385": {
+   "missing:I2907:22590;2895:14114": {
+    "verdict": "ok",
+    "note": "「Female」 is the first menu row with a check mark, as in the Design.",
+    "note_zh": "「Female」是選單第一列並有打勾，與 Design 一致。"
+   },
+   "position:2907:22388": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22389;2887:57894": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22389;2887:57900": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22389;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22389;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2907:22393": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2907:22394": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22406;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "unspecced:iv_vocal_gender_info": {
+    "verdict": "ok",
+    "note": "This is the info icon the Design draws beside the label.",
+    "note_zh": "這是 Design 在標題旁畫的資訊圖示。"
+   },
+   "unspecced:iv_language_info": {
+    "verdict": "ok",
+    "note": "This is the info icon the Design draws beside the label.",
+    "note_zh": "這是 Design 在標題旁畫的資訊圖示。"
+   },
+   "padding:I2907:22389;2887:57897": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22389;2887:57900": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22389;2887:62573;3308:11232;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:22389;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:22389;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:22395;2895:13713": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22398;2895:13858": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22398;2895:14088;2895:13957": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:22398;2895:13867": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22398;2895:14102;2895:13888": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:22398;2895:13825": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "align:I2907:22398;2895:13826": {
+    "verdict": "ok",
+    "note": "No visible shift: the text sits in its row or button as the Design draws it, only narrower or higher with the phone.",
+    "note_zh": "看不出偏移：文字在該列或按鈕中的位置與 Design 相同，只因手機寬高而略窄或略高。"
+   },
+   "padding:I2907:22398;2895:13830": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22398;2895:13831": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22591;2895:14120": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "align:I2907:22401;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "No visible shift: the text sits in its row or button as the Design draws it, only narrower or higher with the phone.",
+    "note_zh": "看不出偏移：文字在該列或按鈕中的位置與 Design 相同，只因手機寬高而略窄或略高。"
+   },
+   "padding:I2907:22406;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "colour:I2907:22401;931:2392": {
+    "verdict": "ok",
+    "note": "Measured beside the button; the button itself is the same blue (#2589FE).",
+    "note_zh": "量到按鈕旁邊的底色；按鈕本身是相同的藍色（#2589FE）。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "credit-pill-border-gradient",
+    "note": "The credit pill has a solid green outline (#1EF5B5); the Design draws a green to light blue gradient (#1EF5B5 to #6DC2FF). The pill on the home page has the gradient.",
+    "note_zh": "點數膠囊的外框是單一綠色（#1EF5B5），Design 是綠到淺藍的漸層（#1EF5B5 到 #6DC2FF）。首頁的點數膠囊有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      84,
+      325,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "chevron-line-thin",
+    "note": "The arrows on 「Genre」, 「Mood」 and 「Theme」 are drawn with a thinner line (about 1.1 dp) than the Design (1.5 pt), lighter than the back and history icons.",
+    "note_zh": "「Genre」、「Mood」、「Theme」的箭頭線條較細（約 1.1 dp），Design 是 1.5 pt，看起來比返回與歷史圖示輕。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "ok",
+    "note": "The divider has the colour the Design sets (#363B43) and is 1 dp thick.",
+    "note_zh": "分隔線顏色與 Design 設定相同（#363B43），粗細 1 dp。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      425,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "add-image-icon-colour",
+    "note": "The add image icon is pure white; the Design uses light grey (#CCD5E1).",
+    "note_zh": "加入圖片的圖示是純白，Design 是淺灰（#CCD5E1）。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      638,
+      319,
+      80
+     ]
+    },
+    "verdict": "ok",
+    "note": "The taller phone shows the whole settings card above the button; the Design cuts it at the fold. The slider knobs follow the real values.",
+    "note_zh": "手機較高，設定卡片完整顯示在按鈕上方，Design 則在畫面底部截斷。滑桿圓鈕依實際數值擺放。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "Same blue button, height, credit icon and price as the Design.",
+    "note_zh": "按鈕的藍色、高度、點數圖示與價格都與 Design 一致。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      115,
+      530,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "info-icon-colour",
+    "note": "The info icons beside 「Vocal Gender」 and 「Language」 are pure white; the Design uses light grey (#CCD5E1).",
+    "note_zh": "「Vocal Gender」與「Language」旁的資訊圖示是純白，Design 是淺灰（#CCD5E1）。"
+   },
+   "visual:8": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      199,
+      438,
+      160,
+      80
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "dropdown-menu-square-corners",
+    "note": "The menu rows have square corners that stick out past the rounded outline, so the corners look broken; the Design clips them to the rounded shape.",
+    "note_zh": "選單列的直角底色超出圓角外框，四個角看起來破損；Design 的內容會沿圓角裁切。"
+   },
+   "visual:101": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      326,
+      530,
+      14,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "chevron-line-thin",
+    "note": "The arrows on the 「Vocal Gender」 and 「Language」 boxes are drawn with a thinner line (about 1.1 dp) than the Design (1.5 pt), lighter than the back and history icons.",
+    "note_zh": "「Vocal Gender」與「Language」欄位的箭頭線條較細（約 1.1 dp），Design 是 1.5 pt，看起來比返回與歷史圖示輕。"
+   },
+   "visual:102": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      324,
+      450,
+      18,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "check-mark-line-thin",
+    "note": "The blue check mark has a thinner line than the Design (2 pt).",
+    "note_zh": "藍色打勾線條比 Design（2 pt）細。"
+   },
+   "visual:103": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      199,
+      438,
+      160,
+      80
+     ]
+    },
+    "verdict": "ok",
+    "note": "The menu lines up with the right edge of its box; in the Design it reaches the edge of the card, 12 pt further right. Size matches.",
+    "note_zh": "選單對齊欄位右緣，Design 則延伸到卡片右緣，差 12 pt；大小相符。"
+   }
+  },
+  "2907:22598": {
+   "missing:I2907:22806;2895:14114": {
+    "verdict": "ok",
+    "note": "「English」 is the first menu row with a check mark, as in the Design.",
+    "note_zh": "「English」是選單第一列並有打勾，與 Design 一致。"
+   },
+   "missing:I2907:22811;2895:14120": {
+    "verdict": "n/a",
+    "note": "「Italian」 is not in the part of the list on screen; the order of the list is asked separately.",
+    "note_zh": "「Italian」不在目前畫面的清單範圍內；清單順序另列為問題。"
+   },
+   "missing:I2907:22812;2895:14120": {
+    "verdict": "n/a",
+    "note": "「Korean」 is not in the part of the list on screen; the order of the list is asked separately.",
+    "note_zh": "「Korean」不在目前畫面的清單範圍內；清單順序另列為問題。"
+   },
+   "position:2907:22601": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22602;2887:57894": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22602;2887:57900": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22602;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22602;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2907:22606": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2907:22607": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22807;2895:14120": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22808;2895:14120": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22622;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "unspecced:iv_vocal_gender_info": {
+    "verdict": "ok",
+    "note": "This is the info icon the Design draws beside the label.",
+    "note_zh": "這是 Design 在標題旁畫的資訊圖示。"
+   },
+   "unspecced:iv_language_info": {
+    "verdict": "ok",
+    "note": "This is the info icon the Design draws beside the label.",
+    "note_zh": "這是 Design 在標題旁畫的資訊圖示。"
+   },
+   "padding:I2907:22602;2887:57897": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22602;2887:57900": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22602;2887:62573;3308:11232;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:22602;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "align:I2907:22602;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "No visible shift: the text sits in its row or button as the Design draws it, only narrower or higher with the phone.",
+    "note_zh": "看不出偏移：文字在該列或按鈕中的位置與 Design 相同，只因手機寬高而略窄或略高。"
+   },
+   "padding:I2907:22608;2895:13713": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22611;2895:13858": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22611;2895:14088;2895:13888": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:22611;2895:13867": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22611;2895:14102;2895:13957": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:22611;2895:13825": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "align:I2907:22611;2895:13826": {
+    "verdict": "ok",
+    "note": "No visible shift: the text sits in its row or button as the Design draws it, only narrower or higher with the phone.",
+    "note_zh": "看不出偏移：文字在該列或按鈕中的位置與 Design 相同，只因手機寬高而略窄或略高。"
+   },
+   "padding:I2907:22611;2895:13830": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22611;2895:13831": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22807;2895:14120": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22808;2895:14120": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22809;2895:14120": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "align:I2907:22617;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "No visible shift: the text sits in its row or button as the Design draws it, only narrower or higher with the phone.",
+    "note_zh": "看不出偏移：文字在該列或按鈕中的位置與 Design 相同，只因手機寬高而略窄或略高。"
+   },
+   "padding:I2907:22622;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "colour:I2907:22617;931:2392": {
+    "verdict": "ok",
+    "note": "Measured beside the button; the button itself is the same blue (#2589FE).",
+    "note_zh": "量到按鈕旁邊的底色；按鈕本身是相同的藍色（#2589FE）。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "credit-pill-border-gradient",
+    "note": "The credit pill has a solid green outline (#1EF5B5); the Design draws a green to light blue gradient (#1EF5B5 to #6DC2FF). The pill on the home page has the gradient.",
+    "note_zh": "點數膠囊的外框是單一綠色（#1EF5B5），Design 是綠到淺藍的漸層（#1EF5B5 到 #6DC2FF）。首頁的點數膠囊有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      84,
+      325,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "chevron-line-thin",
+    "note": "The arrows on 「Genre」, 「Mood」 and 「Theme」 are drawn with a thinner line (about 1.1 dp) than the Design (1.5 pt), lighter than the back and history icons.",
+    "note_zh": "「Genre」、「Mood」、「Theme」的箭頭線條較細（約 1.1 dp），Design 是 1.5 pt，看起來比返回與歷史圖示輕。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "ok",
+    "note": "The divider has the colour the Design sets (#363B43) and is 1 dp thick.",
+    "note_zh": "分隔線顏色與 Design 設定相同（#363B43），粗細 1 dp。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      425,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "add-image-icon-colour",
+    "note": "The add image icon is pure white; the Design uses light grey (#CCD5E1).",
+    "note_zh": "加入圖片的圖示是純白，Design 是淺灰（#CCD5E1）。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      638,
+      319,
+      80
+     ]
+    },
+    "verdict": "ok",
+    "note": "The taller phone shows the whole settings card above the button; the Design cuts it at the fold. The slider knobs follow the real values.",
+    "note_zh": "手機較高，設定卡片完整顯示在按鈕上方，Design 則在畫面底部截斷。滑桿圓鈕依實際數值擺放。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "Same blue button, height, credit icon and price as the Design.",
+    "note_zh": "按鈕的藍色、高度、點數圖示與價格都與 Design 一致。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      115,
+      530,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "info-icon-colour",
+    "note": "The info icons beside 「Vocal Gender」 and 「Language」 are pure white; the Design uses light grey (#CCD5E1).",
+    "note_zh": "「Vocal Gender」與「Language」旁的資訊圖示是純白，Design 是淺灰（#CCD5E1）。"
+   },
+   "visual:8": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      159,
+      298,
+      200,
+      264
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "dropdown-menu-square-corners",
+    "note": "The menu rows have square corners that stick out past the rounded outline, so the corners look broken; the Design clips them to the rounded shape.",
+    "note_zh": "選單列的直角底色超出圓角外框，四個角看起來破損；Design 的內容會沿圓角裁切。"
+   },
+   "visual:9": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      159,
+      458,
+      200,
+      104
+     ]
+    },
+    "verdict": "question",
+    "severity": "minor",
+    "problem": "language-list-order",
+    "note": "After 「German」 the app lists 「Spanish」, 「Persian」, 「French」; the Design lists 「French」, 「Italian」, 「Korean」. Which languages and order are right?",
+    "note_zh": "「German」之後 App 列出「Spanish」、「Persian」、「French」，Design 是「French」、「Italian」、「Korean」。哪個語言清單與順序才正確？"
+   },
+   "visual:101": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      326,
+      574,
+      14,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "chevron-line-thin",
+    "note": "The arrows on the 「Vocal Gender」 and 「Language」 boxes are drawn with a thinner line (about 1.1 dp) than the Design (1.5 pt), lighter than the back and history icons.",
+    "note_zh": "「Vocal Gender」與「Language」欄位的箭頭線條較細（約 1.1 dp），Design 是 1.5 pt，看起來比返回與歷史圖示輕。"
+   },
+   "visual:102": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      324,
+      310,
+      18,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "check-mark-line-thin",
+    "note": "The blue check mark has a thinner line than the Design (2 pt).",
+    "note_zh": "藍色打勾線條比 Design（2 pt）細。"
+   },
+   "visual:103": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      159,
+      298,
+      200,
+      264
+     ]
+    },
+    "verdict": "ok",
+    "note": "The menu lines up with the right edge of its box; in the Design it reaches the edge of the card, 12 pt further right. Size matches.",
+    "note_zh": "選單對齊欄位右緣，Design 則延伸到卡片右緣，差 12 pt；大小相符。"
+   }
+  },
+  "2907:21520": {
+   "missing:I2907:21533;2895:13796": {
+    "verdict": "n/a",
+    "note": "Below the fold, behind the bottom button.",
+    "note_zh": "在畫面下方，被底部按鈕遮住。"
+   },
+   "position:2907:21523": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21524;2887:57894": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21524;2887:57900": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21524;2887:62573;3308:11146;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21524;2887:62573;3308:11147;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21541;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "control:I2907:21533;2895:13793": {
+    "verdict": "n/a",
+    "note": "This slider is at or below the fold in the Design.",
+    "note_zh": "此滑桿在 Design 中位於畫面底部或以下。"
+   },
+   "control:I2907:21533;2895:13798": {
+    "verdict": "n/a",
+    "note": "This slider is at or below the fold in the Design.",
+    "note_zh": "此滑桿在 Design 中位於畫面底部或以下。"
+   },
+   "padding:I2907:21524;2887:62573;3308:11145;12765:5632": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21524;2887:62573;3308:11146;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21524;2887:62573;3308:11147;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61731;12765:1819": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61732;12765:1819": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61733;12765:1819": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61734;12765:1819": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61735;12765:1819": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61736;12765:1819": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61737;12765:1819": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61738;12765:1819": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61739;12765:1819": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61740;12765:1819": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61741;12765:1819": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21524;2887:62573;2887:61742;12765:1819": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21530;2895:13713": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21533;2895:13791": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21533;2895:13792": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "align:I2907:21536;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "No visible shift: the text sits in its row or button as the Design draws it, only narrower or higher with the phone.",
+    "note_zh": "看不出偏移：文字在該列或按鈕中的位置與 Design 相同，只因手機寬高而略窄或略高。"
+   },
+   "padding:2907:21537": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21541;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "colour:I2907:21536;931:2392": {
+    "verdict": "ok",
+    "note": "Measured beside the button; the button itself is the same blue (#2589FE).",
+    "note_zh": "量到按鈕旁邊的底色；按鈕本身是相同的藍色（#2589FE）。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "credit-pill-border-gradient",
+    "note": "The credit pill has a solid green outline (#1EF5B5); the Design draws a green to light blue gradient (#1EF5B5 to #6DC2FF). The pill on the home page has the gradient.",
+    "note_zh": "點數膠囊的外框是單一綠色（#1EF5B5），Design 是綠到淺藍的漸層（#1EF5B5 到 #6DC2FF）。首頁的點數膠囊有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      74,
+      276,
+      36,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "vocal-off-knob-grey",
+    "note": "With 「Vocal」 off, the switch knob is grey (#9D9EA1); the Design draws it white (#FFFFFF), so the app switch looks disabled.",
+    "note_zh": "「Vocal」關閉時，開關的圓鈕是灰色（#9D9EA1），Design 是白色（#FFFFFF），App 看起來像停用。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      84,
+      325,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "chevron-line-thin",
+    "note": "The arrows on 「Genre」, 「Mood」 and 「Theme」 are drawn with a thinner line (about 1.1 dp) than the Design (1.5 pt), lighter than the back and history icons.",
+    "note_zh": "「Genre」、「Mood」、「Theme」的箭頭線條較細（約 1.1 dp），Design 是 1.5 pt，看起來比返回與歷史圖示輕。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "ok",
+    "note": "The divider has the colour the Design sets (#363B43) and is 1 dp thick.",
+    "note_zh": "分隔線顏色與 Design 設定相同（#363B43），粗細 1 dp。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      595,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "add-image-icon-colour",
+    "note": "The add image icon is pure white; the Design uses light grey (#CCD5E1).",
+    "note_zh": "加入圖片的圖示是純白，Design 是淺灰（#CCD5E1）。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      720,
+      319,
+      18
+     ]
+    },
+    "verdict": "ok",
+    "note": "The taller phone shows the whole settings card above the button; the Design cuts it at the fold. The slider knobs follow the real values.",
+    "note_zh": "手機較高，設定卡片完整顯示在按鈕上方，Design 則在畫面底部截斷。滑桿圓鈕依實際數值擺放。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "Same blue button, height, credit icon and price as the Design.",
+    "note_zh": "按鈕的藍色、高度、點數圖示與價格都與 Design 一致。"
+   },
+   "visual:8": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      36,
+      366,
+      12,
+      12
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "tag-plus-colour",
+    "note": "The plus signs on the tags are pure white, brighter than the tag words; the Design draws both in light grey (#CCD5E1).",
+    "note_zh": "標籤上的加號是純白，比標籤文字亮；Design 兩者都是淺灰（#CCD5E1）。"
+   }
+  },
+  "2907:21924": {
+   "position:2907:21927": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21928;2887:57894": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21928;2887:57900": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21928;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21928;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2907:21932": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2907:21933": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21934;2895:13729": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21937;2895:13792": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21937;2895:13796": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21937;2895:13797": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21940;931:2392;315:8365": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21940;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2907:21941": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:21945;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "control:I2907:21934;2895:13732;12320:6222": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "control:I2907:21934;2895:13733;12320:6222": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "control:I2907:21934;2895:13734;12320:6222": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "control:I2907:21937;2895:13798": {
+    "verdict": "ok",
+    "note": "The control is on the app in the same place of the layout.",
+    "note_zh": "App 在相同的版面位置有這個控制項。"
+   },
+   "unspecced:layout_reference_image_close": {
+    "verdict": "ok",
+    "note": "This is the remove button the Design draws on each picture.",
+    "note_zh": "這是 Design 在每張圖片上畫的移除按鈕。"
+   },
+   "unspecced:layout_reference_image_close#2": {
+    "verdict": "ok",
+    "note": "This is the remove button the Design draws on each picture.",
+    "note_zh": "這是 Design 在每張圖片上畫的移除按鈕。"
+   },
+   "unspecced:layout_reference_image_close#3": {
+    "verdict": "ok",
+    "note": "This is the remove button the Design draws on each picture.",
+    "note_zh": "這是 Design 在每張圖片上畫的移除按鈕。"
+   },
+   "unspecced:layout_reference_image_close#4": {
+    "verdict": "ok",
+    "note": "This is the remove button the Design draws on each picture.",
+    "note_zh": "這是 Design 在每張圖片上畫的移除按鈕。"
+   },
+   "padding:I2907:21928;2887:57897": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21928;2887:57900": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21928;2887:62573;3308:11232;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21928;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21928;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:21937;2895:13791": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21937;2895:13792": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21937;2895:13796": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:21937;2895:13797": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "align:I2907:21940;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "No visible shift: the text sits in its row or button as the Design draws it, only narrower or higher with the phone.",
+    "note_zh": "看不出偏移：文字在該列或按鈕中的位置與 Design 相同，只因手機寬高而略窄或略高。"
+   },
+   "padding:I2907:21945;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "credit-pill-border-gradient",
+    "note": "The credit pill has a solid green outline (#1EF5B5); the Design draws a green to light blue gradient (#1EF5B5 to #6DC2FF). The pill on the home page has the gradient.",
+    "note_zh": "點數膠囊的外框是單一綠色（#1EF5B5），Design 是綠到淺藍的漸層（#1EF5B5 到 #6DC2FF）。首頁的點數膠囊有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      74,
+      276,
+      36,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "vocal-off-knob-grey",
+    "note": "With 「Vocal」 off, the switch knob is grey (#9D9EA1); the Design draws it white (#FFFFFF), so the app switch looks disabled.",
+    "note_zh": "「Vocal」關閉時，開關的圓鈕是灰色（#9D9EA1），Design 是白色（#FFFFFF），App 看起來像停用。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      145,
+      439,
+      28,
+      28
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "remove-cross-line-thin",
+    "note": "The cross on the remove button of each picture has a thinner line (about 1.1 dp) than the Design (1.5 pt); size and place match.",
+    "note_zh": "每張圖片移除按鈕上的叉叉線條較細（約 1.1 dp），Design 是 1.5 pt；大小與位置相符。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "ok",
+    "note": "The divider has the colour the Design sets (#363B43) and is 1 dp thick.",
+    "note_zh": "分隔線顏色與 Design 設定相同（#363B43），粗細 1 dp。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      48,
+      474,
+      22,
+      20
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "add-image-icon-colour",
+    "note": "The add image icon is pure white; the Design uses light grey (#CCD5E1).",
+    "note_zh": "加入圖片的圖示是純白，Design 是淺灰（#CCD5E1）。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      612,
+      319,
+      80
+     ]
+    },
+    "verdict": "ok",
+    "note": "The taller phone shows the whole settings card above the button; the Design cuts it at the fold. The slider knobs follow the real values.",
+    "note_zh": "手機較高，設定卡片完整顯示在按鈕上方，Design 則在畫面底部截斷。滑桿圓鈕依實際數值擺放。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "Same blue button, height, credit icon and price as the Design.",
+    "note_zh": "按鈕的藍色、高度、點數圖示與價格都與 Design 一致。"
+   },
+   "visual:101": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      84,
+      325,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "chevron-line-thin",
+    "note": "The arrows on 「Genre」, 「Mood」 and 「Theme」 are drawn with a thinner line (about 1.1 dp) than the Design (1.5 pt), lighter than the back and history icons.",
+    "note_zh": "「Genre」、「Mood」、「Theme」的箭頭線條較細（約 1.1 dp），Design 是 1.5 pt，看起來比返回與歷史圖示輕。"
+   }
+  },
+  "2907:22842": {
+   "position:2907:22845": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22846;2887:57894": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22846;2887:57900": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22846;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22846;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2907:22850": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2907:22851": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2907:22863;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "unspecced:iv_vocal_gender_info": {
+    "verdict": "ok",
+    "note": "This is the info icon the Design draws beside the label.",
+    "note_zh": "這是 Design 在標題旁畫的資訊圖示。"
+   },
+   "unspecced:iv_language_info": {
+    "verdict": "ok",
+    "note": "This is the info icon the Design draws beside the label.",
+    "note_zh": "這是 Design 在標題旁畫的資訊圖示。"
+   },
+   "padding:I2907:22846;2887:57897": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22846;2887:57900": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22846;2887:62573;3308:11232;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:22846;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:22846;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:22852;2895:13713": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22855;2895:13858": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22855;2895:14088;2895:13888": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:22855;2895:13867": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22855;2895:14102;2895:13888": {
+    "verdict": "ok",
+    "note": "Only 1 to 3 dp less beside the text, not visible as a different button.",
+    "note_zh": "文字兩側只少 1 至 3 dp，看不出按鈕差異。"
+   },
+   "padding:I2907:22855;2895:13825": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "align:I2907:22855;2895:13826": {
+    "verdict": "ok",
+    "note": "No visible shift: the text sits in its row or button as the Design draws it, only narrower or higher with the phone.",
+    "note_zh": "看不出偏移：文字在該列或按鈕中的位置與 Design 相同，只因手機寬高而略窄或略高。"
+   },
+   "padding:I2907:22855;2895:13830": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "padding:I2907:22855;2895:13831": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "align:I2907:22858;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "No visible shift: the text sits in its row or button as the Design draws it, only narrower or higher with the phone.",
+    "note_zh": "看不出偏移：文字在該列或按鈕中的位置與 Design 相同，只因手機寬高而略窄或略高。"
+   },
+   "padding:I2907:22863;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The space inside the card looks the same; the measure used a larger box or the wider phone changes it slightly.",
+    "note_zh": "卡片內的間距看起來相同；量測取到較大的外框，或因手機較寬而略有差異。"
+   },
+   "colour:I2907:22858;931:2392": {
+    "verdict": "ok",
+    "note": "Measured beside the button; the button itself is the same blue (#2589FE).",
+    "note_zh": "量到按鈕旁邊的底色；按鈕本身是相同的藍色（#2589FE）。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "credit-pill-border-gradient",
+    "note": "The credit pill has a solid green outline (#1EF5B5); the Design draws a green to light blue gradient (#1EF5B5 to #6DC2FF). The pill on the home page has the gradient.",
+    "note_zh": "點數膠囊的外框是單一綠色（#1EF5B5），Design 是綠到淺藍的漸層（#1EF5B5 到 #6DC2FF）。首頁的點數膠囊有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      84,
+      325,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "chevron-line-thin",
+    "note": "The arrows on 「Genre」, 「Mood」 and 「Theme」 are drawn with a thinner line (about 1.1 dp) than the Design (1.5 pt), lighter than the back and history icons.",
+    "note_zh": "「Genre」、「Mood」、「Theme」的箭頭線條較細（約 1.1 dp），Design 是 1.5 pt，看起來比返回與歷史圖示輕。"
+   },
+   "visual:3": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      307,
+      319,
+      2
+     ]
+    },
+    "verdict": "ok",
+    "note": "The divider has the colour the Design sets (#363B43) and is 1 dp thick.",
+    "note_zh": "分隔線顏色與 Design 設定相同（#363B43），粗細 1 dp。"
+   },
+   "visual:4": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      425,
+      24,
+      24
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "add-image-icon-colour",
+    "note": "The add image icon is pure white; the Design uses light grey (#CCD5E1).",
+    "note_zh": "加入圖片的圖示是純白，Design 是淺灰（#CCD5E1）。"
+   },
+   "visual:5": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      638,
+      319,
+      80
+     ]
+    },
+    "verdict": "ok",
+    "note": "The taller phone shows the whole settings card above the button; the Design cuts it at the fold. The slider knobs follow the real values.",
+    "note_zh": "手機較高，設定卡片完整顯示在按鈕上方，Design 則在畫面底部截斷。滑桿圓鈕依實際數值擺放。"
+   },
+   "visual:6": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      40,
+      710,
+      295,
+      44
+     ]
+    },
+    "verdict": "ok",
+    "note": "Same blue button, height, credit icon and price as the Design.",
+    "note_zh": "按鈕的藍色、高度、點數圖示與價格都與 Design 一致。"
+   },
+   "visual:7": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      115,
+      530,
+      16,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "info-icon-colour",
+    "note": "The info icons beside 「Vocal Gender」 and 「Language」 are pure white; the Design uses light grey (#CCD5E1).",
+    "note_zh": "「Vocal Gender」與「Language」旁的資訊圖示是純白，Design 是淺灰（#CCD5E1）。"
+   },
+   "visual:8": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      28,
+      470,
+      319,
+      52
+     ]
+    },
+    "verdict": "ok",
+    "note": "Same blue, words, two centred lines and an arrow to the info icon; the bubble starts 12 dp further left and wraps later.",
+    "note_zh": "藍色、文字、置中兩行與指向資訊圖示的箭頭都相同；氣泡只是往左 12 dp、換行較晚。"
+   },
+   "visual:101": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      326,
+      530,
+      14,
+      16
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "chevron-line-thin",
+    "note": "The arrows on the 「Vocal Gender」 and 「Language」 boxes are drawn with a thinner line (about 1.1 dp) than the Design (1.5 pt), lighter than the back and history icons.",
+    "note_zh": "「Vocal Gender」與「Language」欄位的箭頭線條較細（約 1.1 dp），Design 是 1.5 pt，看起來比返回與歷史圖示輕。"
+   }
+  },
+  "2899:15649": {
+   "state:2899:15649": {
+    "verdict": "ok",
+    "note": "Same dialog; only the progress keeps moving.",
+    "note_zh": "同一個對話框，只是進度持續變動。"
+   },
+   "missing:I2899:15662;2895:13797": {
+    "verdict": "ok",
+    "note": "The text is on the app, dimmed behind the dialog.",
+    "note_zh": "App 有這段文字，在對話框後方變暗。"
+   },
+   "missing:I2899:15665;931:2392;325:186": {
+    "verdict": "ok",
+    "note": "The text is on the app, dimmed behind the dialog.",
+    "note_zh": "App 有這段文字，在對話框後方變暗。"
+   },
+   "missing:I2899:15670;333:7142;245:2027": {
+    "verdict": "ok",
+    "note": "The text is on the app, dimmed behind the dialog.",
+    "note_zh": "App 有這段文字，在對話框後方變暗。"
+   },
+   "position:2899:15652": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2899:15653;2887:57894": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2899:15653;2887:57900": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2899:15653;2887:62573;3308:11233;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2899:15653;2887:62573;3308:11234;12765:5628": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2899:15657": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2899:15658": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:I2899:15949;575:7300": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "position:2899:15951": {
+    "verdict": "ok",
+    "note": "Same place in the layout; the wider and taller phone and the narrower Android font shift it.",
+    "note_zh": "版面位置相同，只因手機較寬較高、Android 字型較窄而移動。"
+   },
+   "padding:I2899:15653;2887:57897": {
+    "verdict": "n/a",
+    "note": "Measured across the dialog and the page behind it; the look matches the Design.",
+    "note_zh": "量測時混到對話框與後方頁面；外觀與 Design 相符。"
+   },
+   "padding:I2899:15653;2887:57900": {
+    "verdict": "n/a",
+    "note": "Measured across the dialog and the page behind it; the look matches the Design.",
+    "note_zh": "量測時混到對話框與後方頁面；外觀與 Design 相符。"
+   },
+   "padding:I2899:15653;2887:62573;3308:11232;12765:5628": {
+    "verdict": "n/a",
+    "note": "Measured across the dialog and the page behind it; the look matches the Design.",
+    "note_zh": "量測時混到對話框與後方頁面；外觀與 Design 相符。"
+   },
+   "padding:I2899:15653;2887:62573;3308:11234;12765:5628": {
+    "verdict": "n/a",
+    "note": "Measured across the dialog and the page behind it; the look matches the Design.",
+    "note_zh": "量測時混到對話框與後方頁面；外觀與 Design 相符。"
+   },
+   "padding:I2899:15659;2895:13713": {
+    "verdict": "n/a",
+    "note": "Measured across the dialog and the page behind it; the look matches the Design.",
+    "note_zh": "量測時混到對話框與後方頁面；外觀與 Design 相符。"
+   },
+   "padding:I2899:15662;2895:13792": {
+    "verdict": "n/a",
+    "note": "Measured across the dialog and the page behind it; the look matches the Design.",
+    "note_zh": "量測時混到對話框與後方頁面；外觀與 Design 相符。"
+   },
+   "padding:I2899:15949;575:7300": {
+    "verdict": "ok",
+    "note": "Measured across the dialog and the page behind it; the look matches the Design.",
+    "note_zh": "量測時混到對話框與後方頁面；外觀與 Design 相符。"
+   },
+   "padding:2899:15951": {
+    "verdict": "ok",
+    "note": "Measured across the dialog and the page behind it; the look matches the Design.",
+    "note_zh": "量測時混到對話框與後方頁面；外觀與 Design 相符。"
+   },
+   "padding:2899:15955": {
+    "verdict": "ok",
+    "note": "Measured across the dialog and the page behind it; the look matches the Design.",
+    "note_zh": "量測時混到對話框與後方頁面；外觀與 Design 相符。"
+   },
+   "colour:2899:15954": {
+    "verdict": "ok",
+    "note": "Measured beside the button; the button itself is the same blue (#2589FE).",
+    "note_zh": "量到按鈕旁邊的底色；按鈕本身是相同的藍色（#2589FE）。"
+   },
+   "visual:1": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      253,
+      53,
+      70,
+      30
+     ]
+    },
+    "verdict": "bug",
+    "severity": "cosmetic",
+    "problem": "credit-pill-border-gradient",
+    "note": "The credit pill has a solid green outline (#1EF5B5); the Design draws a green to light blue gradient (#1EF5B5 to #6DC2FF). The pill on the home page has the gradient.",
+    "note_zh": "點數膠囊的外框是單一綠色（#1EF5B5），Design 是綠到淺藍的漸層（#1EF5B5 到 #6DC2FF）。首頁的點數膠囊有漸層。"
+   },
+   "visual:2": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      0,
+      0,
+      375,
+      812
+     ]
+    },
+    "verdict": "bug",
+    "severity": "minor",
+    "problem": "dialog-scrim-too-dark",
+    "note": "The page behind the dialog is almost black (about 88% dark; Design 70%), so it can hardly be read. The strip at the top of the screen is dimmed less, which leaves a visible edge.",
+    "note_zh": "對話框後方的頁面幾乎全黑（約 88% 遮罩，Design 為 70%），幾乎看不到內容。畫面最上方一條遮罩較淺，形成可見的分界。"
+   },
+   "visual:101": {
+    "kind": "visual",
+    "figma": {
+     "box": [
+      48,
+      225,
+      279,
+      362
+     ]
+    },
+    "verdict": "ok",
+    "note": "Dialog size, ring, colours, texts and both buttons match the Design; only the text lines sit slightly closer.",
+    "note_zh": "對話框大小、進度環、顏色、文字與兩個按鈕都與 Design 相符，只有內文行距略小。"
+   }
+  }
+ }
+}

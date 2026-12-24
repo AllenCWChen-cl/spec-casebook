@@ -1,0 +1,731 @@
+2026-12-24T06:41:18.990Z start 
+2026-12-24T06:42:41.909Z logcat start
+2026-12-24T06:42:42.294Z shot 00-first
+2026-12-24T06:42:45.777Z texts 
+2026-12-24T06:43:10.525Z start 
+2026-12-24T06:43:32.139Z launch 
+2026-12-24T06:43:43.100Z texts 
+2026-12-24T06:43:43.862Z shot 01-launch
+2026-12-24T06:46:39.233Z start 
+2026-12-24T06:46:56.602Z launch 
+2026-12-24T06:47:06.816Z texts 
+2026-12-24T06:47:07.757Z shot 01-launch
+2026-12-24T06:47:15.178Z lbl Get Started
+2026-12-24T06:47:23.716Z texts 
+2026-12-24T06:47:24.314Z shot 02
+2026-12-24T06:47:25.543Z status 
+2026-12-24T06:47:33.610Z lbl Allow
+2026-12-24T06:47:42.178Z texts 
+2026-12-24T06:47:47.097Z texts 
+2026-12-24T06:47:51.923Z texts 
+2026-12-24T06:47:56.759Z shot 03
+2026-12-24T06:47:58.246Z look 03
+2026-12-24T06:48:07.553Z texts 
+2026-12-24T06:48:08.968Z shot 04
+2026-12-24T06:48:10.516Z look 04
+2026-12-24T06:48:14.870Z lbl Mine
+2026-12-24T06:48:20.466Z texts 
+2026-12-24T06:48:21.508Z lbl User Sign in
+2026-12-24T06:48:30.869Z texts 
+2026-12-24T06:48:31.861Z shot 05
+2026-12-24T06:48:33.117Z look 05
+2026-12-24T06:48:39.922Z texts 
+2026-12-24T06:48:40.685Z shot 06
+2026-12-24T06:48:42.191Z look 06
+2026-12-24T06:49:06.372Z texts 
+2026-12-24T06:49:07.466Z shot 07
+2026-12-24T06:49:08.625Z look 07
+2026-12-24T06:49:14.170Z activate 
+2026-12-24T06:49:21.474Z texts 
+2026-12-24T06:49:22.423Z shot 08
+2026-12-24T06:49:24.140Z look 08
+2026-12-24T06:49:34.372Z lbl Continue
+2026-12-24T06:49:40.122Z texts 
+2026-12-24T06:49:41.311Z shot 09
+2026-12-24T06:49:43.071Z look 09
+2026-12-24T06:49:51.620Z lbl AI Magic
+2026-12-24T06:49:59.495Z texts 
+2026-12-24T06:50:00.483Z shot 10
+2026-12-24T06:50:01.991Z look 10
+2026-12-24T06:50:06.283Z scrollto AI Music Generator
+2026-12-24T06:50:12.490Z design 2897:14834
+2026-12-24T06:50:19.336Z els 
+2026-12-24T06:50:20.591Z shot 11
+2026-12-24T06:50:22.092Z look 11
+2026-12-24T06:50:26.668Z tap 290 1750
+2026-12-24T06:50:31.778Z texts 
+2026-12-24T06:50:32.546Z shot 12
+2026-12-24T06:50:33.827Z look 12
+2026-12-24T06:50:42.193Z design 2885:55441
+2026-12-24T06:50:47.010Z design 2907:21011
+2026-12-24T06:50:52.003Z els 
+2026-12-24T06:50:52.848Z setval et_prompt Blend musical elements from different cultures to create a unique fusi
+2026-12-24T06:50:54.099Z hidekb 
+2026-12-24T06:50:55.881Z design 2897:14458
+2026-12-24T06:51:00.507Z setval et_prompt Blend musical elements from different cultures to create a unique fusi
+2026-12-24T06:51:02.055Z hidekb 
+2026-12-24T06:51:03.814Z design 2907:21315
+2026-12-24T06:51:08.179Z setval et_prompt Blend musical elements from different cultures to create a unique fusi
+2026-12-24T06:51:09.637Z hidekb 
+2026-12-24T06:51:10.403Z id layout_genre_pill
+2026-12-24T06:51:13.678Z design 2907:21520 Genre open
+2026-12-24T06:51:18.843Z shot 13
+2026-12-24T06:51:19.962Z look 2897-14458 13
+2026-12-24T06:51:25.829Z id layout_genre_pill
+2026-12-24T06:51:28.508Z id layout_reference_image_empty
+2026-12-24T06:51:34.773Z texts 
+2026-12-24T06:51:35.910Z shot 14
+2026-12-24T06:51:37.552Z look 14
+2026-12-24T06:51:45.770Z tap 195 1155
+2026-12-24T06:51:48.346Z tap 540 1155
+2026-12-24T06:51:50.960Z tap 882 1155
+2026-12-24T06:51:53.591Z tap 540 1500
+2026-12-24T06:51:56.380Z texts 
+2026-12-24T06:51:57.871Z lbl Next
+2026-12-24T06:52:03.831Z waitfor Import Reference Image(4/10) --timeout 30
+2026-12-24T06:52:06.841Z design 2907:21924
+2026-12-24T06:52:12.173Z shot 15
+2026-12-24T06:52:13.718Z look 15
+2026-12-24T06:52:14.641Z els 
+2026-12-24T06:52:20.720Z tap 420 1258
+2026-12-24T06:52:23.013Z tap 420 1258
+2026-12-24T06:52:25.443Z tap 420 1258
+2026-12-24T06:52:28.005Z tap 420 1258
+2026-12-24T06:52:30.837Z id switch_vocal
+2026-12-24T06:52:33.073Z waitfor layout_language_dropdown --timeout 10
+2026-12-24T06:52:35.948Z design 2907:22152
+2026-12-24T06:52:41.816Z els 
+2026-12-24T06:52:42.844Z id layout_gender_dropdown
+2026-12-24T06:52:45.138Z shot 16
+2026-12-24T06:52:46.361Z look 16
+2026-12-24T06:52:53.427Z id layout_vocal_gender_dropdown
+2026-12-24T06:52:56.973Z design 2907:22385
+2026-12-24T06:53:01.743Z shot 17
+2026-12-24T06:53:03.359Z tap 540 600
+2026-12-24T06:53:05.585Z id layout_language_dropdown
+2026-12-24T06:53:07.818Z design 2907:22598
+2026-12-24T06:53:11.313Z shot 18
+2026-12-24T06:53:12.551Z tap 540 600
+2026-12-24T06:53:14.605Z id iv_vocal_gender_info
+2026-12-24T06:53:17.038Z design 2907:22842
+2026-12-24T06:53:19.906Z shot 19
+2026-12-24T06:53:29.016Z hidekb 
+2026-12-24T06:53:32.099Z tap 500 235
+2026-12-24T06:53:34.179Z id layout_language_dropdown
+2026-12-24T06:53:36.598Z design 2907:22598
+2026-12-24T06:53:40.947Z shot 18
+2026-12-24T06:53:42.304Z tap 500 235
+2026-12-24T06:53:44.523Z id iv_vocal_gender_info
+2026-12-24T06:53:47.087Z design 2907:22842
+2026-12-24T06:53:52.234Z shot 19
+2026-12-24T06:54:00.805Z tap 500 235
+2026-12-24T06:54:02.107Z id iv_history
+2026-12-24T06:54:10.094Z texts 
+2026-12-24T06:54:11.494Z shot 20
+2026-12-24T06:54:12.884Z look 20
+2026-12-24T06:54:19.317Z design 2914:24883
+2026-12-24T06:54:25.290Z lbl Favorite
+2026-12-24T06:54:29.374Z design 2914:59524
+2026-12-24T06:54:34.345Z lbl Generated
+2026-12-24T06:54:41.299Z design 2995:59619
+2026-12-24T06:54:44.334Z shot 21
+2026-12-24T06:54:45.538Z id iv_back
+2026-12-24T06:54:50.082Z shot 22
+2026-12-24T06:54:51.329Z texts 
+2026-12-24T06:55:08.330Z id iv_trash
+2026-12-24T06:55:11.207Z texts 
+2026-12-24T06:55:11.988Z id switch_vocal
+2026-12-24T06:55:17.775Z shot 23
+2026-12-24T06:55:18.769Z design 2979:52282
+2026-12-24T06:55:23.181Z design 2985:54723 --part 1
+2026-12-24T06:55:27.780Z els 
+2026-12-24T06:55:35.377Z id iv_history
+2026-12-24T06:55:41.622Z texts 
+2026-12-24T06:55:42.405Z design 2995:59619
+2026-12-24T06:55:47.374Z shot 24
+2026-12-24T06:55:48.866Z id iv_back
+2026-12-24T06:55:53.751Z scrollto Number of song
+2026-12-24T06:55:59.713Z design 2985:54723 --part 2
+2026-12-24T06:56:04.430Z shot 25
+2026-12-24T06:56:13.774Z fingerdrag 1300 690 1300 180 12
+2026-12-24T06:56:16.833Z fingerdrag 1300 690 1300 180 12
+2026-12-24T06:56:19.944Z design 2985:54723 --part 2
+2026-12-24T06:56:24.419Z shot 25
+2026-12-24T06:56:25.777Z fingerdrag 1300 200 1300 750 12
+2026-12-24T06:56:28.793Z fingerdrag 1300 200 1300 750 12
+2026-12-24T06:56:34.155Z id layout_reference_image_empty
+2026-12-24T06:56:39.486Z tap 195 1155
+2026-12-24T06:56:41.285Z lbl Next
+2026-12-24T06:56:43.619Z waitfor Import Reference Image(1/10) --timeout 20
+2026-12-24T06:56:44.707Z setval et_prompt Blend musical elements from different cultures to create a unique fusi
+2026-12-24T06:56:46.217Z hidekb 
+2026-12-24T06:56:47.028Z id switch_vocal
+2026-12-24T06:56:49.409Z id layout_genre_pill
+2026-12-24T06:56:55.153Z shot 26
+2026-12-24T06:56:56.326Z els 
+2026-12-24T06:57:05.747Z id layout_genre_pill
+2026-12-24T06:57:08.069Z id layout_genre_pill
+2026-12-24T06:57:10.304Z shot 27
+2026-12-24T06:57:17.502Z fingerdrag 1200 245 1200 350 6
+2026-12-24T06:57:20.029Z design 3007:20054 --part 1
+2026-12-24T06:57:24.892Z fingerdrag 2100 700 2100 180 12
+2026-12-24T06:57:27.929Z fingerdrag 2200 700 2200 180 12
+2026-12-24T06:57:30.894Z shot 28
+2026-12-24T06:57:31.916Z els 
+2026-12-24T06:57:32.744Z id layout_language_dropdown
+2026-12-24T06:57:35.111Z design 3007:20054 --part 2
+2026-12-24T06:57:39.557Z shot 29
+2026-12-24T06:57:48.221Z tap 1000 58
+2026-12-24T06:57:50.372Z fingerdrag 1300 300 1300 640 12
+2026-12-24T06:57:53.517Z design 3007:20054 --part 3
+2026-12-24T06:57:58.359Z shot 30
+2026-12-24T06:58:02.975Z fingerdrag 600 1050 600 1900 10
+2026-12-24T06:58:04.660Z id iv_trash
+2026-12-24T06:58:07.144Z id switch_vocal
+2026-12-24T06:58:08.812Z texts 
+2026-12-24T06:58:10.073Z tap 420 1258
+2026-12-24T06:58:12.327Z shot 31
+2026-12-24T06:58:19.474Z lbl Hip Hop
+2026-12-24T06:58:21.115Z id layout_genre_pill
+2026-12-24T06:58:23.499Z tap 420 1258
+2026-12-24T06:58:25.415Z setval et_prompt Blend musical elements from different cultures to create a unique fusi
+2026-12-24T06:58:26.672Z hidekb 
+2026-12-24T06:58:29.791Z texts 
+2026-12-24T06:58:31.042Z id btn_generate
+2026-12-24T06:58:36.251Z texts 
+2026-12-24T06:58:37.170Z design 2899:15649
+2026-12-24T06:58:52.548Z shot 32
+2026-12-24T06:59:00.090Z lbl Go to My AI Music
+2026-12-24T06:59:04.787Z design 2900:16692
+2026-12-24T06:59:11.946Z texts 
+2026-12-24T06:59:13.785Z shot 33
+2026-12-24T06:59:15.365Z texts 
+2026-12-24T06:59:24.623Z texts 
+2026-12-24T06:59:27.731Z texts 
+2026-12-24T06:59:29.091Z design 2907:19769
+2026-12-24T06:59:41.455Z els 
+2026-12-24T06:59:51.351Z shot 34
+2026-12-24T06:59:52.427Z tap 826 734
+2026-12-24T06:59:55.748Z tap 826 906
+2026-12-24T06:59:59.048Z shot 35
+2026-12-24T07:00:00.163Z lbl Favorite
+2026-12-24T07:00:04.715Z design 2914:59668
+2026-12-24T07:00:09.698Z els 
+2026-12-24T07:00:10.596Z lbl Manage
+2026-12-24T07:00:14.237Z design 2914:60370
+2026-12-24T07:00:18.967Z els 
+2026-12-24T07:00:25.281Z tap 1005 641
+2026-12-24T07:00:27.596Z design 2914:60608
+2026-12-24T07:00:32.707Z lbl Select All
+2026-12-24T07:00:35.067Z design 2914:60881
+2026-12-24T07:00:39.851Z lbl Cancel
+2026-12-24T07:00:42.312Z id iv_my_music_sort
+2026-12-24T07:00:45.967Z design 2914:60030
+2026-12-24T07:00:52.176Z els 
+2026-12-24T07:00:56.894Z shot 36
+2026-12-24T07:00:58.688Z design 2995:61024
+2026-12-24T07:01:16.538Z id iv_my_music_sort_confirm
+2026-12-24T07:01:18.230Z tap 540 700
+2026-12-24T07:01:22.468Z texts 
+2026-12-24T07:01:23.786Z lbl Generated
+2026-12-24T07:01:26.731Z id iv_my_music_back
+2026-12-24T07:01:31.395Z texts 
+2026-12-24T07:01:32.360Z els 
+2026-12-24T07:01:33.578Z shot 37
+2026-12-24T07:01:43.615Z tap 453 1702
+2026-12-24T07:01:44.610Z tap 453 1702
+2026-12-24T07:01:46.935Z texts 
+2026-12-24T07:01:48.082Z id btn_generate
+2026-12-24T07:01:49.857Z waitfor Go to My AI Music --timeout 20
+2026-12-24T07:01:53.603Z lbl Go to My AI Music
+2026-12-24T07:01:58.326Z texts 
+2026-12-24T07:02:05.541Z texts 
+2026-12-24T07:02:12.708Z texts 
+2026-12-24T07:02:20.251Z texts 
+2026-12-24T07:02:27.405Z texts 
+2026-12-24T07:02:34.625Z texts 
+2026-12-24T07:02:35.422Z texts 
+2026-12-24T07:02:36.250Z id iv_my_music_back
+2026-12-24T07:02:40.707Z tap 453 1702
+2026-12-24T07:02:41.785Z tap 280 1702
+2026-12-24T07:02:44.165Z texts 
+2026-12-24T07:02:45.048Z id btn_generate
+2026-12-24T07:02:46.656Z waitfor Go to My AI Music --timeout 20
+2026-12-24T07:02:49.580Z lbl Go to My AI Music
+2026-12-24T07:02:52.757Z design 2914:25001 older tasks listed below
+2026-12-24T07:02:58.489Z texts 
+2026-12-24T07:03:05.749Z texts 
+2026-12-24T07:03:13.420Z texts 
+2026-12-24T07:03:20.800Z texts 
+2026-12-24T07:03:28.023Z texts 
+2026-12-24T07:03:35.201Z texts 
+2026-12-24T07:03:38.203Z design 2914:25221
+2026-12-24T07:04:00.950Z tap 826 1884
+2026-12-24T07:04:04.616Z tap 826 2055
+2026-12-24T07:04:08.548Z design 2914:25221
+2026-12-24T07:04:14.559Z id iv_my_music_song_more
+2026-12-24T07:04:18.847Z design 2914:27666
+2026-12-24T07:04:23.924Z shot 40
+2026-12-24T07:04:25.248Z tap 540 400
+2026-12-24T07:04:27.959Z lbl Manage
+2026-12-24T07:04:30.825Z design 2914:28004
+2026-12-24T07:04:37.270Z id iv_my_music_song_checkbox
+2026-12-24T07:04:40.473Z design 2914:58943
+2026-12-24T07:04:46.347Z lbl Select All
+2026-12-24T07:04:49.382Z design 2914:59217
+2026-12-24T07:05:04.794Z lbl Cancel
+2026-12-24T07:05:07.758Z id iv_my_music_song_play
+2026-12-24T07:05:13.606Z design 2914:25649
+2026-12-24T07:05:33.835Z id iv_my_music_song_play
+2026-12-24T07:05:36.403Z shot 41
+2026-12-24T07:05:41.141Z shot 42
+2026-12-24T07:05:42.645Z design 2995:60694
+2026-12-24T07:05:47.714Z lbl Manage
+2026-12-24T07:05:50.768Z id iv_my_music_song_checkbox
+2026-12-24T07:05:54.224Z design 3000:10289
+2026-12-24T07:05:59.555Z lbl Cancel
+2026-12-24T07:06:14.369Z id iv_my_music_back
+2026-12-24T07:06:19.852Z tap 453 1702
+2026-12-24T07:06:21.291Z tap 973 1702
+2026-12-24T07:06:23.744Z texts 
+2026-12-24T07:06:24.843Z id btn_generate
+2026-12-24T07:06:26.414Z waitfor Go to My AI Music --timeout 20
+2026-12-24T07:06:29.946Z lbl Go to My AI Music
+2026-12-24T07:06:33.196Z design 2971:7169
+2026-12-24T07:06:39.427Z id iv_my_music_back
+2026-12-24T07:06:44.676Z setval et_prompt Make the song "Let It Go" from the Disney film Frozen, with exactly th
+2026-12-24T07:06:46.526Z hidekb 
+2026-12-24T07:06:47.648Z id switch_vocal
+2026-12-24T07:06:50.434Z texts 
+2026-12-24T07:06:51.678Z els 
+2026-12-24T07:06:53.212Z shot 43
+2026-12-24T07:07:00.358Z tap 453 1936
+2026-12-24T07:07:02.778Z texts 
+2026-12-24T07:07:03.686Z id btn_generate
+2026-12-24T07:07:05.148Z waitfor Go to My AI Music --timeout 20
+2026-12-24T07:07:08.066Z lbl Go to My AI Music
+2026-12-24T07:07:29.098Z texts 
+2026-12-24T07:07:36.385Z texts 
+2026-12-24T07:07:43.831Z texts 
+2026-12-24T07:07:51.160Z texts 
+2026-12-24T07:07:53.632Z texts 
+2026-12-24T07:07:54.846Z shot 44
+2026-12-24T07:07:56.015Z design 2971:8176
+2026-12-24T07:08:01.835Z lbl View Details
+2026-12-24T07:08:05.773Z texts 
+2026-12-24T07:08:07.913Z shot 45
+2026-12-24T07:08:17.477Z lbl OK
+2026-12-24T07:08:20.391Z id iv_my_music_back
+2026-12-24T07:08:25.675Z setval et_prompt Blend musical elements from different cultures to create a unique fusi
+2026-12-24T07:08:28.006Z hidekb 
+2026-12-24T07:08:28.840Z id switch_vocal
+2026-12-24T07:08:31.361Z tap 453 1702
+2026-12-24T07:08:32.673Z tap 280 1702
+2026-12-24T07:08:35.160Z texts 
+2026-12-24T07:08:36.502Z id btn_generate
+2026-12-24T07:08:38.686Z waitfor Go to My AI Music --timeout 20
+2026-12-24T07:09:00.107Z lbl Go to My AI Music
+2026-12-24T07:09:29.435Z texts 
+2026-12-24T07:09:30.706Z id iv_my_music_back
+2026-12-24T07:09:35.552Z tap 453 1702
+2026-12-24T07:09:36.888Z tap 453 1702
+2026-12-24T07:09:39.536Z texts 
+2026-12-24T07:09:40.779Z id btn_generate
+2026-12-24T07:09:42.665Z waitfor Go to My AI Music --timeout 20
+2026-12-24T07:10:04.135Z lbl Go to My AI Music
+2026-12-24T07:10:11.664Z shot 46
+2026-12-24T07:10:12.665Z design 2995:59254 --part 1
+2026-12-24T07:10:17.259Z els 
+2026-12-24T07:10:28.547Z id iv_my_music_back
+2026-12-24T07:10:33.598Z texts 
+2026-12-24T07:10:34.342Z setval et_prompt Blend musical elements from different cultures to create a unique fusi
+2026-12-24T07:10:35.710Z hidekb 
+2026-12-24T07:10:36.422Z texts 
+2026-12-24T07:10:37.208Z id switch_vocal
+2026-12-24T07:10:39.461Z shot 47
+2026-12-24T07:10:40.968Z tap 453 1702
+2026-12-24T07:10:41.824Z tap 280 1702
+2026-12-24T07:10:43.874Z texts 
+2026-12-24T07:10:44.643Z id btn_generate
+2026-12-24T07:10:45.879Z waitfor Go to My AI Music --timeout 20
+2026-12-24T07:10:48.521Z lbl Go to My AI Music
+2026-12-24T07:10:51.472Z shot 48
+2026-12-24T07:10:58.158Z texts 
+2026-12-24T07:11:05.265Z texts 
+2026-12-24T07:11:12.525Z texts 
+2026-12-24T07:11:19.606Z texts 
+2026-12-24T07:11:26.617Z texts 
+2026-12-24T07:11:33.598Z texts 
+2026-12-24T07:11:34.474Z id iv_my_music_back
+2026-12-24T07:11:38.589Z tap 453 1702
+2026-12-24T07:11:39.448Z tap 453 1702
+2026-12-24T07:11:41.366Z texts 
+2026-12-24T07:11:42.205Z id btn_generate
+2026-12-24T07:11:43.427Z waitfor Go to My AI Music --timeout 20
+2026-12-24T07:11:46.054Z lbl Go to My AI Music
+2026-12-24T07:11:52.453Z design 2995:59254 --part 1
+2026-12-24T07:11:57.419Z fingerdrag 1300 900 1300 330 10
+2026-12-24T07:12:00.156Z els 
+2026-12-24T07:12:01.080Z shot 49
+2026-12-24T07:12:08.296Z tap 380 621
+2026-12-24T07:12:13.546Z design 2995:59254 --part 2
+2026-12-24T07:12:30.459Z tap 380 621
+2026-12-24T07:12:32.289Z fingerdrag 1300 900 1300 300 10
+2026-12-24T07:12:34.892Z design 2995:59254 --part 3
+2026-12-24T07:12:48.016Z texts 
+2026-12-24T07:12:49.262Z id iv_my_music_back
+2026-12-24T07:12:53.828Z setval et_prompt Blend musical elements from different cultures to create a unique fusi
+2026-12-24T07:12:54.891Z hidekb 
+2026-12-24T07:12:56.626Z fingerdrag 400 500 400 740 8
+2026-12-24T07:12:59.098Z shot 50
+2026-12-24T07:13:00.245Z design 2907:21315 text scrolled to its start
+2026-12-24T07:13:04.626Z id iv_back
+2026-12-24T07:13:08.735Z texts 
+2026-12-24T07:13:09.834Z lbl Home
+2026-12-24T07:13:13.718Z lbl New Project
+2026-12-24T07:13:19.152Z texts 
+2026-12-24T07:13:19.959Z shot 51
+2026-12-24T07:13:26.448Z tap 970 1120
+2026-12-24T07:13:28.860Z texts 
+2026-12-24T07:13:30.031Z shot 52
+2026-12-24T07:13:31.519Z lbl Next
+2026-12-24T07:13:38.337Z texts 
+2026-12-24T07:13:39.532Z shot 53
+2026-12-24T07:13:44.864Z lbl Add Music
+2026-12-24T07:13:49.850Z shot 54
+2026-12-24T07:13:51.191Z texts 
+2026-12-24T07:13:52.113Z design 2914:61760
+2026-12-24T07:13:57.025Z shot 55
+2026-12-24T07:14:04.239Z lbl Search by keywords
+2026-12-24T07:14:08.486Z shot 56
+2026-12-24T07:14:09.375Z design 2914:61249
+2026-12-24T07:14:14.607Z texts 
+2026-12-24T07:14:15.617Z hidekb 
+2026-12-24T07:14:18.791Z id btn_back
+2026-12-24T07:14:22.692Z texts 
+2026-12-24T07:14:23.600Z lbl AI Music Generator
+2026-12-24T07:14:29.122Z texts 
+2026-12-24T07:14:29.886Z shot 57
+2026-12-24T07:14:40.330Z setval et_prompt Blend musical elements from different cultures to create a unique fusi
+2026-12-24T07:14:41.652Z hidekb 
+2026-12-24T07:14:43.394Z fingerdrag 400 500 400 740 8
+2026-12-24T07:14:46.098Z design 2907:21315 text scrolled to its start
+2026-12-24T06:39:59.297Z file logs\before-reinstall-logcat.txt
+2026-12-24T06:42:45.493Z file screenshots\00-first.png
+2026-12-24T06:47:08.818Z file screenshots\01-launch.png
+2026-12-24T06:47:25.158Z file screenshots\02.png
+2026-12-24T06:47:57.756Z file screenshots\03.png
+2026-12-24T06:47:58.658Z file screenshots\look\03.jpg
+2026-12-24T06:48:10.029Z file screenshots\04.png
+2026-12-24T06:48:10.710Z file screenshots\look\04.jpg
+2026-12-24T06:48:32.581Z file screenshots\05.png
+2026-12-24T06:48:33.543Z file screenshots\look\05.jpg
+2026-12-24T06:48:41.418Z file screenshots\06.png
+2026-12-24T06:48:42.729Z file screenshots\look\06.jpg
+2026-12-24T06:49:08.284Z file screenshots\07.png
+2026-12-24T06:49:08.758Z file screenshots\look\07.jpg
+2026-12-24T06:49:23.191Z file screenshots\08.png
+2026-12-24T06:49:24.271Z file screenshots\look\08.jpg
+2026-12-24T06:49:42.205Z file screenshots\09.png
+2026-12-24T06:49:43.210Z file screenshots\look\09.jpg
+2026-12-24T06:50:01.504Z file screenshots\10.png
+2026-12-24T06:50:02.192Z file screenshots\look\10.jpg
+2026-12-24T06:50:18.741Z file screenshots\design\2897-14834.png
+2026-12-24T06:50:18.745Z file screenshots\design\2897-14834.xml
+2026-12-24T06:50:18.751Z file screenshots\design\2897-14834.viewdump.json
+2026-12-24T06:50:18.753Z file screenshots\design\2897-14834.views.json
+2026-12-24T06:50:21.425Z file screenshots\11.png
+2026-12-24T06:50:22.567Z file screenshots\look\11.jpg
+2026-12-24T06:50:33.233Z file screenshots\12.png
+2026-12-24T06:50:34.000Z file screenshots\look\12.jpg
+2026-12-24T06:50:46.655Z file screenshots\design\2885-55441.png
+2026-12-24T06:50:46.656Z file screenshots\design\2885-55441.xml
+2026-12-24T06:50:46.660Z file screenshots\design\2885-55441.viewdump.json
+2026-12-24T06:50:46.662Z file screenshots\design\2885-55441.views.json
+2026-12-24T06:50:51.648Z file screenshots\design\2907-21011.png
+2026-12-24T06:50:51.663Z file screenshots\design\2907-21011.xml
+2026-12-24T06:50:51.667Z file screenshots\design\2907-21011.viewdump.json
+2026-12-24T06:50:51.668Z file screenshots\design\2907-21011.views.json
+2026-12-24T06:51:00.147Z file screenshots\design\2897-14458.png
+2026-12-24T06:51:00.147Z file screenshots\design\2897-14458.viewdump.json
+2026-12-24T06:51:00.147Z file screenshots\design\2897-14458.views.json
+2026-12-24T06:51:00.147Z file screenshots\design\2897-14458.xml
+2026-12-24T06:51:18.502Z file screenshots\design\2907-21520.png
+2026-12-24T06:51:18.504Z file screenshots\design\2907-21520.xml
+2026-12-24T06:51:18.511Z file screenshots\design\2907-21520.viewdump.json
+2026-12-24T06:51:18.512Z file screenshots\design\2907-21520.views.json
+2026-12-24T06:51:19.629Z file screenshots\13.png
+2026-12-24T06:51:25.511Z file screenshots\look\g1.jpg
+2026-12-24T06:51:37.192Z file screenshots\14.png
+2026-12-24T06:51:37.775Z file screenshots\look\14.jpg
+2026-12-24T06:52:11.623Z file screenshots\design\2907-21924.png
+2026-12-24T06:52:11.623Z file screenshots\design\2907-21924.xml
+2026-12-24T06:52:11.643Z file screenshots\design\2907-21924.viewdump.json
+2026-12-24T06:52:11.643Z file screenshots\design\2907-21924.views.json
+2026-12-24T06:52:13.034Z file screenshots\15.png
+2026-12-24T06:52:13.945Z file screenshots\look\15.jpg
+2026-12-24T06:52:41.175Z file screenshots\design\2907-22152.png
+2026-12-24T06:52:41.176Z file screenshots\design\2907-22152.xml
+2026-12-24T06:52:41.183Z file screenshots\design\2907-22152.viewdump.json
+2026-12-24T06:52:41.185Z file screenshots\design\2907-22152.views.json
+2026-12-24T06:52:45.933Z file screenshots\16.png
+2026-12-24T06:52:46.519Z file screenshots\look\16.jpg
+2026-12-24T06:53:01.177Z file screenshots\design\2907-22385.png
+2026-12-24T06:53:01.178Z file screenshots\design\2907-22385.xml
+2026-12-24T06:53:01.187Z file screenshots\design\2907-22385.viewdump.json
+2026-12-24T06:53:01.189Z file screenshots\design\2907-22385.views.json
+2026-12-24T06:53:02.652Z file screenshots\17.png
+2026-12-24T06:53:40.497Z file screenshots\design\2907-22598.png
+2026-12-24T06:53:40.502Z file screenshots\design\2907-22598.xml
+2026-12-24T06:53:40.510Z file screenshots\design\2907-22598.viewdump.json
+2026-12-24T06:53:40.512Z file screenshots\design\2907-22598.views.json
+2026-12-24T06:53:41.740Z file screenshots\18.png
+2026-12-24T06:53:51.770Z file screenshots\design\2907-22842.png
+2026-12-24T06:53:51.772Z file screenshots\design\2907-22842.xml
+2026-12-24T06:53:51.776Z file screenshots\design\2907-22842.viewdump.json
+2026-12-24T06:53:51.777Z file screenshots\design\2907-22842.views.json
+2026-12-24T06:53:53.123Z file screenshots\19.png
+2026-12-24T06:53:54.605Z file screenshots\look\g2.jpg
+2026-12-24T06:54:12.220Z file screenshots\20.png
+2026-12-24T06:54:13.225Z file screenshots\look\20.jpg
+2026-12-24T06:54:24.336Z file screenshots\design\2914-24883.png
+2026-12-24T06:54:24.339Z file screenshots\design\2914-24883.xml
+2026-12-24T06:54:24.346Z file screenshots\design\2914-24883.viewdump.json
+2026-12-24T06:54:24.348Z file screenshots\design\2914-24883.views.json
+2026-12-24T06:54:33.813Z file screenshots\design\2914-59524.png
+2026-12-24T06:54:33.815Z file screenshots\design\2914-59524.xml
+2026-12-24T06:54:33.826Z file screenshots\design\2914-59524.viewdump.json
+2026-12-24T06:54:33.828Z file screenshots\design\2914-59524.views.json
+2026-12-24T06:54:44.997Z file screenshots\21.png
+2026-12-24T06:54:50.789Z file screenshots\22.png
+2026-12-24T06:54:52.683Z file screenshots\look\g3.jpg
+2026-12-24T06:55:18.391Z file screenshots\23.png
+2026-12-24T06:55:22.826Z file screenshots\design\2979-52282.png
+2026-12-24T06:55:22.828Z file screenshots\design\2979-52282.xml
+2026-12-24T06:55:22.831Z file screenshots\design\2979-52282.viewdump.json
+2026-12-24T06:55:22.832Z file screenshots\design\2979-52282.views.json
+2026-12-24T06:55:27.346Z file screenshots\design\2985-54723.png
+2026-12-24T06:55:27.347Z file screenshots\design\2985-54723.xml
+2026-12-24T06:55:27.352Z file screenshots\design\2985-54723.viewdump.json
+2026-12-24T06:55:27.354Z file screenshots\design\2985-54723.views.json
+2026-12-24T06:55:28.902Z file screenshots\look\g4.jpg
+2026-12-24T06:55:46.723Z file screenshots\design\2995-59619.png
+2026-12-24T06:55:46.726Z file screenshots\design\2995-59619.xml
+2026-12-24T06:55:46.734Z file screenshots\design\2995-59619.viewdump.json
+2026-12-24T06:55:46.736Z file screenshots\design\2995-59619.views.json
+2026-12-24T06:55:48.403Z file screenshots\24.png
+2026-12-24T06:56:24.054Z file screenshots\design\2985-54723.p2.png
+2026-12-24T06:56:24.055Z file screenshots\design\2985-54723.p2.xml
+2026-12-24T06:56:24.059Z file screenshots\design\2985-54723.p2.viewdump.json
+2026-12-24T06:56:24.060Z file screenshots\design\2985-54723.p2.views.json
+2026-12-24T06:56:25.137Z file screenshots\25.png
+2026-12-24T06:56:55.872Z file screenshots\26.png
+2026-12-24T06:56:57.394Z file screenshots\look\g5.jpg
+2026-12-24T06:57:10.911Z file screenshots\27.png
+2026-12-24T06:57:24.388Z file screenshots\design\3007-20054.png
+2026-12-24T06:57:24.390Z file screenshots\design\3007-20054.xml
+2026-12-24T06:57:24.399Z file screenshots\design\3007-20054.viewdump.json
+2026-12-24T06:57:24.401Z file screenshots\design\3007-20054.views.json
+2026-12-24T06:57:31.559Z file screenshots\28.png
+2026-12-24T06:57:39.165Z file screenshots\design\3007-20054.p2.png
+2026-12-24T06:57:39.166Z file screenshots\design\3007-20054.p2.xml
+2026-12-24T06:57:39.176Z file screenshots\design\3007-20054.p2.viewdump.json
+2026-12-24T06:57:39.178Z file screenshots\design\3007-20054.p2.views.json
+2026-12-24T06:57:40.289Z file screenshots\29.png
+2026-12-24T06:57:40.874Z file screenshots\look\g6.jpg
+2026-12-24T06:57:57.839Z file screenshots\design\3007-20054.p3.png
+2026-12-24T06:57:57.840Z file screenshots\design\3007-20054.p3.xml
+2026-12-24T06:57:57.848Z file screenshots\design\3007-20054.p3.viewdump.json
+2026-12-24T06:57:57.850Z file screenshots\design\3007-20054.p3.views.json
+2026-12-24T06:57:59.227Z file screenshots\30.png
+2026-12-24T06:58:13.178Z file screenshots\31.png
+2026-12-24T06:58:13.717Z file screenshots\look\g7.jpg
+2026-12-24T06:58:52.029Z file screenshots\design\2899-15649.png
+2026-12-24T06:58:52.031Z file screenshots\design\2899-15649.xml
+2026-12-24T06:58:52.035Z file screenshots\design\2899-15649.viewdump.json
+2026-12-24T06:58:52.036Z file screenshots\design\2899-15649.views.json
+2026-12-24T06:58:53.308Z file screenshots\32.png
+2026-12-24T06:58:54.033Z file screenshots\look\g8.jpg
+2026-12-24T06:59:11.169Z file screenshots\design\2900-16692.png
+2026-12-24T06:59:11.180Z file screenshots\design\2900-16692.xml
+2026-12-24T06:59:11.193Z file screenshots\design\2900-16692.viewdump.json
+2026-12-24T06:59:11.198Z file screenshots\design\2900-16692.views.json
+2026-12-24T06:59:14.692Z file screenshots\33.png
+2026-12-24T06:59:34.145Z file screenshots\design\2907-19769.png
+2026-12-24T06:59:34.147Z file screenshots\design\2907-19769.xml
+2026-12-24T06:59:34.158Z file screenshots\design\2907-19769.viewdump.json
+2026-12-24T06:59:34.161Z file screenshots\design\2907-19769.views.json
+2026-12-24T06:59:35.079Z file screenshots\look\g9.jpg
+2026-12-24T06:59:52.008Z file screenshots\34.png
+2026-12-24T06:59:59.717Z file screenshots\35.png
+2026-12-24T07:00:09.306Z file screenshots\design\2914-59668.png
+2026-12-24T07:00:09.307Z file screenshots\design\2914-59668.xml
+2026-12-24T07:00:09.312Z file screenshots\design\2914-59668.viewdump.json
+2026-12-24T07:00:09.313Z file screenshots\design\2914-59668.views.json
+2026-12-24T07:00:18.553Z file screenshots\design\2914-60370.png
+2026-12-24T07:00:18.553Z file screenshots\design\2914-60370.viewdump.json
+2026-12-24T07:00:18.553Z file screenshots\design\2914-60370.views.json
+2026-12-24T07:00:18.553Z file screenshots\design\2914-60370.xml
+2026-12-24T07:00:20.036Z file screenshots\look\g10.jpg
+2026-12-24T07:00:32.352Z file screenshots\design\2914-60608.png
+2026-12-24T07:00:32.352Z file screenshots\design\2914-60608.xml
+2026-12-24T07:00:32.367Z file screenshots\design\2914-60608.viewdump.json
+2026-12-24T07:00:32.369Z file screenshots\design\2914-60608.views.json
+2026-12-24T07:00:39.400Z file screenshots\design\2914-60881.png
+2026-12-24T07:00:39.420Z file screenshots\design\2914-60881.xml
+2026-12-24T07:00:39.436Z file screenshots\design\2914-60881.viewdump.json
+2026-12-24T07:00:39.440Z file screenshots\design\2914-60881.views.json
+2026-12-24T07:00:51.281Z file screenshots\design\2914-60030.png
+2026-12-24T07:00:51.283Z file screenshots\design\2914-60030.xml
+2026-12-24T07:00:51.293Z file screenshots\design\2914-60030.viewdump.json
+2026-12-24T07:00:51.296Z file screenshots\design\2914-60030.views.json
+2026-12-24T07:00:57.749Z file screenshots\36.png
+2026-12-24T07:01:02.849Z file screenshots\design\2995-61024.png
+2026-12-24T07:01:02.851Z file screenshots\design\2995-61024.xml
+2026-12-24T07:01:02.856Z file screenshots\design\2995-61024.viewdump.json
+2026-12-24T07:01:02.857Z file screenshots\design\2995-61024.views.json
+2026-12-24T07:01:03.398Z file screenshots\look\g11.jpg
+2026-12-24T07:01:34.439Z file screenshots\37.png
+2026-12-24T07:01:35.270Z file screenshots\look\g12.jpg
+2026-12-24T07:02:57.957Z file screenshots\design\2914-25001.png
+2026-12-24T07:02:57.959Z file screenshots\design\2914-25001.xml
+2026-12-24T07:02:57.966Z file screenshots\design\2914-25001.viewdump.json
+2026-12-24T07:02:57.968Z file screenshots\design\2914-25001.views.json
+2026-12-24T07:03:50.248Z file screenshots\look\g13.jpg
+2026-12-24T07:04:13.943Z file screenshots\design\2914-25221.png
+2026-12-24T07:04:13.946Z file screenshots\design\2914-25221.xml
+2026-12-24T07:04:13.957Z file screenshots\design\2914-25221.viewdump.json
+2026-12-24T07:04:13.960Z file screenshots\design\2914-25221.views.json
+2026-12-24T07:04:23.448Z file screenshots\design\2914-27666.png
+2026-12-24T07:04:23.451Z file screenshots\design\2914-27666.xml
+2026-12-24T07:04:23.459Z file screenshots\design\2914-27666.viewdump.json
+2026-12-24T07:04:23.461Z file screenshots\design\2914-27666.views.json
+2026-12-24T07:04:24.699Z file screenshots\40.png
+2026-12-24T07:04:36.172Z file screenshots\design\2914-28004.png
+2026-12-24T07:04:36.176Z file screenshots\design\2914-28004.xml
+2026-12-24T07:04:36.188Z file screenshots\design\2914-28004.viewdump.json
+2026-12-24T07:04:36.192Z file screenshots\design\2914-28004.views.json
+2026-12-24T07:04:45.434Z file screenshots\design\2914-58943.png
+2026-12-24T07:04:45.436Z file screenshots\design\2914-58943.xml
+2026-12-24T07:04:45.448Z file screenshots\design\2914-58943.viewdump.json
+2026-12-24T07:04:45.448Z file screenshots\design\2914-58943.views.json
+2026-12-24T07:04:54.256Z file screenshots\design\2914-59217.png
+2026-12-24T07:04:54.272Z file screenshots\design\2914-59217.xml
+2026-12-24T07:04:54.282Z file screenshots\design\2914-59217.viewdump.json
+2026-12-24T07:04:54.283Z file screenshots\design\2914-59217.views.json
+2026-12-24T07:04:55.173Z file screenshots\look\g14.jpg
+2026-12-24T07:05:33.465Z file screenshots\design\2914-25649.png
+2026-12-24T07:05:33.465Z file screenshots\design\2914-25649.xml
+2026-12-24T07:05:33.473Z file screenshots\design\2914-25649.viewdump.json
+2026-12-24T07:05:33.473Z file screenshots\design\2914-25649.views.json
+2026-12-24T07:05:37.168Z file screenshots\41.png
+2026-12-24T07:05:41.931Z file screenshots\42.png
+2026-12-24T07:05:47.257Z file screenshots\design\2995-60694.png
+2026-12-24T07:05:47.257Z file screenshots\design\2995-60694.xml
+2026-12-24T07:05:47.267Z file screenshots\design\2995-60694.viewdump.json
+2026-12-24T07:05:47.267Z file screenshots\design\2995-60694.views.json
+2026-12-24T07:05:58.990Z file screenshots\design\3000-10289.png
+2026-12-24T07:05:58.992Z file screenshots\design\3000-10289.xml
+2026-12-24T07:05:58.999Z file screenshots\design\3000-10289.viewdump.json
+2026-12-24T07:05:58.999Z file screenshots\design\3000-10289.views.json
+2026-12-24T07:06:05.037Z file screenshots\look\g15.jpg
+2026-12-24T07:06:38.828Z file screenshots\design\2971-7169.png
+2026-12-24T07:06:38.830Z file screenshots\design\2971-7169.xml
+2026-12-24T07:06:38.842Z file screenshots\design\2971-7169.viewdump.json
+2026-12-24T07:06:38.846Z file screenshots\design\2971-7169.views.json
+2026-12-24T07:06:54.341Z file screenshots\43.png
+2026-12-24T07:06:54.920Z file screenshots\look\g16.jpg
+2026-12-24T07:07:55.649Z file screenshots\44.png
+2026-12-24T07:08:01.454Z file screenshots\design\2971-8176.png
+2026-12-24T07:08:01.456Z file screenshots\design\2971-8176.xml
+2026-12-24T07:08:01.465Z file screenshots\design\2971-8176.viewdump.json
+2026-12-24T07:08:01.466Z file screenshots\design\2971-8176.views.json
+2026-12-24T07:08:08.622Z file screenshots\45.png
+2026-12-24T07:08:09.263Z file screenshots\look\g17.jpg
+2026-12-24T07:08:59.745Z file screenshots\waitfor-timeout-20261224-150859.png
+2026-12-24T07:10:03.625Z file screenshots\waitfor-timeout-20261224-151002.png
+2026-12-24T07:10:12.317Z file screenshots\46.png
+2026-12-24T07:10:18.259Z file screenshots\look\g18.jpg
+2026-12-24T07:10:40.306Z file screenshots\47.png
+2026-12-24T07:10:40.678Z file screenshots\look\g19.jpg
+2026-12-24T07:10:52.330Z file screenshots\48.png
+2026-12-24T07:11:56.952Z file screenshots\design\2995-59254.png
+2026-12-24T07:11:56.954Z file screenshots\design\2995-59254.xml
+2026-12-24T07:11:56.968Z file screenshots\design\2995-59254.viewdump.json
+2026-12-24T07:11:56.970Z file screenshots\design\2995-59254.views.json
+2026-12-24T07:12:01.737Z file screenshots\49.png
+2026-12-24T07:12:02.151Z file screenshots\look\g20.jpg
+2026-12-24T07:12:30.127Z file screenshots\design\2995-59254.p2.png
+2026-12-24T07:12:30.129Z file screenshots\design\2995-59254.p2.xml
+2026-12-24T07:12:30.131Z file screenshots\design\2995-59254.p2.viewdump.json
+2026-12-24T07:12:30.131Z file screenshots\design\2995-59254.p2.views.json
+2026-12-24T07:12:38.726Z file screenshots\design\2995-59254.p3.png
+2026-12-24T07:12:38.726Z file screenshots\design\2995-59254.p3.xml
+2026-12-24T07:12:38.742Z file screenshots\design\2995-59254.p3.viewdump.json
+2026-12-24T07:12:38.742Z file screenshots\design\2995-59254.p3.views.json
+2026-12-24T07:12:39.186Z file screenshots\look\g21.jpg
+2026-12-24T07:12:59.913Z file screenshots\50.png
+2026-12-24T07:13:20.928Z file screenshots\51.png
+2026-12-24T07:13:21.435Z file screenshots\look\g22.jpg
+2026-12-24T07:13:31.170Z file screenshots\52.png
+2026-12-24T07:13:40.367Z file screenshots\53.png
+2026-12-24T07:13:40.837Z file screenshots\look\g23.jpg
+2026-12-24T07:13:50.873Z file screenshots\54.png
+2026-12-24T07:13:56.697Z file screenshots\design\2914-61760.png
+2026-12-24T07:13:56.697Z file screenshots\design\2914-61760.xml
+2026-12-24T07:13:56.711Z file screenshots\design\2914-61760.viewdump.json
+2026-12-24T07:13:56.713Z file screenshots\design\2914-61760.views.json
+2026-12-24T07:13:57.926Z file screenshots\55.png
+2026-12-24T07:13:58.356Z file screenshots\look\g24.jpg
+2026-12-24T07:14:09.025Z file screenshots\56.png
+2026-12-24T07:14:14.266Z file screenshots\design\2914-61249.png
+2026-12-24T07:14:14.266Z file screenshots\design\2914-61249.xml
+2026-12-24T07:14:14.288Z file screenshots\design\2914-61249.viewdump.json
+2026-12-24T07:14:14.288Z file screenshots\design\2914-61249.views.json
+2026-12-24T07:14:30.623Z file screenshots\57.png
+2026-12-24T07:14:31.100Z file screenshots\look\g25.jpg
+2026-12-24T07:14:50.099Z file screenshots\design\2907-21315.png
+2026-12-24T07:14:50.099Z file screenshots\design\2907-21315.viewdump.json
+2026-12-24T07:14:50.099Z file screenshots\design\2907-21315.views.json
+2026-12-24T07:14:50.099Z file screenshots\design\2907-21315.xml
+2026-12-24T07:18:08.066Z file screenshots\design\2897-14834-sheet.png
+2026-12-24T07:18:08.209Z file screenshots\design\2885-55441-sheet.png
+2026-12-24T07:18:08.356Z file screenshots\design\2907-21011-sheet.png
+2026-12-24T07:18:08.494Z file screenshots\design\2897-14458-sheet.png
+2026-12-24T07:18:08.656Z file screenshots\design\2907-21315-sheet.png
+2026-12-24T07:18:08.817Z file screenshots\design\2907-21520-sheet.png
+2026-12-24T07:18:08.970Z file screenshots\design\2907-21924-sheet.png
+2026-12-24T07:18:09.113Z file screenshots\design\2907-22152-sheet.png
+2026-12-24T07:18:09.272Z file screenshots\design\2907-22385-sheet.png
+2026-12-24T07:18:09.422Z file screenshots\design\2907-22598-sheet.png
+2026-12-24T07:18:09.571Z file screenshots\design\2907-22842-sheet.png
+2026-12-24T07:18:09.684Z file screenshots\design\2914-24883-sheet.png
+2026-12-24T07:18:09.796Z file screenshots\design\2914-59524-sheet.png
+2026-12-24T07:18:09.855Z file screenshots\design\2979-52282-sheet.png
+2026-12-24T07:18:09.928Z file screenshots\design\2985-54723-sheet.png
+2026-12-24T07:18:09.983Z file screenshots\design\2995-59619-sheet.png
+2026-12-24T07:18:10.064Z file screenshots\design\3007-20054-sheet.png
+2026-12-24T07:18:10.191Z file screenshots\design\2899-15649-sheet.png
+2026-12-24T07:18:10.303Z file screenshots\design\2900-16692-sheet.png
+2026-12-24T07:18:10.423Z file screenshots\design\2907-19769-sheet.png
+2026-12-24T07:18:10.542Z file screenshots\design\2914-59668-sheet.png
+2026-12-24T07:18:10.639Z file screenshots\design\2914-60370-sheet.png
+2026-12-24T07:18:10.767Z file screenshots\design\2914-60608-sheet.png
+2026-12-24T07:18:10.891Z file screenshots\design\2914-60881-sheet.png
+2026-12-24T07:18:11.019Z file screenshots\design\2914-60030-sheet.png
+2026-12-24T07:18:11.082Z file screenshots\design\2995-61024-sheet.png
+2026-12-24T07:18:11.194Z file screenshots\design\2914-25001-sheet.png
+2026-12-24T07:18:11.337Z file screenshots\design\2914-25221-sheet.png
+2026-12-24T07:18:11.464Z file screenshots\design\2914-27666-sheet.png
+2026-12-24T07:18:11.591Z file screenshots\design\2914-28004-sheet.png
+2026-12-24T07:18:11.745Z file screenshots\design\2914-58943-sheet.png
+2026-12-24T07:18:11.893Z file screenshots\design\2914-59217-sheet.png
+2026-12-24T07:18:12.037Z file screenshots\design\2914-25649-sheet.png
+2026-12-24T07:18:12.100Z file screenshots\design\2995-60694-sheet.png
+2026-12-24T07:18:12.149Z file screenshots\design\3000-10289-sheet.png
+2026-12-24T07:18:12.294Z file screenshots\design\2971-7169-sheet.png
+2026-12-24T07:18:12.450Z file screenshots\design\2971-8176-sheet.png
+2026-12-24T07:18:12.529Z file screenshots\design\2995-59254-sheet.png
+2026-12-24T07:18:12.720Z file screenshots\design\2914-61760-sheet.png
+2026-12-24T07:18:12.926Z file screenshots\design\2914-61249-sheet.png
+2026-12-24T07:18:25.530Z file logs\live-logcat.txt

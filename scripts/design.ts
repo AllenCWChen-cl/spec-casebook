@@ -130,8 +130,10 @@ if (cmd === 'plan') {
   // --as-screen <ids>: frames listed under not_screens that are screens after all (a close-up drawn as its own board,
   // a GROUP): planned as partial screens, no Figma call (2026-11-19)
   const asScreen = arg('as-screen')?.split(',').filter(Boolean);
+  // --route <screen id>=<TC-…>[,…]: the row that reaches a screen the plan found no route for (kept on every rebuild)
+  const route = Object.fromEntries((arg('route') ?? '').split(',').filter(Boolean).map(x => x.split('=')));
   const plan = buildPlan(feature, platform, { ...kept(old), skip: skip ?? old?.skip, skipReason: (also ? old?.skip_reason : reason) ?? old?.skip_reason ?? undefined, reasons,
-    ...(asScreen ? { asScreens: [...new Set([...(old?.as_screens ?? []), ...asScreen])] } : {}) });
+    ...(asScreen ? { asScreens: [...new Set([...(old?.as_screens ?? []), ...asScreen])] } : {}), routes: { ...(old?.routes ?? {}), ...route } });
   console.log(`${shown(join(table, 'design', 'plan.json'))}: ${summary(plan)}`);
   if (gapLine(plan.source_gaps)) console.log(`  SOURCE READ NOT COMPLETE: ${gapLine(plan.source_gaps)}`);
   for (const e of plan.screens.filter((e: any) => e.status === 'no-route').slice(0, 15)) console.log(`  no route: ${e.id} ${e.name} (${e.board_name}) — ${e.why}`);
@@ -1112,7 +1114,7 @@ function scope() {
       n++;
     }
     const plan = buildPlan(feature, pl, { skip: [...skip], skipReason: old.skip_reason ?? undefined, reasons,
-      review: reviewed ? { at: day, by: 'user', ids: old.screens.map((s: any) => s.id) } : old.scope_review, included: [...included], asScreens: old.as_screens });
+      review: reviewed ? { at: day, by: 'user', ids: old.screens.map((s: any) => s.id) } : old.scope_review, included: [...included], asScreens: old.as_screens, routes: old.routes });
     console.log(`${pl}: ${n} change(s)${reviewed ? ', scope marked reviewed' : ''}; ${summary(plan)}`);
   }
 }

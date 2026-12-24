@@ -1,0 +1,1846 @@
+{
+  "built_at": "2026-12-24T07:14:51.383Z",
+  "spec_set": "2026-12-22",
+  "file": {
+    "fileKey": "800JBuZzygF16uBSMQB9wQ",
+    "page": "2842:10768",
+    "url": "https://www.figma.com/design/800JBuZzygF16uBSMQB9wQ/AI-Music-Generator?node-id=3007-20053",
+    "account": "qa-dm@cyberlink.com"
+  },
+  "phases": "drafts\\20261222-104217\\phases.json",
+  "skip": [
+    "2897:15190",
+    "2971:9265"
+  ],
+  "skip_reason": null,
+  "skip_reasons": {
+    "2897:15190": "Not shown on 17.1.0 (2612232): the first entry after a fresh install opens the generator page directly, from AI Magic and from the Music library (as TC-001 in R1)",
+    "2971:9265": "Cannot be brought about: a refused song opens An Error Has Occurred instead of Try Different Content (TC-163, R1), and RD's refused fixtures are not provided"
+  },
+  "scope_review": {
+    "at": "2026-12-24",
+    "by": "user",
+    "ids": [
+      "2897:14834",
+      "2897:15190",
+      "2907:21011",
+      "2885:55441",
+      "2897:14458",
+      "2907:21315",
+      "2907:22152",
+      "2907:22385",
+      "2907:22598",
+      "2907:21520",
+      "2907:21924",
+      "2907:22842",
+      "2899:15649",
+      "2900:16692",
+      "2907:19769",
+      "2971:8176",
+      "2971:9265",
+      "2914:25649",
+      "2914:60370",
+      "2914:60608",
+      "2914:28004",
+      "2914:60881",
+      "2914:58943",
+      "2914:59217",
+      "2914:27666",
+      "2971:7169",
+      "2914:25221",
+      "2914:59524",
+      "2914:25001",
+      "2914:59668",
+      "2914:60030",
+      "2995:61024",
+      "2979:52282",
+      "2985:54723",
+      "3007:20054",
+      "2995:60694",
+      "2995:59254",
+      "3000:10289",
+      "2914:61760",
+      "2914:61249",
+      "2914:24883",
+      "2995:59619"
+    ]
+  },
+  "scope_included": [],
+  "source_gaps": {
+    "unread": [],
+    "incomplete": [],
+    "listed": [
+      {
+        "id": "2842:10769",
+        "name": "PM Spec Link"
+      }
+    ],
+    "page_listed": true
+  },
+  "not_screens": [],
+  "as_screens": [],
+  "routes": {
+    "2979:52282": "TC-169",
+    "2985:54723": "TC-169",
+    "3007:20054": "TC-173",
+    "2995:59619": "TC-178",
+    "2995:60694": "TC-179",
+    "3000:10289": "TC-181",
+    "2995:59254": "TC-180"
+  },
+  "spec_agent_v2": true,
+  "counts": {
+    "screens": 42,
+    "routed": 40,
+    "figma_paths": 0,
+    "gaps": 0,
+    "no_route": 0,
+    "excluded": 2
+  },
+  "by_case": {
+    "TC-001": [
+      "2897:14834"
+    ],
+    "TC-011": [
+      "2907:21011",
+      "2885:55441",
+      "2897:14458"
+    ],
+    "TC-015": [
+      "2907:21315",
+      "2907:22152",
+      "2907:22385",
+      "2907:22598"
+    ],
+    "TC-017": [
+      "2907:21520"
+    ],
+    "TC-032": [
+      "2907:21924"
+    ],
+    "TC-042": [
+      "2907:22842"
+    ],
+    "TC-049": [
+      "2899:15649",
+      "2900:16692"
+    ],
+    "TC-051": [
+      "2907:19769"
+    ],
+    "TC-161": [
+      "2971:8176"
+    ],
+    "TC-123": [
+      "2914:25649"
+    ],
+    "TC-127": [
+      "2914:60370",
+      "2914:60608",
+      "2914:28004",
+      "2914:60881",
+      "2914:58943",
+      "2914:59217"
+    ],
+    "TC-129": [
+      "2914:27666"
+    ],
+    "TC-156": [
+      "2971:7169",
+      "2914:25221"
+    ],
+    "TC-138": [
+      "2914:59524"
+    ],
+    "TC-139": [
+      "2914:25001",
+      "2914:59668",
+      "2914:60030"
+    ],
+    "TC-145": [
+      "2995:61024"
+    ],
+    "TC-169": [
+      "2979:52282",
+      "2985:54723"
+    ],
+    "TC-173": [
+      "3007:20054"
+    ],
+    "TC-179": [
+      "2995:60694"
+    ],
+    "TC-180": [
+      "2995:59254"
+    ],
+    "TC-181": [
+      "3000:10289"
+    ],
+    "TC-211": [
+      "2914:61760"
+    ],
+    "TC-212": [
+      "2914:61249"
+    ],
+    "TC-120": [
+      "2914:24883"
+    ],
+    "TC-178": [
+      "2995:59619"
+    ]
+  },
+  "screens": [
+    {
+      "id": "2897:14834",
+      "name": "Launcher_AI Magic",
+      "board": "2897:14681",
+      "board_name": "main flow",
+      "abs": [
+        -347,
+        310,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        -52,
+        4068,
+        1512
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-main-flow.png",
+      "inventory_screen": "2897:14834",
+      "status": "routed",
+      "route": {
+        "case": "TC-001",
+        "how": "on",
+        "via": "K-1d62d4",
+        "fit": "high",
+        "edge": "AI Magic",
+        "segment": "R1-a",
+        "section": "Entry and demo page",
+        "precondition": "1. PowerDirector signed in on the test account, Stage server, app language English\n2. AI Music Generator demo page not turned off on this phone (fresh app data)\n3. Launcher open",
+        "action": "1. Tap the 「AI Magic」 tab\n2. Find the card 「AI Music Generator」 under 「AI Creation」\n3. Tap the card",
+        "result": "Fail",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "2907:21011",
+      "name": "AI Music Generator",
+      "board": "2907:19955",
+      "board_name": "AI Music Generator",
+      "abs": [
+        -347,
+        2057,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        1675,
+        4068,
+        1512
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-generator.png",
+      "inventory_screen": "2907:21011",
+      "status": "routed",
+      "route": {
+        "case": "TC-011",
+        "how": "on",
+        "via": "K-d3241e",
+        "fit": "high",
+        "edge": "Describe the music, Instrumentation, moo",
+        "segment": "R1-a",
+        "section": "Description",
+        "precondition": "AI Music Generator page open from the AI Magic tab with an empty form",
+        "action": "1. Tap the text box\n2. Type 「Warm piano」\n3. Close the keyboard with the keyboard’s hide key\n4. Tap the text box and tap an empty area of the page",
+        "result": "Fail",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-008",
+        "TC-009",
+        "TC-012",
+        "TC-017"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2885:55441",
+      "name": "AI Music Generator",
+      "board": "2897:14681",
+      "board_name": "main flow",
+      "abs": [
+        603,
+        310,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        -52,
+        4068,
+        1512
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-main-flow.png",
+      "inventory_screen": "2885:55441",
+      "status": "routed",
+      "route": {
+        "case": "TC-011",
+        "how": "on",
+        "via": "K-d3241e",
+        "fit": "high",
+        "edge": "Describe the music, Instrumentation, moo",
+        "segment": "R1-a",
+        "section": "Description",
+        "precondition": "AI Music Generator page open from the AI Magic tab with an empty form",
+        "action": "1. Tap the text box\n2. Type 「Warm piano」\n3. Close the keyboard with the keyboard’s hide key\n4. Tap the text box and tap an empty area of the page",
+        "result": "Fail",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-005",
+        "TC-008",
+        "TC-009",
+        "TC-012"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2897:14458",
+      "name": "AI Music Generator",
+      "board": "2897:14681",
+      "board_name": "main flow",
+      "abs": [
+        1078,
+        310,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        -52,
+        4068,
+        1512
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-main-flow.png",
+      "inventory_screen": "2897:14458",
+      "status": "routed",
+      "route": {
+        "case": "TC-011",
+        "how": "arrow",
+        "via": "2907-19950",
+        "fit": "high",
+        "edge": "ds-main-flow: ? → AI Music Generator",
+        "segment": "R1-a",
+        "section": "Description",
+        "precondition": "AI Music Generator page open from the AI Magic tab with an empty form",
+        "action": "1. Tap the text box\n2. Type 「Warm piano」\n3. Close the keyboard with the keyboard’s hide key\n4. Tap the text box and tap an empty area of the page",
+        "result": "Fail",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-015",
+        "TC-008",
+        "TC-009",
+        "TC-012"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2907:21315",
+      "name": "AI Music Generator",
+      "board": "2907:19955",
+      "board_name": "AI Music Generator",
+      "abs": [
+        128,
+        2057,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        1675,
+        4068,
+        1512
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-generator.png",
+      "inventory_screen": "2907:21315",
+      "status": "routed",
+      "route": {
+        "case": "TC-015",
+        "how": "on",
+        "via": "K-5991b4",
+        "fit": "high",
+        "edge": "round/ic_expand_text",
+        "segment": "R1-a",
+        "section": "Description",
+        "precondition": "1. AI Music Generator page open from the AI Magic tab\n2. A description of about 285 characters typed, longer than the box",
+        "action": "1. Look at the text box\n2. Tap the expand icon\n3. Edit the text in the larger view\n4. Close the larger view",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-011",
+        "TC-008",
+        "TC-009",
+        "TC-012"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2907:22152",
+      "name": "AI Music Generator",
+      "board": "2907:19955",
+      "board_name": "AI Music Generator",
+      "abs": [
+        1553,
+        2057,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        1675,
+        4068,
+        1512
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-generator.png",
+      "inventory_screen": "2907:22152",
+      "status": "routed",
+      "route": {
+        "case": "TC-015",
+        "how": "on",
+        "via": "K-90f9d2",
+        "fit": "mid",
+        "edge": "Blend musical elements from different cu",
+        "segment": "R1-a",
+        "section": "Description",
+        "precondition": "1. AI Music Generator page open from the AI Magic tab\n2. A description of about 285 characters typed, longer than the box",
+        "action": "1. Look at the text box\n2. Tap the expand icon\n3. Edit the text in the larger view\n4. Close the larger view",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-040",
+        "TC-041",
+        "TC-042",
+        "TC-162"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2907:22385",
+      "name": "AI Music Generator",
+      "board": "2907:19955",
+      "board_name": "AI Music Generator",
+      "abs": [
+        2028,
+        2057,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        1675,
+        4068,
+        1512
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-generator.png",
+      "inventory_screen": "2907:22385",
+      "status": "routed",
+      "route": {
+        "case": "TC-015",
+        "how": "on",
+        "via": "K-90f9d2",
+        "fit": "mid",
+        "edge": "Blend musical elements from different cu",
+        "segment": "R1-a",
+        "section": "Description",
+        "precondition": "1. AI Music Generator page open from the AI Magic tab\n2. A description of about 285 characters typed, longer than the box",
+        "action": "1. Look at the text box\n2. Tap the expand icon\n3. Edit the text in the larger view\n4. Close the larger view",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-040",
+        "TC-041",
+        "TC-042",
+        "TC-162"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2907:22598",
+      "name": "AI Music Generator",
+      "board": "2907:19955",
+      "board_name": "AI Music Generator",
+      "abs": [
+        2503,
+        2057,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        1675,
+        4068,
+        1512
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-generator.png",
+      "inventory_screen": "2907:22598",
+      "status": "routed",
+      "route": {
+        "case": "TC-015",
+        "how": "on",
+        "via": "K-90f9d2",
+        "fit": "mid",
+        "edge": "Blend musical elements from different cu",
+        "segment": "R1-a",
+        "section": "Description",
+        "precondition": "1. AI Music Generator page open from the AI Magic tab\n2. A description of about 285 characters typed, longer than the box",
+        "action": "1. Look at the text box\n2. Tap the expand icon\n3. Edit the text in the larger view\n4. Close the larger view",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-040",
+        "TC-041",
+        "TC-042",
+        "TC-162"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2907:21520",
+      "name": "AI Music Generator",
+      "board": "2907:19955",
+      "board_name": "AI Music Generator",
+      "abs": [
+        603,
+        2057,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        1675,
+        4068,
+        1512
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-generator.png",
+      "inventory_screen": "2907:21520",
+      "status": "routed",
+      "route": {
+        "case": "TC-017",
+        "how": "on",
+        "via": "K-d0d9e7",
+        "fit": "high",
+        "edge": "round/ic_chevron_up",
+        "segment": "R1-a",
+        "section": "Tags",
+        "precondition": "AI Music Generator page open from the AI Magic tab with an empty form",
+        "action": "1. Tap the chip 「Genre」\n2. Scroll the tag box to its end\n3. Tap the chip 「Genre」 again",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-020",
+        "TC-021",
+        "TC-015",
+        "TC-011"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2907:21924",
+      "name": "AI Music Generator",
+      "board": "2907:19955",
+      "board_name": "AI Music Generator",
+      "abs": [
+        1078,
+        2057,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        1675,
+        4068,
+        1512
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-generator.png",
+      "inventory_screen": "2907:21924",
+      "status": "routed",
+      "route": {
+        "case": "TC-032",
+        "how": "on",
+        "via": "C-902345",
+        "fit": "high",
+        "edge": "round/ic_xmark",
+        "segment": "R1-b",
+        "section": "Reference images",
+        "precondition": "1. AI Music Generator page open from the AI Magic tab\n2. Four reference images added",
+        "action": "1. Look at the reference image area\n2. Swipe the thumbnails left\n3. Tap ✕ on the second thumbnail",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-015",
+        "TC-011",
+        "TC-008",
+        "TC-009"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2907:22842",
+      "name": "AI Music Generator",
+      "board": "2907:19955",
+      "board_name": "AI Music Generator",
+      "abs": [
+        2978,
+        2057,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        1675,
+        4068,
+        1512
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-generator.png",
+      "inventory_screen": "2907:22842",
+      "status": "routed",
+      "route": {
+        "case": "TC-042",
+        "how": "quoted",
+        "via": "2907:22842",
+        "fit": "high",
+        "edge": "the ai aims to match your selection, but results may vary based on your prompt and music settings.",
+        "segment": "R1-b",
+        "section": "Vocal",
+        "precondition": "1. AI Music Generator page open from the AI Magic tab\n2. 「Vocal」 on",
+        "action": "1. Tap ⓘ next to 「Vocal Gender」\n2. Tap elsewhere on the page\n3. Tap ⓘ next to 「Language」\n4. Tap elsewhere on the page",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-015",
+        "TC-040",
+        "TC-041",
+        "TC-162"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2899:15649",
+      "name": "AI Music Generator",
+      "board": "2897:14681",
+      "board_name": "main flow",
+      "abs": [
+        1553,
+        310,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        -52,
+        4068,
+        1512
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-main-flow.png",
+      "inventory_screen": "2899:15649",
+      "status": "routed",
+      "route": {
+        "case": "TC-049",
+        "how": "on",
+        "via": "K-428bb1",
+        "fit": "high",
+        "edge": "Go to My AI Music",
+        "segment": "R1-c",
+        "section": "Generate",
+        "precondition": "1. AI Music Generator page open from the AI Magic tab with an empty form\n2. Description 「A short instrumental acoustic guitar piece, warm and relaxing.」 typed\n3. 「Vocal」 off, length 01:30, 2 songs\n4. Enough credits on the account for the songs of this row",
+        "action": "1. Read the balance on the credit pill\n2. Tap 「Generate Song」\n3. Watch the dialog until the percentage changes\n4. Tap 「Go to My AI Music」",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-015",
+        "TC-011",
+        "TC-008",
+        "TC-009"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2900:16692",
+      "name": "Recent Task",
+      "board": "2897:14681",
+      "board_name": "main flow",
+      "abs": [
+        2028,
+        306,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        -52,
+        4068,
+        1512
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-main-flow.png",
+      "inventory_screen": "2900:16692",
+      "status": "routed",
+      "route": {
+        "case": "TC-049",
+        "how": "arrow",
+        "via": "2907-19952",
+        "fit": "high",
+        "edge": "ds-main-flow: AI Music Generator · 「Go to My AI Music」 → Recent Task",
+        "segment": "R1-c",
+        "section": "Generate",
+        "precondition": "1. AI Music Generator page open from the AI Magic tab with an empty form\n2. Description 「A short instrumental acoustic guitar piece, warm and relaxing.」 typed\n3. 「Vocal」 off, length 01:30, 2 songs\n4. Enough credits on the account for the songs of this row",
+        "action": "1. Read the balance on the credit pill\n2. Tap 「Generate Song」\n3. Watch the dialog until the percentage changes\n4. Tap 「Go to My AI Music」",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-139",
+        "TC-009",
+        "TC-122",
+        "TC-123"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2907:19769",
+      "name": "Recent Task",
+      "board": "2897:14681",
+      "board_name": "main flow",
+      "abs": [
+        2503,
+        310,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        -52,
+        4068,
+        1512
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-main-flow.png",
+      "inventory_screen": "2907:19769",
+      "status": "routed",
+      "route": {
+        "case": "TC-051",
+        "how": "arrow",
+        "via": "2907-19954",
+        "fit": "high",
+        "edge": "ds-main-flow: Recent Task (automatic) → Recent Task",
+        "segment": "R1-c",
+        "section": "Generate",
+        "precondition": "The task of TC-049",
+        "action": "1. Wait on the page until it finishes\n2. Look at the group\n3. Read Mine › Credits › Details",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-156",
+        "TC-139",
+        "TC-009",
+        "TC-122"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2971:8176",
+      "name": "Recent Task",
+      "board": "2971:6602",
+      "board_name": "Error",
+      "abs": [
+        1452,
+        6585,
+        375,
+        812
+      ],
+      "board_box": [
+        816,
+        6207,
+        2756,
+        1568
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-error.png",
+      "inventory_screen": "2971:8176",
+      "status": "routed",
+      "route": {
+        "case": "TC-161",
+        "how": "on",
+        "via": "K-e544c1",
+        "fit": "high",
+        "edge": "round/ic_caution",
+        "segment": "R1-f",
+        "section": "Failed generation",
+        "precondition": "1. AI Music Generator page open from the AI Magic tab with an empty form\n2. A test description that the content check refuses (fixture from RD)\n3. 2 songs\n4. Enough credits on the account for the songs of this row",
+        "action": "1. Read the balance\n2. Tap 「Generate Song」\n3. Open My AI Music and wait\n4. Tap 「View Details」\n5. Tap 「OK」\n6. Read Mine › Credits › Details",
+        "result": "Blocked",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-042",
+        "TC-162",
+        "TC-156",
+        "TC-139"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2914:25649",
+      "name": "Recent Task",
+      "board": "2914:23123",
+      "board_name": "Recent task",
+      "abs": [
+        1078,
+        3832,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        3402,
+        4068,
+        2590
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-recent-task.png",
+      "inventory_screen": "2914:25649",
+      "status": "routed",
+      "route": {
+        "case": "TC-123",
+        "how": "on",
+        "via": "K-71dea2",
+        "fit": "high",
+        "edge": "round/ic_pause",
+        "segment": "R1-g",
+        "section": "My AI Music",
+        "precondition": "1. My AI Music › Generated open with at least two finished tasks of two songs each\n2. Media volume on",
+        "action": "1. Tap play on the first song\n2. Drag the waveform to the left\n3. Tap pause\n4. Tap play again\n5. Tap play on another song",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-156",
+        "TC-139",
+        "TC-009",
+        "TC-122"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2914:60370",
+      "name": "Recent Task",
+      "board": "2914:23123",
+      "board_name": "Recent task",
+      "abs": [
+        1078,
+        4920,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        3402,
+        4068,
+        2590
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-recent-task.png",
+      "inventory_screen": "2914:60370",
+      "status": "routed",
+      "route": {
+        "case": "TC-127",
+        "how": "on",
+        "via": "K-631bce",
+        "fit": "mid",
+        "edge": "round/ic_share",
+        "segment": "R1-g",
+        "section": "My AI Music",
+        "precondition": "My AI Music › Generated open with at least two finished tasks of two songs each",
+        "action": "1. Tap ⋮ › 「Share」\n2. Look at the share sheet\n3. Share the song to the phone’s Files app and play it",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-142",
+        "TC-151",
+        "TC-148",
+        "TC-009"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2914:60608",
+      "name": "Recent Task",
+      "board": "2914:23123",
+      "board_name": "Recent task",
+      "abs": [
+        1553,
+        4920,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        3402,
+        4068,
+        2590
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-recent-task.png",
+      "inventory_screen": "2914:60608",
+      "status": "routed",
+      "route": {
+        "case": "TC-127",
+        "how": "on",
+        "via": "K-631bce",
+        "fit": "mid",
+        "edge": "round/ic_share",
+        "segment": "R1-g",
+        "section": "My AI Music",
+        "precondition": "My AI Music › Generated open with at least two finished tasks of two songs each",
+        "action": "1. Tap ⋮ › 「Share」\n2. Look at the share sheet\n3. Share the song to the phone’s Files app and play it",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-142",
+        "TC-151",
+        "TC-148",
+        "TC-009"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2914:28004",
+      "name": "Recent Task",
+      "board": "2914:23123",
+      "board_name": "Recent task",
+      "abs": [
+        2028,
+        3832,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        3402,
+        4068,
+        2590
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-recent-task.png",
+      "inventory_screen": "2914:28004",
+      "status": "routed",
+      "route": {
+        "case": "TC-127",
+        "how": "on",
+        "via": "K-631bce",
+        "fit": "mid",
+        "edge": "round/ic_share",
+        "segment": "R1-g",
+        "section": "My AI Music",
+        "precondition": "My AI Music › Generated open with at least two finished tasks of two songs each",
+        "action": "1. Tap ⋮ › 「Share」\n2. Look at the share sheet\n3. Share the song to the phone’s Files app and play it",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-151",
+        "TC-148",
+        "TC-009",
+        "TC-012"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2914:60881",
+      "name": "Recent Task",
+      "board": "2914:23123",
+      "board_name": "Recent task",
+      "abs": [
+        2028,
+        4920,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        3402,
+        4068,
+        2590
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-recent-task.png",
+      "inventory_screen": "2914:60881",
+      "status": "routed",
+      "route": {
+        "case": "TC-127",
+        "how": "on",
+        "via": "K-631bce",
+        "fit": "mid",
+        "edge": "round/ic_share",
+        "segment": "R1-g",
+        "section": "My AI Music",
+        "precondition": "My AI Music › Generated open with at least two finished tasks of two songs each",
+        "action": "1. Tap ⋮ › 「Share」\n2. Look at the share sheet\n3. Share the song to the phone’s Files app and play it",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-142",
+        "TC-151",
+        "TC-148",
+        "TC-009"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2914:58943",
+      "name": "Recent Task",
+      "board": "2914:23123",
+      "board_name": "Recent task",
+      "abs": [
+        2503,
+        3832,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        3402,
+        4068,
+        2590
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-recent-task.png",
+      "inventory_screen": "2914:58943",
+      "status": "routed",
+      "route": {
+        "case": "TC-127",
+        "how": "on",
+        "via": "K-631bce",
+        "fit": "mid",
+        "edge": "round/ic_share",
+        "segment": "R1-g",
+        "section": "My AI Music",
+        "precondition": "My AI Music › Generated open with at least two finished tasks of two songs each",
+        "action": "1. Tap ⋮ › 「Share」\n2. Look at the share sheet\n3. Share the song to the phone’s Files app and play it",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-151",
+        "TC-148",
+        "TC-009",
+        "TC-012"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2914:59217",
+      "name": "Recent Task",
+      "board": "2914:23123",
+      "board_name": "Recent task",
+      "abs": [
+        2978,
+        3832,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        3402,
+        4068,
+        2590
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-recent-task.png",
+      "inventory_screen": "2914:59217",
+      "status": "routed",
+      "route": {
+        "case": "TC-127",
+        "how": "on",
+        "via": "K-631bce",
+        "fit": "mid",
+        "edge": "round/ic_share",
+        "segment": "R1-g",
+        "section": "My AI Music",
+        "precondition": "My AI Music › Generated open with at least two finished tasks of two songs each",
+        "action": "1. Tap ⋮ › 「Share」\n2. Look at the share sheet\n3. Share the song to the phone’s Files app and play it",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-151",
+        "TC-148",
+        "TC-009",
+        "TC-012"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2914:27666",
+      "name": "Recent Task",
+      "board": "2914:23123",
+      "board_name": "Recent task",
+      "abs": [
+        1553,
+        3832,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        3402,
+        4068,
+        2590
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-recent-task.png",
+      "inventory_screen": "2914:27666",
+      "status": "routed",
+      "route": {
+        "case": "TC-129",
+        "how": "on",
+        "via": "K-c95af7",
+        "fit": "high",
+        "edge": "round/ic_edit_square",
+        "segment": "R1-g",
+        "section": "My AI Music",
+        "precondition": "My AI Music › Generated open with at least two finished tasks of two songs each",
+        "action": "1. Tap ⋮ › 「Rename」\n2. Replace the name by 「Project 01」\n3. Close the keyboard\n4. Tap 「OK」\n5. Leave My AI Music and open it again",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-134",
+        "TC-156",
+        "TC-139",
+        "TC-009"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2971:7169",
+      "name": "Recent Task",
+      "board": "2971:6602",
+      "board_name": "Error",
+      "abs": [
+        977,
+        6585,
+        375,
+        812
+      ],
+      "board_box": [
+        816,
+        6207,
+        2756,
+        1568
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-error.png",
+      "inventory_screen": "2971:7169",
+      "status": "routed",
+      "route": {
+        "case": "TC-156",
+        "how": "on",
+        "via": "K-6c9ea4",
+        "fit": "mid",
+        "edge": "round/ic_copy",
+        "segment": "R1-g",
+        "section": "Copy & Generate",
+        "precondition": "1. A finished task made with a description and the tag 「Jazz」, 「Vocal」 on, Male, Japanese, length 01:00, 3 songs\n2. My AI Music › Generated open",
+        "action": "Tap 「Copy & Generate」 of that task",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-139",
+        "TC-009",
+        "TC-122",
+        "TC-123"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2914:25221",
+      "name": "Recent Task",
+      "board": "2914:23123",
+      "board_name": "Recent task",
+      "abs": [
+        603,
+        3832,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        3402,
+        4068,
+        2590
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-recent-task.png",
+      "inventory_screen": "2914:25221",
+      "status": "routed",
+      "route": {
+        "case": "TC-156",
+        "how": "on",
+        "via": "K-6c9ea4",
+        "fit": "mid",
+        "edge": "round/ic_copy",
+        "segment": "R1-g",
+        "section": "Copy & Generate",
+        "precondition": "1. A finished task made with a description and the tag 「Jazz」, 「Vocal」 on, Male, Japanese, length 01:00, 3 songs\n2. My AI Music › Generated open",
+        "action": "Tap 「Copy & Generate」 of that task",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-139",
+        "TC-009",
+        "TC-122",
+        "TC-123"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2914:59524",
+      "name": "Recent Task",
+      "board": "2914:23123",
+      "board_name": "Recent task",
+      "abs": [
+        -347,
+        4920,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        3402,
+        4068,
+        2590
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-recent-task.png",
+      "inventory_screen": "2914:59524",
+      "status": "routed",
+      "route": {
+        "case": "TC-138",
+        "how": "quoted",
+        "via": "2914:59524",
+        "fit": "high",
+        "edge": "no favorite music yet.",
+        "segment": "R1-h",
+        "section": "Favorite and Sort By",
+        "precondition": "1. No song marked as favorite\n2. My AI Music open",
+        "action": "Tap the 「Favorite」 tab",
+        "result": "Fail",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-009",
+        "TC-122",
+        "TC-010",
+        "TC-148"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2914:25001",
+      "name": "Recent Task",
+      "board": "2914:23123",
+      "board_name": "Recent task",
+      "abs": [
+        128,
+        3832,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        3402,
+        4068,
+        2590
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-recent-task.png",
+      "inventory_screen": "2914:25001",
+      "status": "routed",
+      "route": {
+        "case": "TC-139",
+        "how": "on",
+        "via": "K-9be21b",
+        "fit": "mid",
+        "edge": "round/ic_heart_stroke",
+        "segment": "R1-h",
+        "section": "Favorite and Sort By",
+        "precondition": "My AI Music › Generated open with at least two finished tasks of two songs each",
+        "action": "1. Tap the heart of a song on 「Generated」\n2. Tap the 「Favorite」 tab\n3. Tap the red heart of the song\n4. Tap the 「Generated」 tab",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-009",
+        "TC-122",
+        "TC-123",
+        "TC-135"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2914:59668",
+      "name": "Recent Task",
+      "board": "2914:23123",
+      "board_name": "Recent task",
+      "abs": [
+        128,
+        4920,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        3402,
+        4068,
+        2590
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-recent-task.png",
+      "inventory_screen": "2914:59668",
+      "status": "routed",
+      "route": {
+        "case": "TC-139",
+        "how": "on",
+        "via": "K-6fb9e9",
+        "fit": "high",
+        "edge": "round/ic_heart_solid",
+        "segment": "R1-h",
+        "section": "Favorite and Sort By",
+        "precondition": "My AI Music › Generated open with at least two finished tasks of two songs each",
+        "action": "1. Tap the heart of a song on 「Generated」\n2. Tap the 「Favorite」 tab\n3. Tap the red heart of the song\n4. Tap the 「Generated」 tab",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-142",
+        "TC-009",
+        "TC-122",
+        "TC-123"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2914:60030",
+      "name": "Recent Task",
+      "board": "2914:23123",
+      "board_name": "Recent task",
+      "abs": [
+        603,
+        4920,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        3402,
+        4068,
+        2590
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-recent-task.png",
+      "inventory_screen": "2914:60030",
+      "status": "routed",
+      "route": {
+        "case": "TC-139",
+        "how": "on",
+        "via": "K-6fb9e9",
+        "fit": "high",
+        "edge": "round/ic_heart_solid",
+        "segment": "R1-h",
+        "section": "Favorite and Sort By",
+        "precondition": "My AI Music › Generated open with at least two finished tasks of two songs each",
+        "action": "1. Tap the heart of a song on 「Generated」\n2. Tap the 「Favorite」 tab\n3. Tap the red heart of the song\n4. Tap the 「Generated」 tab",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-040",
+        "TC-142",
+        "TC-144",
+        "TC-148"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2995:61024",
+      "name": "AI Music Generator",
+      "board": "2986:55851",
+      "board_name": "Recent Task",
+      "abs": [
+        7598,
+        1708,
+        812,
+        375
+      ],
+      "board_box": [
+        4816,
+        1348,
+        4156,
+        1451
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-land-recent-task.png",
+      "inventory_screen": "3000:9719",
+      "landscape": true,
+      "status": "routed",
+      "route": {
+        "case": "TC-145",
+        "how": "on",
+        "via": "C-5c212a",
+        "fit": "high",
+        "edge": "Newest",
+        "segment": "R1-h",
+        "section": "Favorite and Sort By",
+        "precondition": "1. Favorites renamed 「1. Banana」, 「1. Apple」, 「2. Cherry」, 「10. Date」, 「Mango」, 「apple」, made on different times\n2. 「Favorite」 tab open",
+        "action": "1. Tap the sort icon\n2. Select 「Name (A → Z)」\n3. Tap ✓",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-146",
+        "TC-182",
+        "TC-143",
+        "TC-144"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2979:52282",
+      "name": "AI Music Generator",
+      "board": "2985:54875",
+      "board_name": "AI Music Generator",
+      "abs": [
+        5004,
+        40,
+        812,
+        375
+      ],
+      "board_box": [
+        4816,
+        -320,
+        4156,
+        1440
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-land-generator.png",
+      "inventory_screen": null,
+      "landscape": true,
+      "status": "routed",
+      "route": {
+        "case": "TC-169",
+        "how": "given",
+        "via": "2979:52282",
+        "fit": "high",
+        "edge": "",
+        "segment": "R1-i",
+        "section": "Landscape",
+        "precondition": "1. Phone turned to landscape with auto-rotate on\n2. AI Music Generator page open from the AI Magic tab with an empty form",
+        "action": "1. Look at the page\n2. Scroll to the end",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "2985:54723",
+      "name": "AI Music Generator",
+      "board": "2985:54875",
+      "board_name": "AI Music Generator",
+      "abs": [
+        5866,
+        40,
+        812,
+        630
+      ],
+      "board_box": [
+        4816,
+        -320,
+        4156,
+        1440
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-land-generator.png",
+      "inventory_screen": null,
+      "landscape": true,
+      "status": "routed",
+      "route": {
+        "case": "TC-169",
+        "how": "given",
+        "via": "2985:54723",
+        "fit": "high",
+        "edge": "",
+        "segment": "R1-i",
+        "section": "Landscape",
+        "precondition": "1. Phone turned to landscape with auto-rotate on\n2. AI Music Generator page open from the AI Magic tab with an empty form",
+        "action": "1. Look at the page\n2. Scroll to the end",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "3007:20054",
+      "name": "AI Music Generator",
+      "board": "2985:54875",
+      "board_name": "AI Music Generator",
+      "abs": [
+        6728,
+        40,
+        812,
+        816
+      ],
+      "board_box": [
+        4816,
+        -320,
+        4156,
+        1440
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-land-generator.png",
+      "inventory_screen": null,
+      "landscape": true,
+      "status": "routed",
+      "route": {
+        "case": "TC-173",
+        "how": "given",
+        "via": "3007:20054",
+        "fit": "high",
+        "edge": "",
+        "segment": "R1-i",
+        "section": "Landscape",
+        "precondition": "1. Phone turned to landscape with auto-rotate on\n2. AI Music Generator page open from the AI Magic tab with an empty form",
+        "action": "1. Turn 「Vocal」 on\n2. Open 「Vocal Gender」 and choose 「Male」\n3. Open 「Language」, scroll it to the end and choose the last language\n4. Tap both ⓘ",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "2995:60694",
+      "name": "AI Music Generator",
+      "board": "2986:55851",
+      "board_name": "Recent Task",
+      "abs": [
+        5874,
+        1708,
+        812,
+        375
+      ],
+      "board_box": [
+        4816,
+        1348,
+        4156,
+        1451
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-land-recent-task.png",
+      "inventory_screen": null,
+      "landscape": true,
+      "status": "routed",
+      "route": {
+        "case": "TC-179",
+        "how": "given",
+        "via": "2995:60694",
+        "fit": "high",
+        "edge": "",
+        "segment": "R1-i",
+        "section": "Landscape",
+        "precondition": "1. Phone turned to landscape with auto-rotate on\n2. My AI Music › Generated open with at least two finished tasks of two songs each",
+        "action": "1. Look at the page\n2. Play a song and drag the waveform\n3. Tap ⋮\n4. Close the sheet and scroll to the end",
+        "result": "Fail",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "2995:59254",
+      "name": "AI Music Generator",
+      "board": "2986:55851",
+      "board_name": "Recent Task",
+      "abs": [
+        6736,
+        1708,
+        812,
+        880
+      ],
+      "board_box": [
+        4816,
+        1348,
+        4156,
+        1451
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-land-recent-task.png",
+      "inventory_screen": null,
+      "landscape": true,
+      "status": "routed",
+      "route": {
+        "case": "TC-180",
+        "how": "given",
+        "via": "2995:59254",
+        "fit": "high",
+        "edge": "",
+        "segment": "R1-i",
+        "section": "Landscape",
+        "precondition": "1. Phone turned to landscape with auto-rotate on\n2. My AI Music with a generating, a finished and a failed task",
+        "action": "1. Look at each task\n2. Tap 「View Details」 of the failed one",
+        "result": "Blocked",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "3000:10289",
+      "name": "AI Music Generator",
+      "board": "2986:55851",
+      "board_name": "Recent Task",
+      "abs": [
+        5874,
+        2213,
+        812,
+        375
+      ],
+      "board_box": [
+        4816,
+        1348,
+        4156,
+        1451
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-land-recent-task.png",
+      "inventory_screen": null,
+      "landscape": true,
+      "status": "routed",
+      "route": {
+        "case": "TC-181",
+        "how": "given",
+        "via": "3000:10289",
+        "fit": "high",
+        "edge": "",
+        "segment": "R1-i",
+        "section": "Landscape",
+        "precondition": "1. Phone turned to landscape with auto-rotate on\n2. My AI Music › Generated open with at least two finished tasks of two songs each",
+        "action": "1. Tap 「Manage」 and tick one song\n2. Tap 「Select All」\n3. Tap 「Cancel」",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "2914:61760",
+      "name": "Music library",
+      "board": "2914:61700",
+      "board_name": "Other",
+      "abs": [
+        -347,
+        6567,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        6207,
+        1189,
+        1568
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-other.png",
+      "inventory_screen": "2914:61760",
+      "status": "routed",
+      "route": {
+        "case": "TC-211",
+        "how": "on",
+        "via": "K-6ba57f",
+        "fit": "high",
+        "edge": "Music",
+        "segment": "R1-j",
+        "section": "Entry › Music Library › AI Music Generator",
+        "precondition": "Generator page opened by TC-209",
+        "action": "Tap ‹",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-212",
+        "TC-209",
+        "TC-042",
+        "TC-162"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2914:61249",
+      "name": "Music search",
+      "board": "2914:61700",
+      "board_name": "Other",
+      "abs": [
+        128,
+        6567,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        6207,
+        1189,
+        1568
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-other.png",
+      "inventory_screen": "2914:61249",
+      "status": "routed",
+      "route": {
+        "case": "TC-212",
+        "how": "on",
+        "via": "K-829cb5",
+        "fit": "high",
+        "edge": "Search by keywords",
+        "segment": "R1-j",
+        "section": "Entry › Search Music › AI Music Generator",
+        "precondition": "1. PowerDirector signed in on the test account, Stage server, app language English\n2. The 「Music」 page open from the editor",
+        "action": "1. Tap 「Search by keywords」\n2. Close the keyboard\n3. Tap 「Close」 on the notice\n4. Leave the search and open it again",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-200",
+        "TC-209"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2914:24883",
+      "name": "Recent Task",
+      "board": "2914:23123",
+      "board_name": "Recent task",
+      "abs": [
+        -347,
+        3832,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        3402,
+        4068,
+        2590
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-recent-task.png",
+      "inventory_screen": "2914:24883",
+      "status": "routed",
+      "route": {
+        "case": "TC-120",
+        "how": "on",
+        "via": "K-f7a996",
+        "fit": "high",
+        "edge": "Generate Now",
+        "segment": "R1-k",
+        "section": "My AI Music",
+        "precondition": "An account with no generated music, My AI Music open",
+        "action": "1. Look at the 「Generated」 tab\n2. Tap 「Manage」\n3. Tap 「Generate Now」",
+        "result": "Fail",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [
+        "TC-009",
+        "TC-122",
+        "TC-010",
+        "TC-148"
+      ],
+      "flags": []
+    },
+    {
+      "id": "2995:59619",
+      "name": "AI Music Generator",
+      "board": "2986:55851",
+      "board_name": "Recent Task",
+      "abs": [
+        5012,
+        1708,
+        812,
+        375
+      ],
+      "board_box": [
+        4816,
+        1348,
+        4156,
+        1451
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-land-recent-task.png",
+      "inventory_screen": null,
+      "landscape": true,
+      "status": "routed",
+      "route": {
+        "case": "TC-178",
+        "how": "given",
+        "via": "2995:59619",
+        "fit": "high",
+        "edge": "",
+        "segment": "R1-k",
+        "section": "Landscape",
+        "precondition": "1. Phone turned to landscape with auto-rotate on\n2. An account with no generated music",
+        "action": "1. Open My AI Music\n2. Look at the 「Favorite」 tab\n3. Return to 「Generated」 and tap 「Generate Now」",
+        "result": "Pass",
+        "run": "2026-12-22-r1-full"
+      },
+      "alternatives": [],
+      "flags": []
+    },
+    {
+      "id": "2971:9265",
+      "name": "Recent Task",
+      "board": "2971:6602",
+      "board_name": "Error",
+      "abs": [
+        1927,
+        6583,
+        375,
+        812
+      ],
+      "board_box": [
+        816,
+        6207,
+        2756,
+        1568
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-error.png",
+      "inventory_screen": "2971:9265",
+      "status": "excluded",
+      "why": "Cannot be brought about: a refused song opens An Error Has Occurred instead of Try Different Content (TC-163, R1), and RD's refused fixtures are not provided",
+      "flags": []
+    },
+    {
+      "id": "2897:15190",
+      "name": "Demo page_Straight video",
+      "board": "2897:14681",
+      "board_name": "main flow",
+      "abs": [
+        128,
+        310,
+        375,
+        812
+      ],
+      "board_box": [
+        -496,
+        -52,
+        4068,
+        1512
+      ],
+      "board_png": "specs/2026-12-22/extracted/figma/ds-main-flow.png",
+      "inventory_screen": "2897:15190",
+      "status": "excluded",
+      "why": "Not shown on 17.1.0 (2612232): the first entry after a fresh install opens the generator page directly, from AI Magic and from the Music library (as TC-001 in R1)",
+      "flags": []
+    }
+  ]
+}

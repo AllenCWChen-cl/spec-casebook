@@ -589,19 +589,26 @@ function metadataXml(nodes: any[], parentAt: number[] | null) {
 }
 // phone screens: frames 300–450 wide and at least 600 tall (taller than 1000 = a long page unless it holds phones as
 // wide as itself: a narrower frame inside, such as a 343 pt card in a 375 pt page, is content, not a phone), not inside
-// another screen, and at least half drawn; a board that is itself one phone frame is its own screen
+// another screen, and at least half drawn; a board that is itself one phone frame is its own screen. A phone turned to
+// landscape (2026-12-24) is one too: 640–960 wide and 320–450 tall, and on a board holding such a frame every frame as
+// wide as it, 320 pt or taller (a long page drawn whole); flagged `landscape`
 function findScreens(nodes: any[]) {
   const sized = (n: any) => ['FRAME', 'INSTANCE', 'COMPONENT'].includes(n.type) && n.box[2] >= 300 && n.box[2] <= 450 && n.box[3] >= 600;
   const byId = new Map(nodes.map(n => [n.id, n]));
   const inside = (n: any, a: any) => { for (let q = byId.get(n.parent); q; q = byId.get(q.parent)) if (q === a) return true; return false; };
   const cands = nodes.filter(n => !n.hidden && (n.drawn ?? 1) >= 0.5 && sized(n));
   const phones = cands.filter(n => n.box[3] <= 1000 || !cands.some(c => c !== n && c.box[3] <= 1000 && c.box[2] >= 0.95 * n.box[2] && inside(c, n)));
-  const full = phones.filter(n => !phones.some(p => p !== n && inside(n, p)));
+  const upright = phones.filter(n => !phones.some(p => p !== n && inside(n, p)));
+  const wide = nodes.filter(n => ['FRAME', 'INSTANCE', 'COMPONENT'].includes(n.type) && !n.hidden && (n.drawn ?? 1) >= 0.5
+    && n.box[2] >= 640 && n.box[2] <= 960 && n.box[3] >= 320 && !upright.some(p => inside(n, p) || inside(p, n)));
+  const turned = wide.filter(n => n.box[3] <= 450).map(n => n.box[2]);
+  const flat = wide.filter(n => turned.some(w => Math.abs(n.box[2] - w) <= 0.02 * w)), land = new Set(flat.filter(n => !flat.some(p => p !== n && inside(n, p))));
+  const full = [...upright, ...land];
   // partial screens (video-enhance REQ-030): a state drawn as a close-up of part of a phone, such as the settings panel
   // with a tooltip open (375 × 494), is a screen too: as wide as a phone screen on the board (else 360–430 pt), 300 pt
   // or taller, neither inside nor around a screen nor inside another partial. Narrower frames (a 302 pt lookup table)
   // are notes, not phones; what is left out is listed by the design plan (`not_screens`) for someone to look at.
-  const widths = full.map(n => n.box[2]);
+  const widths = upright.map(n => n.box[2]);
   const phoneWide = (w: number) => widths.length ? widths.some(x => Math.abs(w - x) <= 0.02 * x) : w >= 360 && w <= 430;
   const near = (n: any) => full.some(p => inside(n, p) || inside(p, n));
   const pc = nodes.filter(n => ['FRAME', 'INSTANCE', 'COMPONENT'].includes(n.type) && !n.hidden && (n.drawn ?? 1) >= 0.5 && n.depth > 0
@@ -620,7 +627,7 @@ function findScreens(nodes: any[]) {
     && PANEL.test(n.name) && n.box[2] >= 160 && n.box[2] <= 460 && n.box[3] >= 100 && n.box[3] <= 700 && texted.has(n)
     && !taken.some(p => p === n || inside(n, p) || inside(p, n)));
   const dialogs = dc.filter(n => !dc.some(p => p !== n && inside(n, p)));
-  return [...full.map(n => ({ id: n.id, name: n.name, box: n.box, abs: n.abs })),
+  return [...full.map(n => ({ id: n.id, name: n.name, box: n.box, abs: n.abs, ...(land.has(n) ? { landscape: true } : {}) })),
     ...partial.map(n => ({ id: n.id, name: n.name, box: n.box, abs: n.abs, partial: true })),
     ...dialogs.map(n => ({ id: n.id, name: n.name, box: n.box, abs: n.abs, partial: true, dialog: true, phone_w: phoneW }))];
 }

@@ -204,7 +204,7 @@ export const gapLine = (g: { unread: any[]; incomplete: any[] }) => [
   ...g.incomplete.map(b => `board ${b.id} 「${b.name}」 read incompletely (${b.missing.slice(0, 3).join(', ')})`)].join('; ');
 
 // what a rebuild keeps from the plan before it
-export const kept = (old: any) => ({ skip: old?.skip, skipReason: old?.skip_reason ?? undefined, reasons: old?.skip_reasons, review: old?.scope_review, included: old?.scope_included, asScreens: old?.as_screens });
+export const kept = (old: any) => ({ skip: old?.skip, skipReason: old?.skip_reason ?? undefined, reasons: old?.skip_reasons, review: old?.scope_review, included: old?.scope_included, asScreens: old?.as_screens, routes: old?.routes });
 
 export const summary = (plan: any) => {
   const fits = ['high', 'mid', 'low'].map(f => `${plan.screens.filter((e: any) => e.route?.fit === f).length} ${f}`).join(' / ');
@@ -212,7 +212,7 @@ export const summary = (plan: any) => {
     `${plan.counts.figma_paths ?? 0} by Design arrows only${plan.spec_agent_v2 ? ` (${plan.counts.gaps} gaps in the table)` : ' (no spec agent v2 table)'}, ${plan.counts.no_route} no route, ${plan.counts.excluded} excluded`;
 };
 
-type PlanOpt = { set?: string; skip?: string[]; skipReason?: string; reasons?: Record<string, string>; review?: any; included?: string[]; asScreens?: string[] };
+type PlanOpt = { set?: string; skip?: string[]; skipReason?: string; reasons?: Record<string, string>; review?: any; included?: string[]; asScreens?: string[]; routes?: Record<string, string> };
 export function buildPlan(feature: string, platform: string, opt: PlanOpt = {}): any {
   const specs = join(featureDir(feature), 'specs'), table = tableDir(feature, platform);
   const set = opt.set ?? designSet(feature);
@@ -310,7 +310,7 @@ export function buildPlan(feature: string, platform: string, opt: PlanOpt = {}):
     const png = Object.entries(shots).find(([, v]: any) => v.board === s.board)?.[0];
     const base = { id: s.id, name: s.name, board: s.board, board_name: board?.name ?? s.board, abs: s.abs, board_box: board?.box ?? null,
       board_png: png ? `specs/${set}/extracted/figma/${png}` : null, inventory_screen: ivs?.id ?? null,
-      ...(s.partial ? { partial: true } : {}), ...(s.phone_w ? { phone_w: s.phone_w } : {}), ...(s.dialog ? { dialog: true } : {}), ...(s.promoted ? { promoted: true } : {}) };
+      ...(s.partial ? { partial: true } : {}), ...(s.phone_w ? { phone_w: s.phone_w } : {}), ...(s.landscape ? { landscape: true } : {}), ...(s.dialog ? { dialog: true } : {}), ...(s.promoted ? { promoted: true } : {}) };
     if (skip.has(s.board) || skip.has(s.id)) return { ...base, status: 'excluded', why: reasons[s.id] ?? reasons[s.board] ?? skipReason };
     const ways: { tc: string; how: string; via: string; edge?: string; fit: number }[] = [];
     for (const c of inv.controls.filter((c: any) => c.screens?.includes(sid)))
@@ -323,6 +323,9 @@ export function buildPlan(feature: string, platform: string, opt: PlanOpt = {}):
     // for a frame the inventory does not list (drawn after it was read, or nested in a long page)
     for (const r of rows) if (active.has(r.ID) && new RegExp(`(^|[^\\d:])${s.id}(?![\\d])`).test(`${r.Notes} ${r['Spec Ref']}`))
       ways.push({ tc: r.ID, how: 'cited', via: s.id, fit: 2 });
+    // a row named by hand (`plan --route <screen>=<TC>`, 2026-12-24) for a frame the inventory does not list: it wins
+    const given = opt.routes?.[s.id];
+    if (given && active.has(given)) { ways.length = 0; ways.push({ tc: given, how: 'given', via: s.id, fit: 2 }); }
     if (!ways.some(w => w.fit === 2)) for (const line of ownLines.get(s.id) ?? [])
       for (const r of rows) if (active.has(r.ID) && quotes(r).has(line)) ways.push({ tc: r.ID, how: 'quoted', via: s.id, edge: line, fit: 2 });
     if (!ways.length) {
@@ -352,6 +355,7 @@ export function buildPlan(feature: string, platform: string, opt: PlanOpt = {}):
     scope_review: opt.review ?? null, scope_included: (opt.included ?? []).filter(id => !skip.has(id) && entries.some((e: any) => e.id === id)),
     source_gaps: sourceGaps(feature, set, skip), not_screens: notScreens(out, screens, skip),
     as_screens: (opt.asScreens ?? []).filter(id => screens.some((s: any) => s.id === id && s.promoted)),
+    routes: Object.fromEntries(Object.entries(opt.routes ?? {}).filter(([id, tc]) => active.has(tc) && screens.some((s: any) => s.id === id))),
     spec_agent_v2: hasTable, counts: { screens: entries.length, routed: count('routed'), figma_paths: entries.filter((e: any) => e.route?.how === 'figma').length,
       gaps: entries.filter((e: any) => e.gap).length, no_route: count('no-route'), excluded: count('excluded') }, by_case: byCase, screens: entries };
   writeJson(planPath(feature, platform), plan);

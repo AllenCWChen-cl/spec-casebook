@@ -1,0 +1,33 @@
+{
+ "run": false,
+ "tr": "",
+ "build": "2612232",
+ "trNote": "No TR for build 2612232 is recorded. TR261221-0046, the TR of the last batch, is for 2612211: name the TR before filing.",
+ "lede": "18 cards from the design check on 17.1.0.2612232 (Pixel 10). All are S2 because the Design states the value, although most are small to look at. Look first at ISS-AMG-40 (may share its cause with DRA262612P0269) and at ISS-AMG-38 and 39 (the shared Music page): the ones most open to a drop. The format check still marks ISS-AMG-24 and 30: it wants a log because their steps make a song fail, but they are about a colour and a font weight and the log holds nothing on it.",
+ "why": {
+  "ISS-AMG-40": "Look at this one first: may share its cause with DRA262612P0269, already in code review.",
+  "ISS-AMG-23": "One screen, landscape only; portrait is right.",
+  "ISS-AMG-24": "Same on both failed-task frames.",
+  "ISS-AMG-25": "Seven selecting screens, one shared bar.",
+  "ISS-AMG-26": "Seven selecting screens, one shared bar.",
+  "ISS-AMG-27": "Five screens.",
+  "ISS-AMG-28": "Two screens; share, in the same bar, is right.",
+  "ISS-AMG-29": "Generating and failed tasks, portrait and landscape.",
+  "ISS-AMG-30": "Small; text style only.",
+  "ISS-AMG-31": "The other icons of the same row are right.",
+  "ISS-AMG-32": "Colour only.",
+  "ISS-AMG-33": "Same page as DRA262612P0270, another point.",
+  "ISS-AMG-34": "Four overlays, one dim value.",
+  "ISS-AMG-35": "14 screens; the AI Magic page already has the gradient.",
+  "ISS-AMG-36": "Eight screens; a white knob when on.",
+  "ISS-AMG-37": "Both menus.",
+  "ISS-AMG-38": "Shared Music page: drop it if the board was not meant to restyle the page.",
+  "ISS-AMG-39": "Shared Music page: drop it if the board was not meant to restyle the page."
+ },
+ "related": {
+  "ISS-AMG-40": "DRA262612P0269 (NeedCodeReview): 「Manage」 missing on the empty page; this one is while a task is generating.",
+  "ISS-AMG-33": "DRA262612P0270 (Assigned): wrong picture and missing quotation marks on the same page.",
+  "ISS-AMG-38": "DRA252508-0146 (15.2.1, Chromebook, QA Propose Won't Fix, reason not recorded): Music tab fonts and sizes inconsistent.",
+  "ISS-AMG-39": "DRA252508-0146 (15.2.1, Chromebook, QA Propose Won't Fix, reason not recorded): Music tab fonts and sizes inconsistent."
+ }
+}

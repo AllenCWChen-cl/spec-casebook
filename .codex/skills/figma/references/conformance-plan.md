@@ -37,7 +37,9 @@ every rebuild). For each Design screen of the source read, the route that reache
 - With a spec agent v2 table, a screen only the Design's arrows reach is a **gap**: the table has no row for a screen the
   Design draws. Report it; the analysis fixes it in the reading step or pass that missed it (`preferences/analysis.md` *What the repo
   is for*), never the design check.
-- A screen with none of these is `no-route`: ask the user how it is reached.
+- A screen with none of these is `no-route`: when a row does reach it (a frame the inventory does not list), name it
+  with `plan --route <screen id>=<TC-…>` (2026-12-24, `how: given`, kept on every rebuild); else ask the user how it is
+  reached.
 
 **What counts as a screen (user, 2026-11-19).** A phone frame (300–450 pt wide, 600 pt or taller),
 and a **partial screen**: a close-up of part of a phone (the settings panel with a tooltip open, 375 × 494), as wide
@@ -50,6 +52,8 @@ list is a missed screen, never skipped: `plan --as-screen <ids>`, and when a who
 `findScreens` (figma-source.ts). When `figma-source.ts`
 changes, every feature's `screens.json` is found again from its board files on the next command (no Figma call), and
 screens left without an image get theirs cut from the board images already on disk.
+**Landscape frames (2026-12-24).** A phone turned to landscape (640–960 pt wide, 320–450 pt tall, and long pages as wide
+as it on that board) is a screen flagged `landscape`; a capture taken with the phone turned the other way is refused.
 **Dialogs, groups and lone boards (2026-11-19).** A dialog drawn beside the phones (named like the inventory's panels,
 100 pt or taller, with text; a 270 pt iOS alert) is a partial screen flagged `dialog` with `phone_w`
 (the board's phone width, else 375 pt): the check scales the capture by the phone and places the dialog across and

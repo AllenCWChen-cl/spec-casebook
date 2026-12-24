@@ -1,0 +1,121 @@
+Filing as Creator: ALLENCW_CHEN
+  Creator verified — last filed DRA262612P0278 on 2026-12-24
+  Template 「Generic v17.1」 (23475) = the TR's template
+Format check: PDR-A 17.1.0
+
+13 bug(s) checked — 0 error(s), 0 warning(s)
+Format OK — clear to file.
+
+[AI-Music-Generator-Design-04] created DRA262612P0282
+  DRA262612P0282  sev 3  RD  BugNeedReview  build 2612232  by ALLENCW_CHEN
+[AI-Music-Generator-Design-05] created DRA262612P0283
+[AI-Music-Generator-Design-06] created DRA262612P0284
+[AI-Music-Generator-Design-07] created DRA262612P0285
+[AI-Music-Generator-Design-08] created DRA262612P0286
+[AI-Music-Generator-Design-10] created DRA262612P0287
+[AI-Music-Generator-Design-11] created DRA262612P0288
+[AI-Music-Generator-Design-12] created DRA262612P0289
+[AI-Music-Generator-Design-13] created DRA262612P0290
+[AI-Music-Generator-Design-15] created DRA262612P0291
+[AI-Music-Generator-Design-16] created DRA262612P0292
+[AI-Music-Generator-Design-17] created DRA262612P0293
+[AI-Music-Generator-Design-18] created DRA262612P0294
+
+created 13 · skipped 0 · failed 0
+
+Read-back (Status: OK is not proof — Version has been seen not to persist):
+  DRA262612P0282  sev 3  RD  BugNeedReview  build 2612232  by ALLENCW_CHEN
+  DRA262612P0283  sev 3  RD  BugNeedReview  build 2612232  by ALLENCW_CHEN
+  DRA262612P0284  sev 3  RD  BugNeedReview  build 2612232  by ALLENCW_CHEN
+  DRA262612P0285  sev 3  RD  BugNeedReview  build 2612232  by ALLENCW_CHEN
+  DRA262612P0286  sev 3  RD  BugNeedReview  build 2612232  by ALLENCW_CHEN
+  DRA262612P0287  sev 3  RD  BugNeedReview  build 2612232  by ALLENCW_CHEN
+  DRA262612P0288  sev 3  RD  BugNeedReview  build 2612232  by ALLENCW_CHEN
+  DRA262612P0289  sev 3  RD  BugNeedReview  build 2612232  by ALLENCW_CHEN
+  DRA262612P0290  sev 3  RD  BugNeedReview  build 2612232  by ALLENCW_CHEN
+  DRA262612P0291  sev 3  RD  BugNeedReview  build 2612232  by ALLENCW_CHEN
+  DRA262612P0292  sev 2  RD  BugNeedReview  build 2612232  by ALLENCW_CHEN
+  DRA262612P0293  sev 3  RD  BugNeedReview  build 2612232  by ALLENCW_CHEN
+  DRA262612P0294  sev 3  RD  BugNeedReview  build 2612232  by ALLENCW_CHEN
+
+Template fields the API cannot set (OS Language stays empty; tick 24 Languages only when a ticket is edited on the web form):
+  DRA262612P0282  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0283  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0284  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0285  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0286  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0287  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0288  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0289  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0290  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0291  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0292  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0293  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0294  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+
+Attachments are NOT part of create — upload them with `ecl_if3.py upload <BugCode> <files…>` (SKILL.md → IF3 attachments over the API).
+  17.1.0_amg26_manage_divider.jpg  uploaded, formDataUpdated  (objectKey None)
+
+DRA262612P0283: 1 file(s) on the page
+  17.1.0_amg28_manage_trash.jpg  uploaded, formDataUpdated  (objectKey None)
+
+DRA262612P0285: 1 file(s) on the page
+  17.1.0_amg25_manage_weight.jpg  uploaded, formDataUpdated  (objectKey None)
+
+DRA262612P0282: 1 file(s) on the page
+  17.1.0_amg27_manage_checkbox.jpg  uploaded, formDataUpdated  (objectKey None)
+
+DRA262612P0284: 1 file(s) on the page
+  17.1.0_amg31_generating_play.jpg  uploaded, formDataUpdated  (objectKey None)
+
+DRA262612P0287: 1 file(s) on the page
+  17.1.0_amg32_waveform.jpg  uploaded, formDataUpdated  (objectKey None)
+
+DRA262612P0288: 1 file(s) on the page
+  17.1.0_amg29_status_weight_1.jpg  uploaded, formDataUpdated  (objectKey None)
+  17.1.0_amg29_status_weight_2.jpg  uploaded, formDataUpdated  (objectKey None)
+
+DRA262612P0286: 2 file(s) on the page
+  17.1.0_amg36_vocal_knob.jpg  uploaded, formDataUpdated  (objectKey None)
+
+DRA262612P0291: 1 file(s) on the page
+  17.1.0_amg33_favorite_empty_low.jpg  uploaded, formDataUpdated  (objectKey None)
+
+DRA262612P0289: 1 file(s) on the page
+  17.1.0_amg37_menu_corners.jpg  uploaded, formDataUpdated  (objectKey None)
+
+DRA262612P0292: 1 file(s) on the page
+  17.1.0_amg34_scrim_1.jpg  uploaded, formDataUpdated  (objectKey None)
+  17.1.0_amg34_scrim_2.jpg  uploaded, formDataUpdated  (objectKey None)
+
+DRA262612P0290: 2 file(s) on the page
+  17.1.0_amg38_personal_library.jpg  uploaded, formDataUpdated  (objectKey None)
+
+DRA262612P0293: 1 file(s) on the page
+  17.1.0_amg39_music_tabs.jpg  uploaded, formDataUpdated  (objectKey None)
+
+DRA262612P0294: 1 file(s) on the page
+Filing as Creator: ALLENCW_CHEN
+  Creator verified — last filed DRA262612P0294 on 2026-12-24
+  Template 「Generic v17.1」 (23475) = the TR's template
+[AI-Music-Generator-Design-03] created DRA262612P0295
+  DRA262612P0295  sev 2  RD  BugNeedReview  build 2612232  by ALLENCW_CHEN
+[AI-Music-Generator-Design-09] created DRA262612P0296
+
+created 2 · skipped 0 · failed 0
+
+Read-back (Status: OK is not proof — Version has been seen not to persist):
+  DRA262612P0295  sev 2  RD  BugNeedReview  build 2612232  by ALLENCW_CHEN
+  DRA262612P0296  sev 3  RD  BugNeedReview  build 2612232  by ALLENCW_CHEN
+
+Template fields the API cannot set (OS Language stays empty; tick 24 Languages only when a ticket is edited on the web form):
+  DRA262612P0295  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+  DRA262612P0296  OS Language (Traditional Chinese / English / 9 Languages / 24 Languages / Japanese / Korean)
+
+Attachments are NOT part of create — upload them with `ecl_if3.py upload <BugCode> <files…>` (SKILL.md → IF3 attachments over the API).
+  17.1.0_amg24_failed_icon.jpg  uploaded, formDataUpdated  (objectKey None)
+
+DRA262612P0295: 1 file(s) on the page
+  17.1.0_amg30_view_details.jpg  uploaded, formDataUpdated  (objectKey None)
+
+DRA262612P0296: 1 file(s) on the page
