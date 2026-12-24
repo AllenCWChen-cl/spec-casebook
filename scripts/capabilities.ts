@@ -5,6 +5,8 @@
 //   node scripts/capabilities.ts <id>          one capability (ids below: table, pm-questions, run-ios, run-android, ebugs, qr, design,
 //                                              figma-data, knowledge, at, dashboard, hub, mui, whats-next, crash, cs, rules, roadmap, upkeep)
 //   node scripts/capabilities.ts --json        the same as JSON (for the skill)
+// Ready means present, not working: `confirm` (「not checked here」) names the sign-ins and tokens it cannot vouch for; how
+// to test each is in .claude/skills/capabilities/references/guides-accounts.md (user, 2026-12-24).
 // What each capability needs from the person (files, decisions, sign-ins) is in .claude/skills/capabilities/SKILL.md;
 // this script only answers "is this computer ready".
 import { STATE_HOME } from './lib/legacy-names.ts';
@@ -82,12 +84,23 @@ const CAPS: { id: string; name: string; need: string[]; optional?: string[] }[] 
   { id: 'upkeep', name: 'Upkeep: disk use, checks before a push, skills kept in sync (runs-storage.ts, pr-check.ts, skill-lint.ts)', need: ['node', 'deps'] },
 ];
 
+// what presence cannot show: a token may have expired, and an agent's connectors and browser sign-ins are out of a script's reach
+const CONFIRM: Record<string, string> = {
+  ecl: 'the eCL token still works', figmaMcp: 'the Figma servers are signed in, each as its own account', atlassianMcp: 'the Atlassian server is signed in',
+  figmaToken: 'the Figma REST token still works', atCreds: 'the ReportPortal / Jenkins keys still work',
+  eclWeb: 'eCL is signed in in the browser pane (old-ASP TRs, the QA Report form)', onedrive: 'company OneDrive is signed in in the browser pane (builds from a TR)',
+  idelphiva: 'the iDelphiva connector is connected in Claude (crash rates)', mail: 'a mail connector is connected in Claude (optional: a report can be handed over as a file)',
+  kc: 'Knowledge Center account, token and network (only to send a question)',
+};
+const SIGNINS: Record<string, string[]> = { 'pm-questions': ['kc'], 'run-android': ['onedrive'], ebugs: ['eclWeb'], qr: ['eclWeb', 'onedrive'], crash: ['idelphiva'], cs: ['mail'] };
+
 const args = process.argv.slice(2), json = args.includes('--json'), want = args.find(a => !a.startsWith('--'));
 const caps = want ? CAPS.filter(c => c.id === want) : CAPS;
 if (want && !caps.length) { console.error(`No capability "${want}". Ids: ${CAPS.map(c => c.id).join(', ')}`); process.exit(2); }
 const cache = new Map<string, Check>(), run = (id: string) => { if (!cache.has(id)) cache.set(id, checks[id]()); return cache.get(id)!; };
 const out = caps.map(c => { const need = c.need.map(run), opt = (c.optional ?? []).map(run);
-  return { id: c.id, name: c.name, ready: need.every(x => x.ok), missing: need.filter(x => !x.ok), optional_missing: opt.filter(x => !x.ok) }; });
+  return { id: c.id, name: c.name, ready: need.every(x => x.ok), missing: need.filter(x => !x.ok), optional_missing: opt.filter(x => !x.ok),
+    confirm: [...[...need, ...opt].filter(x => x.ok).map(x => x.id), ...(SIGNINS[c.id] ?? [])].flatMap(id => CONFIRM[id] ?? []) }; });
 const products = (() => { try { return readdirSync(join(ROOT, 'library'), { withFileTypes: true }).filter(d => d.isDirectory() && existsSync(join(ROOT, 'library', d.name, 'product.json'))).map(d => d.name); } catch { return []; } })();
 
 if (json) { console.log(JSON.stringify({ products, capabilities: out }, null, 1)); process.exit(0); }
@@ -96,4 +109,6 @@ for (const c of out) {
   console.log(`${c.ready ? '✓ Ready  ' : '✗ Missing'}  ${c.name}  [${c.id}]`);
   for (const m of c.missing) console.log(`             needs ${m.label} (${m.detail}) → ${m.fix}`);
   for (const m of c.optional_missing) console.log(`             optional: ${m.label} (${m.detail}) → ${m.fix}`);
+  if (c.confirm.length) console.log(`             not checked here: ${c.confirm.join('; ')}`);
 }
+if (out.some(c => c.confirm.length)) console.log('\nReady means present on this computer. To test or renew a sign-in or token: .claude/skills/capabilities/references/guides-accounts.md');

@@ -11,7 +11,8 @@ A guide, not a workflow: it shows the menu, checks this computer, and hands over
 
 1. **Check this computer** (reading only, a second or two):
    `node scripts/capabilities.ts --json` gives each capability's id, whether it is ready, what is missing and how to
-   fix it, and the products in this checkout. Never print or ask for a token's value.
+   fix it, and the products in this checkout. Never print or ask for a token's value. Ready means present: `confirm`
+   lists the sign-ins and tokens it could not test. Say so with the card, never that they work.
 2. **If the person already named a goal** ("I want to file the bugs from yesterday's run"), skip the menu: answer with
    that capability's card (step 4) and offer to start it.
 3. **Otherwise show the menu**: the table under *Capabilities* as a short list, one line each (what it does, the
@@ -71,6 +72,7 @@ Answer in the person's language (English or Traditional Chinese), plainly, witho
 | Knowledge, rules and upkeep | Disk used by run folders and safe clean-ups; what stays local | `scripts/runs-storage.ts` | `upkeep` |
 | Knowledge, rules and upkeep | Check before a commit or push; keep skills and pages to their rules | `scripts/pr-check.ts`, `skill-lint.ts`, `page-lint.ts`, `npm test` | `upkeep` |
 | Knowledge, rules and upkeep | Check this computer's setup, and fix what is missing | `scripts/capabilities.ts`, README › Setup | (all) |
+| Knowledge, rules and upkeep | Set up, test or renew an account, connector or token | `references/guides-accounts.md` | (all) |
 
 ## Which one to pick
 
@@ -331,6 +333,12 @@ When a goal could belong to two capabilities, this is how they divide. The full 
   Python, the eCL token, the Figma and Atlassian servers, each phone's tools, AT credentials, and for the hub:
   whether one is named, whether this computer can send to it or hosts it, whether its pages answer).
   Sign-ins and tokens are yours to do; the agent walks you through each and never prints a token.
+- **Accounts, connectors and tokens** (GitHub, eCL, Figma, Atlassian, Jenkins / ReportPortal, iDelphiva, mail,
+  Knowledge Center, the browser pane's sign-ins): `references/guides-accounts.md` says which ones each kind of work
+  needs, and for each how to get, keep, test and renew it. Read only the sections the person needs. For "set up
+  everything", ask what they will do first and leave out the rest. Where a test is a command that prints no token, the
+  agent runs it. Knowledge Center's asks for the token, so the person runs that one in their own terminal.
+- Say: "Set up my accounts for filing eBugs." or "Test my tokens."
 - Say: "Is this computer ready for Android runs?"
 
 ## Where things are
@@ -347,6 +355,7 @@ When a goal could belong to two capabilities, this is how they divide. The full 
 | How a page must look and behave | `scripts/PAGES.md` |
 | The skills | `.claude/skills/<skill>/` (`SKILL.md`, `references/`, `HISTORY.md`) |
 | This computer's settings and tokens (never in the repo) | `~/.spec-agent-v2/`, `~/.ecl_token` |
+| How to get, test and renew each account, connector and token | `references/guides-accounts.md` |
 | Setup, every script and the folder layout | `README.md` |
 
 ## Rules this skill keeps
@@ -358,6 +367,9 @@ When a goal could belong to two capabilities, this is how they divide. The full 
 - Every capability has a guide (user, 2026-12-18): a section in `references/guides.md` under its script id with
   *Pick it when*, *Set up once* and *Use*, and a row in *Which one to pick* when a neighbour could be mistaken for
   it. A capability added without them is not finished. One platform's phone set-up goes in that platform's guide.
+- Every sign-in has a section in `references/guides-accounts.md` (user, 2026-12-24): get, keep, test, renew. A skill or
+  script that starts to use a new one adds its section, its row in *Which ones you need*, and its line in `CONFIRM` in
+  `scripts/capabilities.ts`. The repo may be read by anyone: no token, client secret or private link goes in it.
 - Keep the menu and cards in step with the repo, not only the skills (user, 2026-12-08): when a skill, a script a
   person would ask for, a page or a place where things are kept is added or changes, update this file, its guide, the `CAPS`
   list in `scripts/capabilities.ts` and README (*What to ask for*, *Skills*, *Scripts*, *Repository layout*).

@@ -227,7 +227,13 @@ node scripts/status.ts
 node scripts/capabilities.ts
 ```
 
-The second shows, per capability, **Ready** or what is missing and how to fix it.
+The second shows, per capability, **Ready** or what is missing and how to fix it. Ready means present: it does not test
+whether a token or a sign-in still works.
+
+**Accounts, connectors and tokens in one place:**
+[`guides-accounts.md`](.claude/skills/capabilities/references/guides-accounts.md) lists which ones each kind of work
+needs and, for each, how to get, keep, test and renew it: GitHub, eCL, Figma, Atlassian, Jenkins / ReportPortal,
+iDelphiva, mail, Knowledge Center and the browser pane's sign-ins. Or ask the agent: "Set up my accounts for filing eBugs."
 
 ### 4. iPhone (for iOS runs)
 
@@ -432,7 +438,14 @@ codex mcp login atlassian
 
 Store your personal ECL API token in `~/.ecl_token` (from <https://ecl.cyberlink.com/sso/mgm/tokenPage>; on Windows
 `%USERPROFILE%\.ecl_token`). It is used for dedupe searches, filing, QA Reports and reading tickets back. Keep it out
-of the repo.
+of the repo. With the token copied, on a Mac:
+
+```bash
+pbpaste | tr -d '[:space:]' > ~/.ecl_token && chmod 600 ~/.ecl_token
+```
+
+The command that tests it, and the other accounts (AT results, crash rates, Knowledge Center), are in
+[`guides-accounts.md`](.claude/skills/capabilities/references/guides-accounts.md).
 
 ### 7. Open the folder in your agent
 
@@ -901,7 +914,7 @@ current list.
 | `whats-next` | Refreshes the Dashboard's 「To do」 summary after every test on a device (run, recheck, MUI, design check, verification), Save, filing or AT conversion |
 | `crash-rate` | Crash rates from the connected iDelphiva account and open eBugs from eCL on Crashes & known bugs. CS issues shows the D+7 and D+30 readings by version. |
 | `cs-report` | Browse tickets and reviews in CS summary, check a release's linked issues and CS eBugs, and see unassigned issues and cumulative feature requests. |
-| `capabilities` | `/capabilities`: everything the repo can do (the workflows, and also knowledge, rules, page servers, settings, roadmap, upkeep, where things are), what each needs, whether this computer is ready, and for each a guide: when to pick it, how to set it up, how to use it (`references/guides.md`, one more per phone platform) |
+| `capabilities` | `/capabilities`: everything the repo can do (the workflows, and also knowledge, rules, page servers, settings, roadmap, upkeep, where things are), what each needs, whether this computer is ready, and for each a guide: when to pick it, how to set it up, how to use it (`references/guides.md`, one more per phone platform, and `guides-accounts.md` for every account, connector and token) |
 
 Each skill's `SKILL.md` holds its workflow; details sit in `references/` and are read only when a task needs them,
 so a run segment doesn't load the analysis rules. **Products and platforms are kept apart the same way:** a skill

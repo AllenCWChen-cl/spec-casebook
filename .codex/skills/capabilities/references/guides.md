@@ -8,7 +8,8 @@ One section per capability, under the id `node scripts/capabilities.ts` prints. 
 - **Use**: what to say, what happens, what you decide, and where the result is.
 
 Read the section for the capability the person chose, not the whole file. Phone set-up is per platform:
-`guides-android.md` and `guides-ios.md`; read only the one for the phone in question.
+`guides-android.md` and `guides-ios.md`; read only the one for the phone in question. Every account, connector and
+token (how to get, keep, test and renew it) is in `guides-accounts.md`: read the section a *Set up once* names.
 
 Every capability needs the base set-up first:
 
@@ -53,7 +54,8 @@ Every capability needs the base set-up first:
   product rule gets a PM decision. A behavior already specified gets a test. Keep reproducible defects in the
   eBug workflow.
 - **Set up once** with Node 22.18 or newer and the local library. No network, installer, token or client settings
-  are needed for a dry run. The readiness card only checks that local step.
+  are needed for a dry run. The readiness card only checks that local step. Sending an approved question needs your
+  Knowledge Center account and token (`guides-accounts.md` › *Knowledge Center*).
 - **Use** `node scripts/kc-pm.ts --dry-run` across the library. It uses the latest open draft for each platform
   when available. For one approved table, use `node scripts/kc-pm.ts <product>/<feature> <platform> --dry-run`.
   Insert `--draft <id>` before the final flag for a named draft.
@@ -103,8 +105,8 @@ Every capability needs the base set-up first:
   - Create the real tickets on a TR → `ebug-tr-filer`, after the review ("file them").
   - Checking whether bugs that were already filed are fixed → `qr`.
   - A finding that was not verified on the TR's build is never filed: run or recheck it first.
-- **Set up once**: the base set-up, and your personal eCL API token saved in `~/.ecl_token` (README › Setup 6 has
-  the page it comes from). The agent never prints it.
+- **Set up once**: the base set-up, and your personal eCL API token saved in `~/.ecl_token` (`guides-accounts.md` ›
+  *eCL API token*). The agent never prints it. Filing on an old-ASP TR also needs eCL signed in in the browser pane.
 - **Use**:
   1. "Draft the eBugs for the last run." Failures that share one defect become one entry.
   2. The batch is searched against existing tickets and format-checked, then shown on a review page.
@@ -118,8 +120,9 @@ Every capability needs the base set-up first:
 - **Pick it when** a Testing Request lists bugs to verify on its build and needs a QA Report.
   - New failures found on the way are raised through `ebugs`, not written into the report as new tickets.
   - Running a feature's whole table on that build → `run-android` / `run-ios`.
-- **Set up once**: the eCL token (as `ebugs`) and the phone for the TR's platform (`guides-android.md` or
-  `guides-ios.md`).
+- **Set up once**: the eCL token (as `ebugs`), the phone for the TR's platform (`guides-android.md` or
+  `guides-ios.md`), and eCL signed in in the browser pane for the report's form (`guides-accounts.md` › *Sign-ins in
+  the browser pane*).
 - **Use**:
   1. "/qa-report <TR code>". Say which phone if several are connected.
   2. The agent downloads the TR's build, reads RD's notes, and verifies every bug in one ordered journey.
@@ -171,7 +174,7 @@ Every capability needs the base set-up first:
   computer, read once into the product's AT reference ("Read this AT repo into the reference for <product>
   <platform>"; the agent never clones it without your word). To read AT results: copy
   `config/at-credentials.example.json` to `config/at-credentials.json` and fill in the Jenkins and ReportPortal
-  credentials.
+  credentials (`guides-accounts.md` › *Jenkins and ReportPortal*).
 - **Use**:
   1. "Convert the <feature> <platform> table to AT, P1" (P1, P2, P3 or a mix; failed cases always go in).
   2. You get a checklist in the team's sheet format and pytest code in the AT repo's shape, in
@@ -209,7 +212,7 @@ Every capability needs the base set-up first:
   on the Dashboard's last tabs.
   - One feature's failures from a run → `ebugs`.
 - **Set up once**: for crash rates, the company's analytics connector connected in the agent and your account on
-  its user list (the team's guide to that connector has the steps); for known bugs, the eCL token (as `ebugs`).
+  its user list (`guides-accounts.md` › *iDelphiva connector*); for known bugs, the eCL token (as `ebugs`).
 - **Use**: "Update the crash rates of <product> <platform>." The eBug report and the eCL snapshot on CS issues
   refresh themselves weekly.
 
@@ -219,7 +222,7 @@ Every capability needs the base set-up first:
   the customers' top concerns of a product.
   - Crash rates and open eBugs → `crash`. Filing what a report describes as a bug → `ebugs`.
 - **Set up once**: the product's reports named in its `product.json` › `cs` (subject, platforms, unit); a mail
-  connector helps only when your mailbox receives the report.
+  connector helps only when your mailbox receives the report (`guides-accounts.md` › *Mail connector*).
 - **Use**: "Read this week's CS report for <product>." Readings stay on this computer.
   On **CS issues**, select a count in **CS summary** for the email's ticket or review groups and any individual
   summaries. **Version / GM** opens linked issues and a separate CS eBug summary. **No version specified**
