@@ -188,8 +188,8 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   bars, and crash-free users over the first 7 and 30 days from launch. **The light** is a tag with words, never
   colour alone: 「Missed」 red when a threshold is missed, 「Not all judged yet」 amber when none is missed but one
   cannot be judged, 「All met」 green; its tooltip lists each check. Thresholds are `product.json` › `<platform>` ›
-  `kpi` (`escapes_s12_max`, `crash_not_below_previous`, optional `dre_min`, `crash_free_min`); with none set, the
-  review's two examples (no S1+S2 escape; crash-free users not below the version before) and the page says so.
+  `kpi` (`escapes_s1_max`, `crash_not_below_previous`, `crash_tolerance_pp`, optional `dre_min` and `crash_free_min`).
+  See **Release KPIs and CS summary** below for the current defaults.
   **Under the table**, each version's escaped bugs folded (code, S, status, title, filed) with two menus per bug:
   why it was missed (no case covered it / a case covered it and the run missed it / outside what is tested) and the
   table that should have caught it (the one its title names is marked); set from this computer only, kept in git
@@ -267,7 +267,7 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
 - **CS issues (user, 2026-12-23).** This is the new name for Released versions. Keep the same `tab=rel` links.
   Compare releases opens a version from its Version / GM cell. Omit the duplicate row of version buttons.
   Show one CS eBug total for all severities, separate S1 and S2 counts with fix bars on a common scale,
-  and the remaining severities so the total adds up. Retain the combined critical threshold for the KPI.
+  and the remaining severities so the total adds up. Track fixes for both S1 and S2.
   In the release brief, show CS eBugs first, then the issues linked by the weekly email. The total opens
   the eCL list and Linked issues opens the email section. In a version's details, Show all
   and Show fewer keep the picker the same size. Older versions scroll inside it and the selection stays visible.
@@ -275,6 +275,13 @@ Dashboard sets Signal's values on the same tokens (`page-lint.ts`).
   with CS highlights first, separate measures for each source and expandable details. Keep report units,
   combined platform labels and missing weeks. Remember the filters per product and platform in the address.
   The comparison's product backlog trend stays under its own disclosure.
+- **Release KPIs and CS summary (user, 2026-12-24).** The severity check requires zero S1 CS eBugs, even if
+  fixed. S2 stays in critical counts and fix lists. Compare D+7 crash-free users with the most recent earlier
+  release with a complete reading for the same product and platform. Allow a drop of up to 0.05 percentage
+  points, inclusive. Show the baseline version, reading, tolerance and minimum in the brief and tooltip.
+  A missing reading leaves the check pending. Any failed check still makes the release Missed.
+  On Compare releases, open the first available ticket list by default. Direct links and an explicit collapse
+  (`cs_list=closed`) take precedence. Keep the No version specified ranking free of duplicate groups by default.
 - **CS summary and sources (user, 2026-12-23).** Show each email's date range and totals outside individual
   versions, on Compare releases and No version specified. Email source and coverage identifies the saved
   reading. A ticket or store review count opens the corresponding issue groups for the latest reading

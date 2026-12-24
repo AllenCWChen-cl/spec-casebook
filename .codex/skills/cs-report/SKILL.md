@@ -8,8 +8,8 @@ description: Read the customer-support team's weekly report for a product (suppo
 **Before starting (2026-12-21).** Team preferences: `preferences/pages.md` (repo root; read it first). The product's
 own rules for this skill, when it has any: `node scripts/profile.ts <product> cs-report`.
 
-On **CS issues**, **CS summary** shows each email's week, dates and totals across releases. Open the ticket
-or review count for that source's issues and available individual summaries. **Email source and coverage**
+On **CS issues**, **CS summary** shows each email's week, dates and totals across releases. **Compare releases**
+opens ticket groups by default. Select a count to switch sources or close the list. **Email source and coverage**
 shows the subject, who saved the reading and when. Open **Version / GM** then **CS reports** for the issues
 linked to one version and its separate CS eBug summary. **No version specified** lists the remaining concerns once each, with issues raised
 by the support team first. The support team mails a weekly report for each product family, as prose with tables.

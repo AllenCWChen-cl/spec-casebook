@@ -215,6 +215,7 @@ When a goal could belong to two capabilities, this is how they divide. The full 
 - Say: "Refresh the dashboard summary."
 
 **Crashes and known bugs** (`crash-rate`)
+- **Compare releases** checks for zero S1 CS eBugs and allows a 0.05 percentage point drop in D+7 crash-free users by default.
 - Bring: the product and platform. Access: for crash rates, the iDelphiva connector connected in Claude (eCL
   sign-in; the team's 「iDelphiva 使用指南」 has the steps) and your account on its user list; for known bugs, the eCL
   token (`~/.ecl_token`).
@@ -228,7 +229,7 @@ When a goal could belong to two capabilities, this is how they divide. The full 
   mailbox receives it. Access: none for the suggestion sheet (shared by link).
 - Stays yours: forwarding the report when your mailbox does not get it; anything sent back to the support team.
 - Say: "Read this week's CS report for <product>." `node scripts/cs.ts due` lists the weeks still missing.
-- On **CS issues**, select a count in **CS summary** to browse ticket or review groups and any anonymized
+- On **Compare releases**, **CS summary** opens ticket groups by default. Select a count to browse review groups and any anonymized
   entries for that week. Select a version for its linked issues and CS eBugs. **No version specified** shows
   unassigned issues and cumulative feature requests through the sheet's latest week.
 

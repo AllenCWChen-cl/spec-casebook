@@ -139,8 +139,10 @@ Reading only: nothing is written to a ticket, and no ticket is commented on, reo
 ## CS issues
 
 The tab to the right uses the Monday eCL snapshot (`lib/quality.ts`, `node scripts/quality.ts <product> <platform>`).
-**Compare releases** shows each version's CS eBugs with separate S1 and S2 counts and fix status. The critical
-KPI uses both severities together. Select **Version / GM** for the release's KPI checks, fixes, DRE and crash-free
+**Compare releases** shows each version's CS eBugs with separate S1 and S2 counts and fix status. The default
+KPIs require zero S1 CS eBugs and allow a drop of up to 0.05 percentage points in D+7 crash-free users from
+the last complete reading for an earlier release on the same platform. A missing comparison stays pending.
+Select **Version / GM** for the release's KPI checks, fixes, DRE and crash-free
 users over the first 7 and 30 days (from this skill's `releases`). The team sets its own thresholds in
 `product.json` › `<platform>` › `kpi`. Never guess them.
 

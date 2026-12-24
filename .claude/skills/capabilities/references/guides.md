@@ -214,7 +214,8 @@ Every capability needs the base set-up first:
 - **Set up once**: for crash rates, the company's analytics connector connected in the agent and your account on
   its user list (`guides-accounts.md` › *iDelphiva connector*); for known bugs, the eCL token (as `ebugs`).
 - **Use**: "Update the crash rates of <product> <platform>." The eBug report and the eCL snapshot on CS issues
-  refresh themselves weekly.
+  refresh themselves weekly. **Compare releases** checks S1 CS eBugs and compares D+7 crash-free users with
+  the prior reading, allowing a drop of up to 0.05 percentage points by default.
 
 ## cs: weekly customer-support reports (`cs-report`)
 
@@ -224,7 +225,7 @@ Every capability needs the base set-up first:
 - **Set up once**: the product's reports named in its `product.json` › `cs` (subject, platforms, unit); a mail
   connector helps only when your mailbox receives the report (`guides-accounts.md` › *Mail connector*).
 - **Use**: "Read this week's CS report for <product>." Readings stay on this computer.
-  On **CS issues**, select a count in **CS summary** for the email's ticket or review groups and any individual
+  **CS summary** on **Compare releases** opens tickets by default. Select a count for review groups and any individual
   summaries. **Version / GM** opens linked issues and a separate CS eBug summary. **No version specified**
   lists unassigned concerns and cumulative feature requests.
 

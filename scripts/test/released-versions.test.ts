@@ -29,7 +29,7 @@ const release = (version: string) => ({
   version, gm: '2026-09-21', released: true, light: 'red', before: 16, escaped: 5, escapes_s12: 4,
   crit_open: 1, crit_hotfix: 1, crit_later: 1, crit_unsaid: 1, hotfixes: ['2.0.1'], dre: 76.2, d7: null, d30: null,
   qa: 5, qa_kinds: { explore: 0, content: 0, other: 5 }, cs: 5, forum: 0, ai_share: null, s12_share: 28.6,
-  checks: [{ kpi: 'escapes_s12', value: 4, limit: 2, met: false }, { kpi: 'crash_vs_previous', value: null, limit: null, met: null }],
+  checks: [{ kpi: 'escapes_s1', value: 2, limit: 0, met: false }, { kpi: 'crash_vs_previous', value: null, limit: null, met: null }],
   escapes: [bug('OPEN', 2, 'open'), bug('HOTFIX', 1, 'hotfix'), bug('LATER', 2, 'later'), bug('UNKNOWN', 1, ''),
     bug('LOW', 3, 'open'), bug('EXCLUDED', 2, 'open', false), bug('FORUM', 1, 'open'), { ...bug('QA', 2, 'open'), source: 'qa' }]
 });
@@ -71,7 +71,7 @@ test('an older release stays selected in a collapsed release brief, with only cu
   assert.match(render({ rows }, 'release=2.0.0&brief=1&releases=all').html, /Show fewer/);
   assert.equal(html.match(/aria-current=/g)?.length, 1);
   assert.doesNotMatch(html, /class="rlt"/);
-  assert.match(html, /limit 2/);
+  assert.match(html, /S1 CS eBugs 2 \(limit 0\)/);
   assert.match(html, /No D\+7 crash-free reading/);
   assert.match(html, /FormView\/OPEN/);
   assert.doesNotMatch(html, /FormView\/(?:HOTFIX|LATER|EXCLUDED|LOW|UNKNOWN|FORUM|QA)|<test>/);
@@ -124,20 +124,25 @@ test('reports keep CS issues distinct from eBugs and compare each volume with li
 
 test('16.9.0 counts every CS eBug once and separates the two critical severities from the S3 report', () => {
   const row = { ...release('16.9.0'), escaped: 2, cs: 2, escapes_s12: 1, crit_hotfix: 0, crit_later: 0, crit_unsaid: 0,
-    checks: [{ kpi: 'escapes_s12', value: 1, limit: 0, met: false }],
+    light: 'green', d7: 99.76, checks: [{ kpi: 'escapes_s1', value: 0, limit: 0, met: true },
+      { kpi: 'crash_vs_previous', value: 99.76, previous: 99.736, previous_version: '16.8.1', limit: 99.686, met: true }],
     escapes: [bug('SECOND', 2, 'open'), bug('THIRD', 3, 'later'), bug('FORUM', 1, 'open'), bug('REMOVED', 1, 'open', false)] };
-  const q = { rows: [row] };
+  const q = { rows: [row], kpi: { escapes_s1_max: 0, crash_not_below_previous: true, crash_tolerance_pp: 0.05 } };
   const { html } = render(q);
   assert.match(html, /href="#bugs-16\.9\.0"[^>]*>2<\/a>/);
   assert.match(html, /class="rv-s1"><div class="rel-parts">0<\/div>/);
   assert.match(html, /class="rv-s2"><div class="rel-parts">1<span/);
   assert.match(html, /class="rv-other" title="S3 × 1, S4 × 0">1<\/td>/);
   const brief = render(q, 'brief=1&release=16.9.0&detail=metrics').html;
-  assert.match(brief, /S1 and S2 combined.*1 \(limit 0\)/);
+  assert.match(brief, /All met[\s\S]*S1 CS eBugs 0 \(limit 0\)/);
+  assert.match(brief, /99\.760%.*99\.686%.*16\.8\.1.*99\.736%.*0\.05\spp/);
+  const full = { ...q, full: true, ecl_product: 'Test', read: { at: 1, complete: true }, trend: [] };
+  assert.match(render(full).html, /No S1 CS eBugs.*0\.05 percentage points/);
+  assert.match(render(full, 'release=16.9.0&brief=1', 'zh').html, /S1 客服 eBug 0 張[\s\S]*門檻\s99\.686%.*0\.05\s個百分點/);
   assert.match(brief, /<dt>Unfixed S1<\/dt><dd>0[\s\S]*<dt>Unfixed S2<\/dt><dd>1/);
   assert.match(brief, /<dt>S3<\/dt><dd>1/);
   assert.doesNotMatch(brief, /Escaped|S1\+S2/);
-  const unrated = render({ rows: [{ ...row, escapes: [...row.escapes, { ...bug('NEW', 3, ''), severity: null }] }] }).html;
+  const unrated = render({ ...q, rows: [{ ...row, escapes: [...row.escapes, { ...bug('NEW', 3, ''), severity: null }] }] }).html;
   assert.match(unrated, />Other<\/th>/);
   assert.match(unrated, /1 unrated">2<\/td>/);
 });
@@ -150,10 +155,11 @@ test('weekly issues with no version have a separate, filterable view and each hi
     reports: [{ id: 'mobile', unit: 'tickets', platforms: ['android'], latest: { week: base.week, period: { from: '2026-12-06', to: '2026-12-12' } } }],
     periods: { w4: { weeks: [base.week], of: 4, items: [{ title: { en: 'Crashes' }, report: 'mobile', category: 'issue',
       counts: {}, peak: { customers: 7, week: base.week }, in_weeks: 1, flagged: true }] } } };
-  const q = { full: true, rows, cs, ecl_product: 'Example', read: { at: 1, complete: true }, trend: [], kpi: { escapes_s12_max: 0 }, kpi_set: true };
+  const q = { full: true, rows, cs, ecl_product: 'Example', read: { at: 1, complete: true }, trend: [], kpi: { escapes_s1_max: 0 }, kpi_set: true };
   const compare = render(q).html;
   assert.match(compare, /data-issue-view="unversioned" aria-pressed="false">No version specified/);
-  assert.doesNotMatch(compare, /Credits lost|Refund/);
+  assert.match(compare, /cs-topics[\s\S]*Credits lost/);
+  assert.doesNotMatch(compare, /cs-ranking|Refund/);
   const query = 'issues=unversioned';
   const noVersion = render(q, query).html;
   assert.doesNotMatch(noVersion, /class="rlt"|rel-brief|q-open|data-csfix|NaN/);
@@ -185,18 +191,25 @@ test('CS summary keeps the email totals outside the brief and opens one source a
     { ...base, key: 'crash', title: { en: 'Crashes' }, counts: { store: 3 } },
     { ...base, week: '2026W49', key: 'previous', title: { en: 'Older issue' }, trend: 'awaiting' }];
   const cs = { product: 'example', platform: 'android', reports, versions, concerns };
-  const q = { full: true, rows, cs, ecl_product: 'Example', read: { at: 1 }, trend: [], kpi: { escapes_s12_max: 0 }, kpi_set: true };
-  const closed = render(q).html;
+  const q = { full: true, rows, cs, ecl_product: 'Example', read: { at: 1 }, trend: [], kpi: { escapes_s1_max: 0 }, kpi_set: true };
+  const initial = render(q);
+  assert.match(initial.html, /data-cs-list="mobile\.cs" aria-expanded="true"/);
+  assert.match(initial.html, /data-cs-list="mobile\.store" aria-expanded="false"/);
+  assert.equal(initial.url.has('cs_list'), false);
+  const collapsed = render(q, 'cs_list=closed'), closed = collapsed.html;
+  assert.equal(collapsed.url.get('cs_list'), 'closed');
   assert.match(closed, /CS summary[\s\S]*All versions[\s\S]*WK50[\s\S]*110 tickets[\s\S]*88 store reviews/);
   assert.match(closed, /Weekly &lt;mail&gt;[\s\S]*Report total 218 tickets/);
   assert.doesNotMatch(closed, /cs-topics|Credits lost|Export failure/);
   const tickets = render(q, 'cs_list=mobile.cs');
+  assert.equal(tickets.html, initial.html);
   assert.equal(tickets.url.get('cs_list'), 'mobile.cs');
   assert.equal(tickets.html.match(/Export failure/g)?.length, 1);
   assert.match(tickets.html, /Android 43 tickets[\s\S]*Android \+ iOS 60 tickets/);
   assert.match(tickets.html, /Read 1 ticket[\s\S]*&lt;ticket&gt;/);
   assert.doesNotMatch(tickets.html, /Crashes|Older issue|&lt;review&gt;|<ticket>|Only group summaries/);
   const reviews = render(q, 'cs_list=mobile.store').html;
+  assert.match(reviews, /data-cs-list="mobile\.store" aria-expanded="true"/);
   assert.match(reviews, /Crashes[\s\S]*Export failure[\s\S]*Read 1 store review[\s\S]*&lt;review&gt;/);
   assert.doesNotMatch(reviews, /Credits lost|Older issue|&lt;ticket&gt;/);
   const brief = render(q, 'release=2.8.0&brief=1&cs_list=mobile.cs');
@@ -206,6 +219,9 @@ test('CS summary keeps the email totals outside the brief and opens one source a
   const combined = render({ ...q, cs: { ...cs, versions: [], reports: [{ ...reports[0], latest: { ...latest, totals: latest.totals.slice(0, 1) } }] } }, 'cs_list=mobile.cs');
   assert.match(combined.html, /Android \+ iOS<\/span> <strong>218 tickets/);
   assert.match(combined.html, /Only group summaries were saved/);
+  const reviewsOnly = render({ ...q, cs: { ...cs, versions: [], concerns: [concerns[1]] } });
+  assert.doesNotMatch(reviewsOnly.html, /cs-topics|data-cs-list="mobile\.cs"/);
+  assert.match(reviewsOnly.html, /data-cs-list="mobile\.store" aria-expanded="false"/);
 });
 
 test('the sheet cutoff applies to cumulative requests independently of the email period', () => {

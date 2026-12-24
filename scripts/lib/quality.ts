@@ -79,12 +79,12 @@ export type Reason = 'case' | 'agent' | 'scope';
 /** What an agent wrote about what users reported on one version, with the bugs it was written from. */
 export type Summary = { en: string; zh: string; codes: string[]; by: string; at: string };
 export type Tag = { reason?: Reason; table: string; source?: Source | 'none'; fix?: Fix; version?: string; note?: string; by: string; at: string };
-/** The KPI thresholds: S1+S2 bugs that may escape a release, whether crash-free users over the first 7 days must be
- *  no lower than the release before, and optional floors for DRE and for crash-free users (percent). */
-export type Kpi = { escapes_s12_max: number; crash_not_below_previous: boolean; dre_min?: number; crash_free_min?: number };
-/** The review's two examples (no severe escape; crash-free users no lower than the version before at the same days),
- *  used until the team sets its own in product.json. */
-export const DEFAULT_KPI: Kpi = { escapes_s12_max: 0, crash_not_below_previous: true };
+/** Only S1 CS eBugs affect the severity KPI. The tolerance is an absolute drop in percentage
+ *  points from the previous D+7 reading. Optional absolute floors remain independent. */
+export type Kpi = { escapes_s1_max: number; crash_not_below_previous: boolean; crash_tolerance_pp: number; dre_min?: number; crash_free_min?: number };
+export const DEFAULT_KPI: Kpi = { escapes_s1_max: 0, crash_not_below_previous: true, crash_tolerance_pp: 0.05 };
+type KpiCheck = { kpi: 'escapes_s1' | 'crash_vs_previous' | 'dre' | 'crash_free'; met: boolean | null;
+  value: number | null; limit: number | null; previous?: number; previous_version?: string };
 
 const idOk = (product: string, platform: string) => /^[a-z0-9-]+$/.test(product) && PLATFORMS.includes(platform);
 const readJson = <T>(file: string, or: T): T => { try { return JSON.parse(readFileSync(file, 'utf8')); } catch { return or; } };
@@ -229,8 +229,17 @@ export function suggestTable(short: string, tables: string[]): string {
   return scored[0]?.id ?? '';
 }
 
-const kpiOf = (product: string, platform: string): { kpi: Kpi; set: boolean } => { const k = readJson<any>(join(LIBRARY, product, 'product.json'), {})?.[platform]?.kpi;
-  return k && typeof k === 'object' ? { kpi: { ...DEFAULT_KPI, ...Object.fromEntries(Object.entries(k).filter(([n, v]) => ['escapes_s12_max', 'dre_min', 'crash_free_min'].includes(n) ? Number.isFinite(v) : n === 'crash_not_below_previous' && typeof v === 'boolean')) } as Kpi, set: true } : { kpi: DEFAULT_KPI, set: false }; };
+function kpiOf(product: string, platform: string): { kpi: Kpi; set: boolean } {
+  const k = readJson<any>(join(LIBRARY, product, 'product.json'), {})?.[platform]?.kpi;
+  const overrides: Partial<Kpi> = {};
+  if (Number.isInteger(k?.escapes_s1_max) && k.escapes_s1_max >= 0) overrides.escapes_s1_max = k.escapes_s1_max;
+  if (typeof k?.crash_not_below_previous === 'boolean') overrides.crash_not_below_previous = k.crash_not_below_previous;
+  for (const name of ['crash_tolerance_pp', 'dre_min', 'crash_free_min'] as const) {
+    const value = k?.[name];
+    if (Number.isFinite(value) && value >= 0 && value <= 100) overrides[name] = value;
+  }
+  return { kpi: { ...DEFAULT_KPI, ...overrides }, set: Object.keys(overrides).length > 0 };
+}
 const verKey = (v: string) => v.split('.').map(n => n.padStart(6, '0')).join('.');
 
 // ---- which version a build belongs to, and when a customer's ticket was opened
@@ -310,8 +319,13 @@ export function qualityView(product: string, platform: string, opts: { dir?: str
       if (!e.bug || (e.source !== 'cs' && e.source !== 'forum') || e.tag) return true; const t = bareTitle(e.bug); if (seen.has(t)) return false; seen.add(t); return true; })); }
   const said = readSummaries(product, platform);
   // crash-free users over the first n days from launch: the days' users with no crash ÷ the days' users
-  const window = (version: string, n: number) => { const days = crash?.releases.find(r => r.version === version)?.days ?? []; if (!days.length || Math.max(...days.map(d => d.n)) < n - 1) return null;
-    const w = days.filter(d => d.n < n), users = w.reduce((s, d) => s + (d.users ?? 0), 0), hit = w.reduce((s, d) => s + (d.affected_users ?? 0), 0); return crashFree({ users, affected_users: hit }) ?? null; };
+  const window = (version: string, n: number) => {
+    const w = crash?.releases.find(r => r.version === version)?.days.filter(d => d.n < n) ?? [];
+    // A gap in the reading or an unreported crash count cannot establish a crash-free baseline.
+    if (w.length !== n || w.some(d => d.users == null || d.affected_users == null)) return null;
+    const users = w.reduce((s, d) => s + d.users!, 0), hit = w.reduce((s, d) => s + d.affected_users!, 0);
+    return crashFree({ users, affected_users: hit }) ?? null;
+  };
   const rows = shown.map(r => {
     const released = r.gm < today, crit = (b: { severity: number | null }) => (b.severity ?? 9) <= 2;
     // where the fix went: a person's word, else eCL's 「Close to build」 (a version off the roadmap is a hotfix), else open
@@ -330,7 +344,8 @@ export function qualityView(product: string, platform: string, opts: { dir?: str
     return { version: r.version, gm: r.gm, released, found: all.length, before: finds.length, qa: own.length, qa_kinds: { explore: own.filter(e => e.kind === 'explore').length, content: own.filter(e => e.kind === 'content').length, other: own.filter(e => e.kind === 'other').length },
       // the day most of them were filed, when that is most of them: one batch, not a stream of findings
       qa_batch: busy && busy[1] >= 5 && busy[1] / own.length >= 0.5 ? { day: busy[0], n: busy[1] } : null,
-      summary: customerSummary(sum, escapes.map(e => e.code)), cs: n('cs'), forum: n('forum'), listed: after.length, escaped: escapes.length, escapes_s12: escapes.filter(crit).length,
+      summary: customerSummary(sum, escapes.map(e => e.code)), cs: n('cs'), forum: n('forum'), listed: after.length, escaped: escapes.length,
+      escapes_s1: hard.filter(e => e.severity === 1).length, escapes_s12: hard.length,
       // the critical (S1+S2) ones, by where their fix went
       crit_hotfix: fixed('hotfix'), crit_later: fixed('later'), crit_open: fixed('open'), crit_unsaid: fixed(''),
       hotfixes: offRoadmap.filter(v => hotfixBase(v, rels) === r.version).sort((a, b) => verKey(a).localeCompare(verKey(b))),
@@ -339,12 +354,19 @@ export function qualityView(product: string, platform: string, opts: { dir?: str
       d7: window(r.version, 7), d30: window(r.version, 30), escapes: list };
   });
   // the light of each released version: every threshold met, missed, or not yet to be judged
-  const lit = rows.map((r, i) => { if (!r.released) return { ...r, light: 'none' as const, checks: [] as { kpi: string; met: boolean | null; value: number | null; limit: number | null }[] };
-    const prev = rows.slice(0, i).reverse().find(x => x.released && x.d7 != null), checks: { kpi: string; met: boolean | null; value: number | null; limit: number | null }[] = [
-      { kpi: 'escapes_s12', met: store ? r.escapes_s12 <= kpi.escapes_s12_max : null, value: store ? r.escapes_s12 : null, limit: kpi.escapes_s12_max },
-      ...(kpi.crash_not_below_previous ? [{ kpi: 'crash_vs_previous', met: r.d7 != null && prev?.d7 != null ? r.d7 >= prev.d7 : null, value: r.d7, limit: prev?.d7 ?? null }] : []),
-      ...(kpi.dre_min != null ? [{ kpi: 'dre', met: r.dre != null ? r.dre >= kpi.dre_min : null, value: r.dre, limit: kpi.dre_min }] : []),
-      ...(kpi.crash_free_min != null ? [{ kpi: 'crash_free', met: r.d7 != null ? r.d7 >= kpi.crash_free_min : null, value: r.d7, limit: kpi.crash_free_min }] : [])];
+  const lit = rows.map((r, i) => {
+    const checks: KpiCheck[] = [];
+    if (!r.released) return { ...r, light: 'none' as const, checks };
+    checks.push({ kpi: 'escapes_s1', met: store ? r.escapes_s1 <= kpi.escapes_s1_max : null, value: store ? r.escapes_s1 : null, limit: kpi.escapes_s1_max });
+    if (kpi.crash_not_below_previous) {
+      const prev = rows.slice(0, i).reverse().find(x => x.released && x.d7 != null);
+      // Match crashFree's thousandths of a percentage point so equality at the boundary passes.
+      const limit = prev?.d7 == null ? null : Math.max(0, Math.round((prev.d7 - kpi.crash_tolerance_pp) * 1000) / 1000);
+      checks.push({ kpi: 'crash_vs_previous', value: r.d7, previous: prev?.d7 ?? undefined, previous_version: prev?.version,
+        limit, met: r.d7 != null && limit != null ? r.d7 >= limit : null });
+    }
+    if (kpi.dre_min != null) checks.push({ kpi: 'dre', met: r.dre != null ? r.dre >= kpi.dre_min : null, value: r.dre, limit: kpi.dre_min });
+    if (kpi.crash_free_min != null) checks.push({ kpi: 'crash_free', met: r.d7 != null ? r.d7 >= kpi.crash_free_min : null, value: r.d7, limit: kpi.crash_free_min });
     return { ...r, checks, light: checks.some(c => c.met === false) ? 'red' as const : checks.some(c => c.met == null) ? 'amber' as const : 'green' as const }; });
   // the open bugs on each of the last Mondays, by create and close time
   const monday = (d: string) => { const t = new Date(`${d}T00:00:00Z`); return new Date(t.getTime() - ((t.getUTCDay() + 6) % 7) * 86_400_000).toISOString().slice(0, 10); };

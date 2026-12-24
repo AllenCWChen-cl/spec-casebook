@@ -172,9 +172,43 @@ test('released versions: before and after GM, DRE, shares, the KPI light, and th
   assert.deepEqual([r.released, r.before, r.escaped, r.listed, r.qa, r.cs, r.escapes_s12, r.dre, r.s12_share, r.ai_share], [true, 2, 1, 2, 1, 1, 0, 66.7, 50, 25]);
   assert.deepEqual(r.escapes.map(e => [e.code, e.cs, e.open]), [['A3', false, true], ['C1', true, true]]);
   // customer service's one is S3 and QA's own S2 does not count: that threshold is met, the crash one cannot be judged; the next version is not judged
-  assert.deepEqual([r.light, r.checks.find(c => c.kpi === 'escapes_s12')!.met, v.rows[0].released, v.rows[0].light, v.kpi_set], ['amber', true, false, 'none', false]);
+  assert.deepEqual([r.light, r.checks.find(c => c.kpi === 'escapes_s1')!.met, v.rows[0].released, v.rows[0].light, v.kpi_set], ['amber', true, false, 'none', false]);
   // open on a Monday = filed by then and not yet closed
   assert.deepEqual(v.trend.slice(-2), [{ monday: '2026-11-30', open: 3, s12: 2 }, { monday: '2026-12-07', open: 4, s12: 3 }]);
+});
+
+test('release KPIs use only CS S1s and allow a drop of exactly 0.05 percentage points at D+7', async () => {
+  const dir = mkdtempSync(join(tmpdir(), 'release-kpi-')), crashDir = mkdtempSync(join(tmpdir(), 'release-crash-'));
+  const ticket = (severity: number) => ({ BugCode: 'C1', Status: 'Close', ProductName: 'PowerDirector Mobile for Android',
+    ShortDescription: 'PDR-A 16.9.0 - [CS] Export', EbugSeverity: severity, TemplateName: 'Generic v16.9',
+    CreateTime: '2026-12-05T10:00:00', CloseTime: '2026-12-06T10:00:00' });
+  const snapshot = (severity: number) => refreshQuality('pdr', 'android', { dir, today: '2026-12-10',
+    search: async (_c, page) => page === 1 ? [ticket(severity), { ...ticket(1), BugCode: 'QA1', ShortDescription: 'PDR-A 16.9.0 - internal' }] : [] });
+  const release = (version: string, affected: number) => ({ version, launched: '2026-12-03',
+    days: Array.from({ length: 7 }, (_, i) => ({ date: `2026-12-0${3 + i}`, users: 100000, affected_users: affected })) });
+  const view = () => qualityView('pdr', 'android', { dir, crashDir, now: now.getTime() }).rows.find(r => r.version === '16.9.0')!;
+  const read = (...releases: object[]) => {
+    saveCrash('pdr', 'android', checkCrash(draft({ releases }), 'Test', now), crashDir);
+    return view();
+  };
+  const previous = release('16.8.1', 240);
+  await snapshot(2);
+  const atLimit = read(release('16.9.0', 290), previous);
+  assert.deepEqual([atLimit.light, atLimit.escapes_s1, atLimit.escapes_s12, atLimit.crit_unsaid], ['green', 0, 1, 1]);
+  assert.deepEqual(atLimit.checks, [{ kpi: 'escapes_s1', value: 0, limit: 0, met: true },
+    { kpi: 'crash_vs_previous', value: 99.71, limit: 99.71, previous: 99.76, previous_version: '16.8.1', met: true }]);
+  assert.equal(read(release('16.9.0', 291), previous).light, 'red');
+  assert.equal(read(release('16.9.0', 289), previous).light, 'green');
+  assert.equal(read(release('16.9.0', 240), previous).light, 'green');
+  assert.equal(read(release('16.9.0', 230)).light, 'amber');
+  const partial = release('16.9.0', 230);
+  partial.days.splice(1, 1);
+  assert.equal(read(partial, previous).light, 'amber');
+  assert.equal(read(release('16.9.0', 230), previous).light, 'green');
+  await snapshot(1);
+  const failed = view();
+  assert.deepEqual([failed.light, failed.escapes_s1, failed.checks[0].met], ['red', 1, false]);
+  assert.equal(read(partial, previous).light, 'red');
 });
 
 test('a CS tag with its ticket number is still the tag (2026-12-18)', () => {

@@ -1297,6 +1297,8 @@ function csOverview(C, list) {
       const total = own?.[field] ?? joint?.[field], name = own?.[field] != null ? local : joint?.[field] != null ? combined : '';
       return { field, groups, id: `${r.id}.${field}`, name, label: total == null ? labels[field] : count(field, total) };
     }).filter(c => c.groups.length || c.name);
+    // Without a selection, open the first report with ticket groups. An explicit close survives redraws.
+    if (!list) list = channels.find(c => c.field === 'cs' && c.groups.length)?.id;
     const selected = channels.find(c => c.id === list && c.groups.length);
     const region = `cs-list-${cbEsc(r.id)}`;
     const buttons = channels.map(c => {
@@ -1487,7 +1489,7 @@ function issueNav(unversioned, more = '', hasReport = true, compare = tx('Compar
   return `<div class="rel-nav"><div class="rel-tabs" role="group" aria-label="${tx('CS issues', '客服問題')}">
     ${option('versions', compare)}${hasReport ? option('unversioned', tx('No version specified', '未指明版本')) : ''}</div>${more}</div>`;
 }
-// Count exactly the records shown in the CS eBug list. Keep the existing combined KPI threshold.
+// Count exactly the records shown in the CS eBug list. Both severities still show their fixes.
 function csBreakdown(row) {
   const bugs = row.escapes.filter(b => b.counted && b.source === 'cs');
   const severity = n => {
@@ -1548,10 +1550,11 @@ function releasePanel(Q, state) {
   const p1 = v => v == null ? dash : `${v.toFixed(1)}%`, p2 = v => v == null ? dash : `${v.toFixed(2)}%`;
   const LIGHT = { green: ['go', tx('All met', '全部達標')], amber: ['amber', tx('Pending', '待判定')], red: ['fail', tx('Missed', '未達標')], none: ['', tx('Not released', '尚未發布')] };
   const KPI = {
-    escapes_s12: c => tx(`Critical CS eBugs (S1 and S2 combined) ${c.value ?? '–'} (limit ${c.limit})`, `重大客服 eBug（S1 與 S2 合計）${c.value ?? '–'} 張（上限 ${c.limit} 張）`),
+    escapes_s1: c => tx(`S1 CS eBugs ${c.value ?? '–'} (limit ${c.limit})`, `S1 客服 eBug ${c.value ?? '–'} 張（上限 ${c.limit} 張）`),
     crash_vs_previous: c => c.value == null ? tx('No D+7 crash-free reading yet', '尚無前 7 天無當機使用者占比')
       : c.limit == null ? tx('No earlier D+7 reading for comparison', '沒有較早的 D+7 數據可供比較')
-      : tx(`Crash-free users at D+7 reached ${p2(c.value)} (previously ${p2(c.limit)})`, `前 7 天無當機使用者占比為 ${p2(c.value)}（前次 ${p2(c.limit)}）`),
+      : tx(`D+7 crash-free users ${c.value.toFixed(3)}% (minimum\u00a0${c.limit.toFixed(3)}%, ${c.previous_version} at ${c.previous.toFixed(3)}% with a ${Q.kpi.crash_tolerance_pp}\u00a0pp buffer)`,
+        `前 7 天無當機使用者占比 ${c.value.toFixed(3)}%（門檻\u00a0${c.limit.toFixed(3)}%，${c.previous_version} 為 ${c.previous.toFixed(3)}%，容許下降 ${Q.kpi.crash_tolerance_pp}\u00a0個百分點）`),
     dre: c => `DRE ${c.value == null ? '–' : c.value + '%'} (≥ ${c.limit}%)`,
     crash_free: c => tx(`Crash-free users at D+7 ${c.value == null ? '–' : p2(c.value)} (≥ ${c.limit}%)`, `前 7 天無當機使用者占比 ${c.value == null ? '–' : p2(c.value)}（≥ ${c.limit}%）`)
   };
@@ -1564,7 +1567,7 @@ function releasePanel(Q, state) {
       ${brief ? light(x) : `<small class="rv-date">${date}</small>${light(x, ' rv-phone')}`}</button>`;
   };
   const compare = tx('Compare releases', '比較版本');
-  const checkList = `<div class="rel-checks"><strong>${Q.kpi_set ? tx('KPI checks', 'KPI 檢核') : tx('Default KPI checks', '預設 KPI 檢核')}</strong><ul>${r.checks.map(c => {
+  const checkList = `<div class="rel-checks"><strong>${tx('KPI checks', 'KPI 檢核')}</strong><ul>${r.checks.map(c => {
     const [cls, status] = c.met == null ? ['rel-wait', tx('Pending', '待判定')] : c.met ? ['rel-ok', tx('Met', '達標')] : ['rel-risk', tx('Missed', '未達標')];
     return `<li><b class="${cls}">${status}</b> ${cbEsc(KPI[c.kpi](c))}</li>`;
   }).join('')}</ul></div>`;
@@ -1645,7 +1648,8 @@ function relHtml(Q, where, state) {
   const comparison = !!(Q.ecl_product && Q.read?.at && known.length);
   const inTab = comparison && !!releaseRows(Q, state).active;
   const hasVersions = comparison || !!Q.cs?.versions?.length;
-  const overview = inTab ? '' : csOverview(Q.cs, state.list);
+  // The unversioned ranking already lists the same concerns. Only expand there on explicit selection.
+  const overview = inTab ? '' : csOverview(Q.cs, state.list || (state.unversioned ? 'closed' : ''));
   const upcoming = Q.rows?.find(r => !r.released);
   const next = upcoming ? `<span class="rel-next"><span class="cb-meta"><span>${tx('Next GM', '下個 GM')} <b>${cbEsc(upcoming.version)}</b></span><span>${liveDay(upcoming.gm)}</span>${upcoming.before ? `<span>${tx(`${num(upcoming.before)} found before GM`, `GM 前發現 ${num(upcoming.before)} 張`)}</span>` : ''}</span></span>` : '';
   const head = (meta, showGM = false) => `<section class="rel"><div class="sec"><h2>${tx('Customer service issues', '客服問題')}</h2><span class="meta cb-meta">${meta}</span>${showGM ? next : ''}</div>`;
@@ -1668,9 +1672,15 @@ function relHtml(Q, where, state) {
   const trend = !inTab && Q.trend.length > 1 ? lineChart('q-open', tx('Product backlog by week', '每週產品未結問題'),
     [{ name: tx('All open', '全部未結'), cls: 's1', pts: Q.trend.map(t => ({ x: day(t.monday), y: t.open })) }, { name: tx('Critical', '重大問題'), cls: 's2', pts: Q.trend.map(t => ({ x: day(t.monday), y: t.s12 })) }],
     x => x == null ? tx('Week of', '週（週一）') : liveDay(new Date(x * 864e5).toISOString().slice(0, 10)), { kind: 'count', note: tx('Product-wide context. Counts exclude CS projects and use the creation and closing dates of eBugs open each Monday. Critical includes S1 and S2.', '產品整體背景。依開立和結案時間統計每週一未結的 eBug，排除客服專案。重大問題包含 S1 與 S2。') }) : '';
-  const kpiLine = [tx(`At most ${K.escapes_s12_max} critical CS eBugs (S1 and S2 combined)`, `重大客服 eBug（S1 與 S2 合計）至多 ${K.escapes_s12_max} 張`), ...(K.crash_not_below_previous ? [tx('D+7 crash-free users at or above the previous reading', '前 7 天無當機使用者占比不低於前次讀數')] : []), ...(K.dre_min != null ? [`DRE ≥ ${K.dre_min}%`] : []), ...(K.crash_free_min != null ? [tx(`crash-free users ≥ ${K.crash_free_min}%`, `無當機使用者 ≥ ${K.crash_free_min}%`)] : [])];
+  const kpiLine = [K.escapes_s1_max === 0 ? tx('No S1 CS eBugs', 'S1 客服 eBug 須為 0 張')
+    : tx(`At most ${K.escapes_s1_max} S1 CS eBugs`, `S1 客服 eBug 至多 ${K.escapes_s1_max} 張`)];
+  if (K.crash_not_below_previous) kpiLine.push(tx(
+    `D+7 crash-free users may fall by up to ${K.crash_tolerance_pp} percentage points from the previous release with data on this platform`,
+    `前 7 天無當機使用者占比與同平台前一個有資料的版本相比，最多可下降 ${K.crash_tolerance_pp} 個百分點`));
+  if (K.dre_min != null) kpiLine.push(`DRE ≥ ${K.dre_min}%`);
+  if (K.crash_free_min != null) kpiLine.push(tx(`Crash-free users ≥ ${K.crash_free_min}%`, `無當機使用者 ≥ ${K.crash_free_min}%`));
   const notes = [
-    `<b>${tx('KPI thresholds', 'KPI 門檻')}</b> ${kpiLine.map(cbEsc).join('. ')}. ${Q.kpi_set ? '' : tx('The default thresholds apply until the team sets its own.', '目前使用預設門檻，待團隊自訂。')} ${tx('Select a version to see each check.', '選擇版本可查看各項檢核結果。')}`,
+    `<b>${tx('KPI thresholds', 'KPI 門檻')}</b> ${kpiLine.map(cbEsc).join(tx('. ', '。'))}${tx('. Select a version to see each check.', '。選擇版本可查看各項檢核結果。')}`,
     tx('<b>Found before GM</b> bugs whose title names the version, filed up to its GM day, or later but fixed in a build of that same version.', '<b>GM 前發現</b> 標題為該版本、在 GM 日（含）以前開立的問題；之後開立但修正進了同一版 build 的也算在內。'),
     tx('<b>CS eBugs</b> counts all eCL bugs reported through customer service for the version the customer used. S1 and S2 are critical. Other severities include S3, S4 and any unrated bugs. The weekly CS report tracks issues separately.', '<b>客服 eBug</b> 計算客戶使用該版本時透過客服回報的所有 eCL 問題。S1 和 S2 屬重大問題，其他包含 S3、S4 及未分級的問題。客服週報問題另計。'),
     tx('<b>DRE</b> (defect removal efficiency) is the number found before GM divided by the sum of that number and CS eBugs. A dash means there were no recorded findings before GM.', '<b>DRE</b>（缺陷移除率）為 GM 前發現的問題數 ÷（GM 前發現的問題數＋客服 eBug 數）。GM 前沒有開立問題時顯示橫線。'),
@@ -1765,7 +1775,7 @@ $('list').addEventListener('click', e => {
       history.pushState(null, '', location.href);
       s.brief = false; s.version = ''; s.detail = '';
     }
-    s.list = csTopic || s.list !== csList ? csList : '';
+    s.list = !csTopic && reports.getAttribute('aria-expanded') === 'true' ? 'closed' : csList;
     render();
     const control = $('list').querySelector(`.cs-totals [data-cs-list="${CSS.escape(csList)}"]`);
     const target = csTopic && control ? $(`${control.getAttribute('aria-controls')}-${csTopic}`) : null;

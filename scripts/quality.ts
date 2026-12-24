@@ -55,6 +55,10 @@ else if (cmd === 'due') {
 } else {
   const p = (x: number | null, d = 1) => x == null ? '–' : `${x.toFixed(d)}%`;
   console.log(`${v.ecl_product}: ${v.read!.bugs} bugs filed since ${v.read!.since}, read ${new Date(v.read!.at).toISOString().slice(0, 16)}Z${v.read!.complete ? '' : ` (read back to ${v.read!.reached} only)`}`);
-  console.log(`KPI thresholds${v.kpi_set ? '' : ' (the review\'s examples; none set in product.json)'}: S1+S2 escaped at most ${v.kpi.escapes_s12_max}${v.kpi.crash_not_below_previous ? '; crash-free users over the first 7 days not below the version before' : ''}${v.kpi.dre_min != null ? `; DRE at least ${v.kpi.dre_min}%` : ''}${v.kpi.crash_free_min != null ? `; crash-free users at least ${v.kpi.crash_free_min}%` : ''}`);
-  for (const r of v.rows) console.log(`  ${r.version.padEnd(8)} GM ${r.gm}  ${(r.released ? r.light : 'next').padEnd(5)}  before ${String(r.before).padStart(4)}  escaped (CS) ${String(r.escaped).padStart(3)} (not counted: forum ${r.forum}, QA ${r.qa}; S1+S2 ${r.escapes_s12}: hotfix ${r.crit_hotfix}, later ${r.crit_later}, open ${r.crit_open})  DRE ${p(r.dre)}  S1+S2 ${p(r.s12_share, 0)}  agent ${p(r.ai_share, 0)}  D+7 ${p(r.d7, 2)}  D+30 ${p(r.d30, 2)}${r.hotfixes.length ? `  hotfix ${r.hotfixes.join(', ')}` : ''}`);
+  const k = v.kpi, thresholds = [`S1 CS eBugs ≤ ${k.escapes_s1_max}`];
+  if (k.crash_not_below_previous) thresholds.push(`D+7 crash-free users may drop at most ${k.crash_tolerance_pp} percentage points from the previous reading`);
+  if (k.dre_min != null) thresholds.push(`DRE ≥ ${k.dre_min}%`);
+  if (k.crash_free_min != null) thresholds.push(`D+7 crash-free users ≥ ${k.crash_free_min}%`);
+  console.log(`KPI thresholds  ${thresholds.join('  ·  ')}`);
+  for (const r of v.rows) console.log(`  ${r.version.padEnd(8)} GM ${r.gm}  ${(r.released ? r.light : 'next').padEnd(5)}  before ${String(r.before).padStart(4)}  escaped (CS) ${String(r.escaped).padStart(3)}  S1 ${r.escapes_s1} (not counted: forum ${r.forum}, QA ${r.qa}; S1+S2 ${r.escapes_s12}: hotfix ${r.crit_hotfix}, later ${r.crit_later}, open ${r.crit_open})  DRE ${p(r.dre)}  S1+S2 ${p(r.s12_share, 0)}  agent ${p(r.ai_share, 0)}  D+7 ${p(r.d7, 3)}  D+30 ${p(r.d30, 2)}${r.hotfixes.length ? `  hotfix ${r.hotfixes.join(', ')}` : ''}`);
 }

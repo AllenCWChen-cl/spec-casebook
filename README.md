@@ -655,7 +655,9 @@ second start just prints the running server's address.
   snapshotted every Monday at 08:00) and **CS issues**. Under **Compare releases**, select **Version / GM** to
   see a version's KPIs, critical fixes, linked issues and customer-service eBugs. The comparison shows the latest
   seven releases with separate S1 and S2 counts. **Show all** makes older versions available in the picker.
-  In **CS summary**, select the ticket or review count to see the issues highlighted in the support email and
+  The default KPIs require zero S1 CS eBugs and allow D+7 crash-free users to fall by up to 0.05 percentage
+  points from the previous release with data on that platform. S2 still counts toward critical fixes.
+  **CS summary** opens tickets by default. Select the review count to see store reviews from the support email and
   any individual anonymized summaries. **Email source and coverage** shows the saved subject and totals.
   **No version specified** lists issues the team did not link to a release and shows cumulative feature requests
   through the latest week on the suggestion sheet where available.
@@ -912,8 +914,8 @@ current list.
 | `at-conversion` | A finished table (Android, or iOS where the product has an iOS AT repo) → AT checklist in the team's sheet format and pytest code in that repo's shape |
 | `domain-knowledge` | Facts no spec states, filed at CyberLink, product or feature scope |
 | `whats-next` | Refreshes the Dashboard's 「To do」 summary after every test on a device (run, recheck, MUI, design check, verification), Save, filing or AT conversion |
-| `crash-rate` | Crash rates from the connected iDelphiva account and open eBugs from eCL on Crashes & known bugs. CS issues shows the D+7 and D+30 readings by version. |
-| `cs-report` | Browse tickets and reviews in CS summary, check a release's linked issues and CS eBugs, and see unassigned issues and cumulative feature requests. |
+| `crash-rate` | Crash rates from the connected iDelphiva account and open eBugs from eCL on Crashes & known bugs. CS issues shows the D+7 and D+30 readings by version and checks S1 CS eBugs and D+7 crash-free users. |
+| `cs-report` | CS summary opens ticket groups by default. Browse store reviews, linked issues, CS eBugs, unassigned issues and cumulative feature requests. |
 | `capabilities` | `/capabilities`: everything the repo can do (the workflows, and also knowledge, rules, page servers, settings, roadmap, upkeep, where things are), what each needs, whether this computer is ready, and for each a guide: when to pick it, how to set it up, how to use it (`references/guides.md`, one more per phone platform, and `guides-accounts.md` for every account, connector and token) |
 
 Each skill's `SKILL.md` holds its workflow; details sit in `references/` and are read only when a task needs them,
